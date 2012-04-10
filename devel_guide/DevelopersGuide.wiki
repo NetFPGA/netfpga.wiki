@@ -1,0 +1,208 @@
+
+
+=!! Developers Guide =
+{| border="1"
+|-
+| Attention: This guide applies to the 3.0.0 and above releases. 
+
+|}
+
+This guide explains the process of developing for the NetFPGA platform. The primary focus is on developing projects, although the lessons also apply to module development.
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== Overview ==
+
+The NetFPGA platform consists of many elements including the physical hardware, hardware designs that are downloaded to the FPGA, software associated with a particular hardware design, general software tools for interacting with the hardware, and the simulation and synthesis environment for building new designs. Developers will most frequently develop new hardware designs to run on the FPGA and software for use with particular hardware projects.
+
+Developers work with projects and modules. Projects are complete designs, consisting of a hardware component, tests (simulations and hardware regression tests), and associated software components{{[[Guide#Java_GUI|Java GUI]] and the [[Guide#Router_Kit_Walkthrough|router kit]].}}. Modules are small reusable hardware units that are incorporated into projects.
+
+The hardware component for a project is typically built by interconnecting a number of reusable modules and some project-specific HDL code. Some projects, notably some of the reference designs, are built entirely by assembling the reusable modules. The simulation and regression tests associated with a project are used to specify the features of the design and demonstrate the correctness of that design (as explained in [[#Regression_Tests_|Regression Tests]]). The software associated with a project allows the user to interact with the hardware in a meaningful way; for example in the Reference Router project, the software provides a command-line interface for manipulating the ARP and routing tables inside the hardware.
+
+Modules consists of HDL code, specification of IP blocks built using the Xilinx Core Generator, and a specification of any registers that the module exposes{{NetFPGA verification infrastructure does not provide an easy mechanism to specify tests for individual modules. This is something that we hope to address in the future. An easy work-around until this ability is added is to write a simple project for which the sole purpose is testing the module. This has the benefit of providing an example of instantiation.}}. Registers and associated information are specified using an XML-based system{{The XML-based register system was introduced in the 2.0 community release.}}; this system takes care of allocating memory for the registers within each module when the modules are integrated into projects.
+
+The process below explains how to develop for NetFPGA platform using the new python based unified infrastructure for simulation and hardware testing. For information on using the previous '''Perl based testing infrastructure''' visit [[DevelopersGuidePerl|here]].
+== NetFPGA Directory Structure ==
+
+The directory structure of the NetFPGA source tree is as follows:
+
+<nowiki>
+   netfpga                {Base directory}
+      bin                 {Scripts for simulation/synthesis/register gen}
+      bitfiles            {Compiled hardware bitfiles}
+      lib                 {Libraries and software tools}
+         C                {C libraries/programs}
+         java             {Java libraries}
+         Makefiles        {Makefile templates used for sim/synth}
+         Perl5            {Perl libraries}
+         python           {Python libraries}
+         release          {XML files for packaging}
+         scripts          {Utility scripts}
+         verilog
+            contributed   {Contributed Verilog modules}
+            core          {Official Verilog modules}
+         xml              {XML schemas}
+      projects            {project directory}
+         <project>        {contributed project}
+            doc           {documentation}
+            include       {project.xml, project specific module XML}
+            lib           {Perl and C headers}
+            src           {non-library verilog}
+            sw            {Project-specific software}
+            synth         {Synthesis directory (contains all .xco files)}
+            test          {Unified (Hw/Sw) tests}</nowiki>
+
+== Creating a new project ==
+
+A new project is created by following these steps:
+# Create a new project directory inside <span class="WYSIWYG_TT">netfpga</span><span class="WYSIWYG_TT"><span class="WYSIWYG_TT">/</span>projects</span>
+# Update the <tt>NF_DESIGN_DIR</tt> directory to point to the new project directory. Example (Bourne shell syntax): <tt>export NF_DESIGN_DIR=$(HOME)/netfpga/projects/my_first_project</tt> (See [[Guide#Create_NF2_directory_in_your_use|the guide]] for more information.)
+# Create the following directories inside the project directory: <tt>include</tt>, <tt>src</tt>, <tt>synth</tt>, and <tt>test</tt>. Optionally create <tt>doc</tt>, <tt>lib</tt>, and <tt>sw</tt>. (Note: <tt>lib</tt> will be automatically created when the register generation tool is run.)
+# Create a <tt>project.xml</tt> file inside the include directory. See the [[#Register_System|Register System]] section below for more information.
+# Add any library modules to the <tt>project.xml</tt> file.
+# Write any project-specific Verilog and place inside the <tt>src</tt> directory.
+# Write module-specific XML files for any new modules you have written and place in the <tt>include</tt> directory.
+# In the new ''python testing infrastructure'', simulation and hardware (previously regression) tests have been unified, so a test can be written once and run as either a simulation or hardware test, unless hardware specific functions are needed. Tests should be placed in a project's <span style="font-family: 'Bitstream Vera Sans Mono', 'Andale Mono', Courier, monospace; color: #333333;"><span style="font-size: 11px;">test </span></span>directory. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware, <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if the test can only be run as a hardware test, and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt>; if the test can only be run as a simulation test. Neither major or minor can have underscores in the name, nor can they be blank.
+# Copy the Makefile from the reference router <tt>synth</tt> directory into your <tt>synth</tt> directory.
+# Synthesize the design by running <tt>make</tt> inside the <tt>synth</tt> directory.
+# Write hardware tests and place them in the <tt>test</tt> directory. Run with <tt>nf_test.py</tt> (See [[Verification|Verification]] for more information.)
+# Write any software and place inside the <tt>sw</tt> directory.
+# Add documentation to the <tt>doc</tt> directory.
+# ''Contribute your project'' if you think your project may be useful to others. See the [[Develop|Develop]] page for more information.
+Note: The act of running simulations or synthesizing the project causes the registers to be regenerated. Use the <tt>nf_register_gen.pl</tt> tool if you want to regenerate registers without running simulation/synthesis.
+
+== Build system ==
+
+The build system manages the process of compiling projects for simulation and synthesizing projects for download to the FPGA.
+
+=== Build process ===
+
+The following steps are undertaken during a build:
+# Query the register system for a list of all modules used by the project.
+# Instruct the register system to generate the registers. This involves reading the register descriptions for each module, allocating memory for all registers, and outputting that resultant allocation for use in Verilog, C, and Perl.
+# Generate cores associated with each module and the project.
+# Compile/synthesize the code associated with each module and the project.
+
+=== Projects and reusable modules ===
+
+As previously mentioned, the NetFPGA platform supports reusable hardware modules that can be incorporated into projects. The build system makes using modules extremely simple: a developer simply specifies which modules that they'd like included in their project and the build system allocates addresses for registers within each module, generates any necessary IP blocks, and includes the necessary source files during compilation.
+
+Many new developers do not realize that modules are included as part of the compilation process; this causes confusion to many new developers when they look at the <tt>src</tt> directory of a project and see very few files, or even none at all. For example, reference router's <tt>src</tt> directory is completely empty; ''all'' of the functionality of the reference router is provided by the reusable modules.
+
+The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[#Register_System|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
+
+%CODE{lang="xml" el="textarea"}% core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac core/input_arbiter/rr_input_arbiter core/nf2/generic_top core/nf2/reference_core ... 
+%ENDCODE%
+
+This section of code instructs the build system to use these modules: CPU DMA queues, Ethernet MAC, the generic top-level Verilog file ( <tt>generic_top</tt>), and the reference core. The reusable modules are located in the <tt>netfpga/lib/verilog</tt> directory. For example, the CPU DMA queues (specified as <tt>core/io_queues/cpu_dma_queue</tt> in the above code snippet), is located in <tt>netfpga/lib/verilog/core/io_queues/cpu_dma_queue</tt>.
+
+=== Shared Makefiles ===
+
+''TBD. This section should discuss the shared makefiles.''
+
+== Register system ==
+
+%RED%This section provides an ''overview'' of the register system. Detailed information about the register system can be found on the [[Register System|Register System]] page.%ENDCOLOR%
+
+The register system provides a mechanism for:
+* specifying the registers provided by each module
+* specifying the modules used by each project
+* generating a register map/memory allocation for each project
+Information for each project (eg. name, list of modules, location of modules in memory space) and each module (eg. name, list of registers) is specified in an XML file. The register generation tool (=nf2_register_gen.pl) reads the XML file of the project and the XML files of the included modules, performs memory allocation, and then outputs a set of files with the memory allocation/register map to files for use in Verilog, C, and Perl.
+
+=== project.xml ===
+
+The <tt>project.xml</tt> file provides information about the project and specifies the list of shared modules used by the project. A sample XML file is shown below:
+
+%CODE{lang="xml" el="textarea"}% &lt; ?xml version="1.0" encoding="UTF-8"? &gt; Reference router Reference IPv4 router 1 0 0 0 core/io_queues/cpu_dma_queue core/io_queues/ethernet_queue contrib/ucsd/gig_eth_mac core/input_arbiter/rr_input_arbiter ... 
+%ENDCODE%
+
+Line 1 specifies that this is an XML file.
+
+Line 2 declares that we're working with a project and specifies the XML schema that this file is based on.
+
+Lines 3 -- 8 provide information about the project. Name is a short textual description of the project. Description is a slightly longer description of what the project does. The version major, minor, and revision are used to tag the resultant bitfile; the information is placed in the Device ID module that is instantiated by default in each design. (This module can be queried to identify the currently active bitfile.) The device ID is also incorporated into the Device ID module; currently it serves no purpose other than acting as an opaque identifier.
+
+Lines 9 -- 14 specify the shared modules to use. The modules are listed one per line between <tt>nf:use_module</tt> tags. Each module is located in the <tt>NF2/lib/verilog</tt> directory.
+
+Lines 15 -- 29 specify the memory layout of the design, maps modules to particular regions of the address space, and specifies the number of instances for each module.
+
+Lines 16 and 23 begin groups for memory regions (core1 and udp respectively). udp is the region allocated to the User Data Path; many of the modules written by developers would be instantiated inside the User Data Path. Core1 is a region located outside of the user data path. More information about memory regions can be found in the [[RegisterSystem#Define_Register_Layout|Register Layout]] section of the Register System guide.
+
+Line 17 specifies that the <tt>device_id</tt> module should be instantiated inside the <tt>core1</tt> region. The addresses allocated the module will be left entirely to the register system. Note: The name "=device_id=" is the name specified in the module's XML file.
+
+Line 18 specifies that the <tt>dma</tt> module should be instantiated inside the <tt>core1</tt> region. The <tt>base</tt> attribute specifies that the module should be allocated addresses starting at 0x0500000. Generally developers should leave the address allocation to the register system (it gives the register system more flexibility in it's allocation).
+
+Line 20 specifies that the <tt>nf2_mac_grp</tt> module should be instantiated inside the <tt>core1</tt> region. The <tt>count</tt> attribute specifies the number of instances of this module to allocate memory for; in this example there are four instances. Each instance requires it's own memory allocation so that the registers for one instance can be uniquely identified from the registers for another instance.
+
+Not shown in the example above is the ability to specify types and constants within the <tt>project.xml</tt>. These features and more are documented in more detail on the [[Register System|Register System]] page.
+
+=== Module XML files ===
+
+An XML file is provided for each module and specifies the registers, constants, and types used by each module. The XML file should be located in the module's <tt>xml</tt> directory for shared modules, or the project's <tt>include</tt> directory for project-specific modules. A sample module XML file is shown below:
+
+%CODE{lang="xml" el="textarea"}% &lt; ?xml version="1.0" encoding="UTF-8"? &gt; phy_test phy_test core Ethernet PHY test 256k status Status of the test phy_test_status phy Individual PHY registers 4 tx_status Transmit status phy_test_phy_tx_status num_patterns Number of different test patterns 5 phy_test_status Ethernet PHY test status 32 busy Test in progress 0 done Test completed 4 good Test successful 8 
+%ENDCODE%
+
+Line 1 specifies that this is an XML file.
+
+Line 2 declares that we're working with a project and specifies the XML schema that this file is based on.
+
+Lines 3 and 6 specify the name of the module and a description. The name is used in the <tt>project.xml</tt> file when specifying the module instances in each memory region.
+
+Line 4 specifies the prefix to attach to register names in the Verilog, C and Perl files. In this example, the name and prefix are identical but they do not need to be.
+
+Line 5 specifies which memory region the module can be instantiated in. Valid locations are "core", "udp", and "cpci". The location is checked when a module is instantiated in the <tt>project.xml</tt> file to ensure that the module is being instantiated in the correct memory region.
+
+Line 7 specifies the block size of the module; this is the ''size of the address space allocated to that module'', the maximum number of registers that can be instantiated is the block size divided by four (each register is 32 bits/4 bytes wide). Common sizes for udp blocks are 64, 256, and 1024; the ''only'' size supported for core blocks is 256k. See [[Register System|Register System]] for more informaiton.
+
+Lines 8 -- 24 specify the registers in the module.
+
+Lines 9 -- 13 specify the first register in the module. In this case, the module is named "status", the description is "Status of the test", and it's declared to be of type <tt>phy_test_status</tt>. The type is defined later in the XML file, although it is also possible to specify a width instead of a type. The register name generated in Verilog, C, and Perl files is the concatenation of the module prefix and the register name; in this instance the name would be <tt>PHY_TEST_STATUS</tt>.
+
+Lines 14 -- 23 specify a register group containing a single register. [[RegisterSystem#Register_Groups|Register Groups]] provide a mechanism to generate a repeated set of registers; in this case the register group is used to generate one set of registers per physical port.
+
+In this example, the register group is named <tt>phy</tt>, there are four instances, and each instance contains a single register named <tt>tx_status</tt>. The register names for register groups differ slightly between the Verilog code and the C/Perl code, largely due to the use cases. The register names produced by this register group are: <tt>PHY_TEST_PHY_0_TX_STATUS_REG</tt> through <tt>PHY_TEST_PHY_3_TX_STATUS_REG</tt>. The name is a concatenation of the module's prefix, the register group name, the instance number, and the register name.
+
+Lines 25 -- 31 specify constants.
+
+Lines 26 -- 30 specify a single constant named <tt>num_patterns</tt> that represents the number of different test patterns. The value of this constant is specified as 5. Constants can be used anywhere that numerical values can used.
+
+Lines 32 -- 53 specify types.
+
+Lines 33 -- 52 specify a single type named <tt>phy_test_status</tt>. This type represents the status for the Ethernet PHY tests (as explained in description). The width attribute specifies the width of the type in bits. The bitmasks (lines 37 -- 51) specify the purpose of individual bits within the type; as an example bit 0 is named <tt>busy</tt> and represents whether a test is in progress. You can also experiment with multi-bit fields using the <tt>nf:pos_lo</tt> and <tt>nf:pos_hi</tt> xml tags.
+
+Specifying types is not necessary but aids developers working with projects. The type information is incorporated in the Verilog, C, and Perl output to simplify the developers job; for example, the following constants are provided in the C header file produced by the register system:
+
+%CODE{lang="C" el="textarea"}% // Type: phy_test_status // Description: Ethernet PHY test status // File: projects/selftest/include/phy_test.xml
+
+// Part 1: bit positions #define PHY_TEST_STATUS_BUSY_POS 0 #define PHY_TEST_STATUS_DONE_POS 4 #define PHY_TEST_STATUS_GOOD_POS 8
+
+// Part 2: masks/values #define PHY_TEST_STATUS_BUSY 0x00000001 #define PHY_TEST_STATUS_DONE 0x00000010 #define PHY_TEST_STATUS_GOOD 0x00000100 
+%ENDCODE%
+
+The above example provides an overview module XML files. More detailed information is found on the [[Register System|Register System]] page.
+
+=== Performing register memory allocation ===
+
+The register system tool to perform register memory allocation is invoked automatically as part of every simulation and synthesis run. The tool can be invoked manually at any time with the <tt>nf_register_gen.pl</tt> command. Common command line options include:
+* <tt>--project &lt;project&gt;</tt> -- specify a particular project (instead of using the current project specified via the <tt>NF_DESIGN_DIR</tt> variable).
+
+== Verification Tests (Simulation and Hardware) ==
+
+[[NetFPGA.OneGig.Verification|http://netfpga.org/foswiki/bin/view/Verification]]
+
+== Backend utilities ==
+
+Common backend utilities that a developer is likely to invoke include:
+; <tt>nf_register_gen.pl</tt> : Performs register memory allocation for a particular project. See [[#Performing_register_memory_alloc|Performing register memory allocation]].
+; <tt>nf_run_tests.pl</tt> : Run the simulation tests for the project. See [[#Running_simulations|Running simulations]].
+; <tt>nf_regress_tests.pl</tt> : Run the regression tests for a project. See [[#Running_regression_tests|Running regression tests]].
+; <tt>nf_download</tt> : Download a bitfile to the NetFPGA
+; <tt>nf_info</tt> : Read the device ID info from the active design in the Virtex. Note: This is not installed by default prior to the 2.0.1 release. The source is located in <tt>netfpga/lib/C/tools/nf_info</tt>
+; <tt>cpci_reprogram.pl</tt> : Download the latest CPCI design to the Spartan

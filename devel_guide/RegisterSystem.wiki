@@ -1,0 +1,212 @@
+
+
+=!! [[%TOPIC%|Register System]] =
+
+This page describes the register system that was introduced with the NetFPGA 2.0.0 package release.
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== Overview ==
+
+The register system assigns addresses to all registers in a project.
+
+Each project has a configuration file that specifies the modules that it uses [http://ca.bestessays.com/custom_research_paper.php research paper], and each module has a configuration file that specifies the registers that it provides. The register system reads a project's configuration file to identify the modules (and number of instances of each module); reads the individual module configuration files; allocates memory in the register address space to each module instance and it's registers; and finally outputs Verilog, C, and Perl files with the register allocation.
+
+== Operation ==
+
+Operation of the register system is summarized in the diagram below.
+
+Steps in the allocation process are:
+# Begin processing when the user invokes register generation via <tt>nf_register_gen.pl</tt> or when the user simulates or synthesizes a project.
+# Read all global configuration files from <tt>lib/verilog/core/common/xml</tt>.
+# Read the project's <tt>project.xml</tt> configuration file from <tt>projects/&lt;project_dir&gt;/include</tt>.
+# Read the configuration files for all modules specified in the project's <tt>nf:use_modules</tt> section.
+# Read the configuration files for any locally defined modules. (Configuration files for locally-defined modules are placed in the same directory as <tt>project.xml</tt>.)
+# Identify the modules ''used'' by the project as specified in the project's <tt>nf:mem_alloc</tt> section.
+# Identify and read any shared configuration files used by the modules. (Shared configuration files are used to share common constants and types.)
+# Identify all constants defined in the project and the modules. (Precedence from highest to lowest is: project, shared, module, global.)
+# Identify all types defined in the projects and modules. Types must be unique; it is an error for the same type to be defined in two different configuration files.
+# Expand all constants.
+# Verify that the specified module sizes are large enough to contain the specified number of registers.
+# Allocate memory to each module, and to each register within each module.
+# Output the Verilog, C, and Perl files.
+
+== Configuration files ==
+
+Configuration files can be broadly classified as one of four types: project, module, global, and shared. Each of these files are explained below, with the elements listed in [[RegSystemConfigFileElements|Configuration file elements]].
+
+=== Project configuration file ===
+
+The project configuration file describes the project, listing the library modules, and specifying the memory layout. The file is named <tt>project.xml</tt> and is located in the project's <tt>include</tt> directory.
+
+An example project configuration file is listed below. This file defines a project named "Project example", version 1.0.2, with the unique device ID 100. It uses two library modules ( <tt>cpu_dma_queue</tt> and <tt>ethernet_mac</tt>), and it uses the ''reference'' memory layout. (For more information on memory layouts see FIXME.)
+
+%CODE{lang="xml" el="textarea"}% Project example Example of a project.xml file 1 0 2 100 core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac 
+%ENDCODE%
+
+Valid elements that can be declared in a project configuration file are:
+
+{| border="1"
+|-
+| '''Element''' || '''Count''' || '''Comment''' 
+|-
+| [[RegSystemConfigFileElements#nf_name|nf:name]] || 1 || Short name of the project 
+|-
+| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Textual description of the project 
+|-
+| [[RegSystemConfigFileElements#nf_version_major|nf:version_major]] || 0/1 || Version number (major) 
+|-
+| [[RegSystemConfigFileElements#nf_version_minor|nf:version_minor]] || 0/1 || Version number (minor) 
+|-
+| [[RegSystemConfigFileElements#nf_version_revision|nf:version_revision]] || 0/1 || Version number (revision) 
+|-
+| [[RegSystemConfigFileElements#nf_dev_id|nf:dev_id]] || 0/1 || Unique numeric identifier for the project (refer to the [[DeviceIDList|Device ID List]]) 
+|-
+| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Constant definitions 
+|-
+| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+|-
+| [[RegSystemConfigFileElements#nf_use_modules|nf:use_modules]] || 0/1 || Library modules used by the project 
+|-
+| [[RegSystemConfigFileElements#nf_memalloc|nf:memalloc]] || 1 || Memory layout/allocation 
+
+|}
+
+=== Module configuration file ===
+
+Each module has a configuration file that specifies the list of registers that it provides. The configuration file may also specify constants and types, and may reference shared configuration files for additional constants and types. It also specifies the "location" (the region of the NetFPGA where the module should be used) and the size of the memory block that the module should be allocated.
+
+Module configuration files should be located in the <tt>xml</tt> directory inside the module directory if the module is a library module, or within the project's <tt>include</tt> directory if the module is local to the project.
+
+An example configuration file is provided below. This file declares a simple input arbiter. The module should be instantied within the user datapath (UDP), it should be allocated 256 bytes of memory, and it provides one register.
+
+%CODE{lang="xml" el="textarea"}% in_arb in_arb udp Simple round-robin input arbiter 256 num_pkts_sent Number of packets sent counter32 
+%ENDCODE%
+
+Valid elements that can be declared in a module configuration file are:
+
+{| border="1"
+|-
+| '''Element''' || '''Count''' || '''Comment''' 
+|-
+| [[RegSystemConfigFileElements#nf_name|nf:name]] || 1 || Short name of the module (used in the [[RegSystemConfigFileElements#nf_memalloc|nf:memalloc]] section of the project configuration) 
+|-
+| [[RegSystemConfigFileElements#nf_prefix|nf:prefix]] || 1 || Prefix to prepend to all registers 
+|-
+| [[RegSystemConfigFileElements#nf_location|nf:location]] || 1 || Location within the NetFPGA where the module can be instantiated 
+|-
+| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Longer description of the module 
+|-
+| [[RegSystemConfigFileElements#nf_blocksize|nf:blocksize]] || 1 || Memory to allocate to each instance (bytes) 
+|-
+| [[RegSystemConfigFileElements#nf_preferred_base|nf:preferred_base]] || 0/1 || Preferred base address. Do ''not'' use with [[RegSystemConfigFileElements#nf_force_base|nf:force_base]]. 
+|-
+| [[RegSystemConfigFileElements#nf_force_base|nf:force_base]] || 0/1 || Force this base address. Do ''not'' use with [[RegSystemConfigFileElements#nf_preferred_base|nf:preferred_base]]. 
+|-
+| [[RegSystemConfigFileElements#nf_registers|nf:registers]] || 0/1 || Registers definitions 
+|-
+| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+|-
+| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+|-
+| [[RegSystemConfigFileElements#nf_use_shared|nf:use_shared]] || 0/1 || Shared configuration files to include 
+
+|}
+
+=== Global configuration file ===
+
+Global configuration files specify constants and types that should be used by ''all'' projects. Projects (and modules) can override global constants. Global configuration files are located in <tt>lib/verilog/core/common/xml</tt>.
+
+An example global configuration file is provided below. The file defines one constant and one type.
+
+%CODE{lang="xml" el="textarea"}% MAX_PHY_PORTS Maximum number of phy ports 4 ethernet_addr 48 
+%ENDCODE%
+
+Valid elements that can be declared in a global configuration file are:
+
+{| border="1"
+|-
+| '''Element''' || '''Count''' || '''Comment''' 
+|-
+| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+|-
+| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+
+|}
+
+=== Shared configuration file ===
+
+Shared configuration files specify constants and types that are shared by some modules. Each module should reference the shared configuration file to include the constants and types.
+
+Note: Shared configuration files and global configurations are almost identical in structure.
+
+An example shared configuration file is provided below. The file defines one constant.
+
+%CODE{lang="xml" el="textarea"}% Example shared constants ETHERTYPE Example ethertype 0xffab 16 
+%ENDCODE%
+
+Valid elements that can be declared in a shared configuration file are:
+
+{| border="1"
+|-
+| '''Element''' || '''Count''' || '''Comment''' 
+|-
+| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Description of shared configuration 
+|-
+| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+|-
+| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+
+|}
+
+== Example configuration files ==
+
+* [[RegSysExRefRouter|Reference router project]]
+* [[RegSysExInArb|Input arbiter module]]
+* [[RegSysExSRAMOutputQueues|SRAM output queues module]]
+
+== Configuration file elements (XML elements) ==
+Configuration file elements are listed in the [[RegSystemConfigFileElements|Configuration file elements]].
+
+== Types ==
+
+Types were introduced for two reasons: to aid the understanding of the "kind" of data that particular registers hold, and to generate code to simplify register processing in C and Perl. Strictly speaking types are not needed. ''All'' registers could be defined by specifying the width of the register.
+
+There are three main categories of types: simple, compound, and table. (See [[RegSystemConfigFileElements#nf_type_type_declaration|nf:type]])
+
+Simple types represent a single "thing", such as a MAC or IP address, or a collection of "things" identified by their bit positions, such as an interrupt vector.
+
+Compound types represent collections of things. A compound type is composed of fields, each field can be either another type or a width. Compound types and simple types with bitmasks are very similar, the main difference is that a compound type can be composed of other types. (A simple type with bitmasks could be equivalently expressed as a compound type with fields specified by widths.)
+
+Table types represent table data structures. A table is an element composed of rows, with each row containing data of the same type. Tables have multiple rows, the number of which is defined by the table's depth.
+
+=== Predefined types ===
+
+Nine simple data types are predefined in the global configuration files. Those types are:
+
+{| border="1"
+|-
+| '''Type''' || '''Width (bits)''' || '''Description''' 
+|-
+| ethernet_addr || 48 || Ethernet MAC address 
+|-
+| ip_addr || 32 || IP address 
+|-
+| counter32 || 32 || 32-bit counter 
+|-
+| software32 || 32 || 32-bit register written to by software 
+|-
+| generic_counter32 || 32 || 32-bit counter%BR% Implemented as part of a generic registers instance 
+|-
+| generic_hardware32 || 32 || 32-bit register controlled by hardware (read-only by software) %BR% Implemented as part of a generic registers instance 
+|-
+| generic_software32 || 32 || 32-bit register controlled by software (written by software, read-only by hardware) %BR% Implemented as part of a generic registers instance 
+|-
+| dataword || 64 (DATA_WIDTH) || Data word in the data path 
+|-
+| ctrlword || 8 (CTRL_WIDTH) || Control word in the data path 

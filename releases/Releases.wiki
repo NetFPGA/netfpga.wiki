@@ -1,0 +1,87 @@
+
+
+= Releases =
+Releases are listed in reverse chronological order. They are also available from the [[Guide#Install_NetFPGA_Base_Package|YUM repository]].
+== Live DVD(s) ==
+[http://www.netfpga.org/releases/Fedora13-LiveDVD-NetFPGA.iso Fedora Core 13 with NetFPGA] ([[LiveDVDInstall|Live DVD installation instructions]])
+
+== Full Source Package(s) ==
+
+{| border="1"
+|-
+| '''Download link''' || '''Release notes''' || '''Date''' 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_3_0_1.tar.gz NetFPGA Full 3.0.1] || [[ReleaseNotes_3_0_1|3.0.1 release notes]] || Nov 18, 2011 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_3_0_0.tar.gz NetFPGA Full 3.0.0] || [[ReleaseNotes_3_0_0|3.0.0 release notes]] || Sept 1, 2011 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_3_0_0_pre1.tar.gz NetFPGA Full 3.0.0_pre1] || [[ReleaseNotes_3_0_0_pre1|3.0.0_pre1 release notes]] || Aug 12, 2011 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_2_2_0.tar.gz NetFPGA Full 2.2.0] || [[ReleaseNotes_2_2_0|2.2.0 release notes]] || Jan 21, 2011 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_2_1_3.tar.gz NetFPGA Full 2.1.3] || [[ReleaseNotes_2_1_3|2.1.3 release notes]] || Aug 25, 2010 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_2_1_2.tar.gz NetFPGA Full 2.1.2] || [[ReleaseNotes_2_1_2|2.1.2 release notes]] || Aug 6, 2010 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_2_1_1.tar.gz NetFPGA Full 2.1.1] || [[ReleaseNotes_2_1_1|2.1.1 release notes]] || Jun 11, 2010 
+|-
+| [http://www.netfpga.org/releases/netfpga_full_2_1_0.tar.gz NetFPGA Full 2.1.0] || [[ReleaseNotes_2_1_0|2.1.0 release notes]] || May 28, 2010 
+
+|}
+
+== Tutorial Package(s) ==
+
+[http://www.netfpga.org/releases/netfpga_tutorial_2_1_2.tar.gz Tutorial 2.1.2]: Untar on top of an NF2 directory from the 2.1 base package.<br />[http://www.netfpga.org/releases/netfpga_tutorial_2_1_1.tar.gz Tutorial 2.1.1]: Untar on top of an NF2 directory from the 2.1 base package.<br /> [http://www.netfpga.org/releases/netfpga_tutorial_2_1_0.tar.gz Tutorial 2.1.0]: Untar on top of an NF2 directory from the 2.1 base package.
+
+== Source code repository ==
+The NetFPGA source is available as a Git repository via native git and as a tar.gz download. We highly recommend using Git to download the NetFPGA source if you plan on enhancing the base source code and contributing it back to the community. Git provides a full history of code changes, makes it much easier to stay current via &lsquo;git pull&rsquo;, and is more frequently updated than tarball releases. To get the latest code using the native Git protocol:
+
+<pre>
+git clone git://netfpga.org/netfpga.git</pre>
+
+Gitweb access is also available via: [[http://yuba.stanford.edu/git/gitweb.cgi?p=netfpga.git;a=summary|http://yuba.stanford.edu/git/gitweb.cgi?p=netfpga.git;a=summary]]
+
+== NetFPGA Beta and Beta-Plus Code (older releases) ==
+Beta and Beta-Plus releases can be found the page linked below.
+
+[http://www.netfpga.org/releases/beta/ NetFPGA Beta]
+
+== Additional Applications ==
+
+=== DRR router ===
+* [http://www.netfpga.org/releases/netfpga_drr_router_1_0_0.tar.gz DRR Router 1.0.0]
+
+=== Hardwire forwarding ===
+* [http://www.netfpga.org/releases/netfpga_hardwire_forwarding_1_0_0.tar.gz Hardwire_Forwarding 1.0.0]
+
+=== OpenFlow switch ===
+* [http://www.netfpga.org/releases/netfpga_openflow_switch_1_0_0-3.tar.gz OpenFlow Switch 1.0.0-3]
+* [http://www.netfpga.org/releases/netfpga_openflow_switch.0_9_0-1.tar.gz OpenFlow Switch 0.9.0-1]
+* [http://www.netfpga.org/releases/netfpga_openflow_switch.0_8_9-1.tar.gz OpenFlow Switch 0.8.9-1]
+
+* [http://www.netfpga.org/releases/netfpga_tunneling_openflow_icmp_arp_1_0_0.tar.gz Tunneling OpenFlow Switch (with ARP/ICMP handling) 1.0.0-1]
+
+=== Packet generator ===
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_1_1.tar.gz Packet Generator 1.1.1]
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_1_0.tar.gz Packet Generator 1.1.0]
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_0_3.tar.gz Packet Generator 1.0.3]
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_0_2.tar.gz Packet Generator 1.0.2]
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_0_1.tar.gz Packet Generator 1.0.1]
+* [http://www.netfpga.org/releases/netfpga_packet_generator_1_0_0.tar.gz Packet Generator 1.0.0]
+
+=== Port aggregator ===
+* [http://www.netfpga.org/releases/netfpga_port_aggregator.1_0_0.tar.gz Port Aggregator 1.0.0]
+
+=== PTP router ===
+* [http://www.netfpga.org/releases/netfpga_ptp_router_1_0_0.tar.gz PTP Router 1.0.0]
+
+=== RCP router ===
+* [http://www.netfpga.org/releases/netfpga_rcp_router_1_0_2.tar.gz RCP Router 1.0.2]
+* [http://www.netfpga.org/releases/netfpga_rcp_router_1_0_1.tar.gz RCP Router 1.0.1]
+* [http://www.netfpga.org/releases/netfpga_rcp_router_1_0_0.tar.gz RCP Router 1.0.0]
+
+=== VLAN tag handler ===
+* [http://www.netfpga.org/releases/netfpga_vlan_tag_handler.1_0_0.tar.gz Vlan Tag Handler 1.0.0]
+
+=== Counter braids ===
+* [http://www.netfpga.org/releases/netfpga.counter_braids.1_0.tar.gz Counter Braids 1.0.0]

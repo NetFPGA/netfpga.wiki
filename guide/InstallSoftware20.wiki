@@ -1,0 +1,69 @@
+
+=!! [[%TOPIC%|Install Software 2.0]] =
+== Software Installation ==
+
+For archival purposes the install instructions for older packages are linked below. Use the instructions on this page to install newest version NetFPGA package.
+
+<br/>NetFPGA Package 1.0 [[InstallSoftware10|Install_Software_1.0]]
+<br/>NetFPGA Package 1.2 [[InstallSoftware12|Install_Software_1.2]]
+
+=== Log in as root ===
+
+<blockquote>
+* Log in as root or 'su -' to root <br />
+</blockquote>
+
+=== Install RPMforge Yum repository ===
+
+<blockquote>
+* Install the RPMforge repository. <br />
+</blockquote>
+
+      <br />[http://wiki.centos.org/AdditionalResources/Repositories/RPMForge#head-20e1f65f19ccf2f5fbf5adb30dbaf5ea963a64ae CentOS 5 wiki documentation on installing RPMforge]
+
+=== Install NetFPGA Base Package ===
+
+<blockquote>
+* Install NetFPGA yum repository and GPG Key <br />
+</blockquote>
+
+<pre> rpm -Uhv http://netfpga.org/yum/el5/RPMS/noarch/netfpga-repo-1-1_CentOS5.noarch.rpm
+</pre>
+
+<blockquote>
+* Next run the following command to install the NetFPGA base package <br />
+</blockquote>
+
+<pre> yum install netfpga-base
+</pre>
+
+<blockquote>
+* Note that there may be some dependencies.  Select 'y' to install these dependent packages. <br />
+</blockquote>
+
+<blockquote>
+* From release 2.0.0 and beyond the Java GUI has been split into its own package.  To install this package follow the [[InstallJavaGUI20|Java GUI Install]] <br />
+</blockquote>
+
+=== Create NF2 directory in your user account ===
+
+Run the following script to copy the entire NF2 directory into your account (typically: /root/NF2).
+<span style="color:red"> WARNING: Running this command WILL overwrite any existing NF2 directory or files in your user account! </span>
+If you have files that you want to preserve, 'mv' your NF2 directory to another location, such as NF2_backup. 
+
+To copy the NetFPGA directory and set the environment variables run the following command
+
+<pre>  /usr/local/NF2/lib/scripts/user_account_setup/user_account_setup.pl
+</pre>
+
+It also adds the following environment variables to your .bashrc file.
+
+      <br />*NF2_ROOT
+      <br />*NF2_DESIGN_DIR
+      <br />*NF2_WORK_DIR
+      <br />*PYTHONPATH
+      <br />*PERL5LIB
+
+=== Reboot your machine ===
+
+Reboot your machine in order to finalize the installation.

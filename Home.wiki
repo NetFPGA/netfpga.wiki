@@ -1,0 +1,76 @@
+= Contributing your Project =
+
+* To make your project most useful to the community, it should be packaged in a standard way 
+** [http://netfpga.org/documents/How_to_Contribute_NetFPGA_Project-MSE09.pdf Encouraging Reusable Network Hardware Design]
+** Directions on [[ContributingApplications|Contributing Applications]] is provided.
+** Source code can be packaged in a compressed tarball (.tar.gz) and/or made available for YUM installation
+* Please indicate which base package you used to build your project. 
+** The most recent official release was 2.0 
+*** Please check your code to see which base version you are using
+* Create a Wiki page for your project 
+** Key sections is documented in: [[ContributingApplications#Create_a_Wiki_Page_Documenting_t|Contributing your Wiki Page]]
+** For help with Syntax, see: [[System/UsersGuide|FosWiki Users Guide]]
+
+= Projects =
+
+* [[ProjectTable|ProjectTable]]: shows list of 
+** Project title, Organization, XContact, WebLinks, Status
+* Based on information from: 
+** 
+** Wiki pages 
+*** [http://netfpga.org/netfpgawiki/index.php/Special:Search?search=Projects%3A&go=Go Search of Projects:]
+*** [[Projects|Projects]]
+*** [[Contributed|Contributed]]
+
+= Beta Program (2008) =
+
+* [[Guide|The NetFPGA Guide]] 
+** Primary documentation for the Beta release
+* [[BetaReleaseRegressionTests|Beta Release Regression Tests]] 
+** Describes the regression test for each supported feature of the NIC, router, SCONE, and GUI
+* Contributed Packages from Alpha testers and Beta users 
+** [[Contributed|Contributed]]
+* NetFPGA for 
+** [[Researchers|Researchers]]
+** [[Teachers|Teachers]]
+
+= Host Computers =
+
+The NetFPGA fits into a host PC via a PCI slot. A few standard machine configurations are supported and have been used to build the nf-test cluster at Stanford.
+
+* Stanford nf-test machines Equipment 
+** [[BoardStatus|Board status]] - Status and Location of the NetFPGAs
+** [http://netfpga.org/orig/nf-test NF-Test] page
+** [[PackagingAndDistribution|Packaging and distribution]]
+
+* NetFPGA Cluster (nfc) 
+** [[NetFPGACluster|NetFPGA Cluster]] - nfc cluster homepage
+
+= Environment and Tools =
+
+* [[SimulationEnvironment|Simulation Environment]]
+* [[ISESetup|ISE setup]]
+* PC configuration for [[TutorialManagement|Tutorial Management]]
+
+= Design Documents =
+
+* [[SimplifyingModuleInterfaces|Simplifying Module interfaces]]
+* [[DDR2DRAMInterface|DDR2 DRAM Interface]]
+* [[DDR2BlockDataReadWrite|DDR2 Block Data Read Write]]
+* [[DMASupportToReceiveTransmitPacket|DMA Support to Receive/Transmit Packet]]
+* [[VerilogCodingGuidelines|Coding guidelines]]
+* [[Registers|Registers]]
+* [[TaskList|Task list]]
+* Selftest: [[HardwareTesting|Hardware Testing]]
+* [[Dell2950SupportBracket|Dell 2950 Support Bracket]]
+
+= NetFPGA Links =
+* Wishlist for additional features: [[SuggestedImprovements|Suggested Improvements]]
+
+= NetFPGA mailings Lists =
+Announce (Everyone with a wiki account is automatically added) 
+* netfpga-announce@lists.stanford.edu
+
+= Releases =
+
+Download a [http://netfpga.org/foswiki/Releases full release package].

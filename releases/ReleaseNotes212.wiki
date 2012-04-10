@@ -1,0 +1,25 @@
+
+
+=!! NetFPGA release note &mdash; 2.1.2 package =
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== Release date ==
+Unreleased. Some time in the future.
+
+== Major changes since the 2.1.1 release ==
+
+== Upgrading from the 2.1.1 release ==
+
+
+
+== Full change log ==
+=== Improvements ===
+* selftest: prevent hangs when an interface is down
+
+=== Bug fixes ===

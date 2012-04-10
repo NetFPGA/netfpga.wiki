@@ -1,0 +1,1170 @@
+
+
+=!! Register system configuration file elements (XML elements) =
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== nf:bitmask ==
+'''Description:''' %BR%
+Define the meaning of individual bits within a (simple) type.
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_pos|nf:pos]], [[#nf_pos_lo|nf:pos_lo]], [[#nf_pos_hi|nf:pos_hi]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>mac_grp_control</nf:name>
+   <nf:description>MAC group control register</nf:description>
+   <nf:width>9</nf:width>
+   <nf:bitmask>
+      <nf:name>tx_queue_disable</nf:name>
+      <nf:description>Disable the TX queue</nf:description>
+      <nf:pos>0</nf:pos>
+   </nf:bitmask>
+%ENDCODE%
+Define bit 0 of the mac_grp_control type to be the TX queue disable. Example from <tt>lib/verilog/core/io_queues/ethernet_mac/xml/ethernet_mac.xml</tt>
+
+== nf:blocksize ==
+'''Description:''' %BR%
+Size of memory block to allocate to the instance (in bytes).<br/>Can append 'k' to indicate kilobytes (1,024) or 'm' to indicate megabytes (1,048,576).
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>nf2_mac_grp</nf:name>
+   <nf:prefix>mac_grp</nf:prefix>
+   <nf:location>core</nf:location>
+   <nf:description>Ethernet MAC group</nf:description>
+   <nf:blocksize>256k</nf:blocksize>
+   ...
+%ENDCODE%
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+%ENDCODE%
+
+== nf:constant ==
+'''Description:''' %BR%
+Declare a constant value. The constant can be used in code (Verilog, C, Perl) or in the register system.
+
+'''Parent elements:''' %BR%
+[[#nf_constants|nf:constants]] 
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_name|nf:name]], [[#nf_description|nf:description]], [[#nf_width|nf:width]], [[#nf_value|nf:value]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:constant>
+   <nf:name>MAX_PHY_PORTS</nf:name>
+   <nf:description>Maximum number of phy ports</nf:description>
+   <nf:value>4</nf:value>
+</nf:constant>
+%ENDCODE%
+Declares a constant named <tt>MAX_PHY_PORTS</tt> with the value 4.
+
+== nf:constants ==
+'''Description:''' %BR%
+Collection of constants.
+
+'''Parent elements:''' %BR%
+[[#nf_global|nf:global]], [[#nf_module|nf:module]], [[#nf_project|nf:project]], [[#nf_shared|nf:shared]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_constant|nf:constant]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:constants>
+   <nf:constant>
+      <nf:name>MAX_PHY_PORTS</nf:name>
+      <nf:description>Maximum number of phy ports</nf:description>
+      <nf:value>4</nf:value>
+   </nf:constant>
+</nf:constants>
+%ENDCODE%
+
+== nf:depth ==
+'''Description:''' %BR%
+Number of entries (depth) in a [[#nf_type|table type]].
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:TableType" table_type="indirect">
+   <nf:name>arp_table</nf:name>
+   <nf:description>The ARP table for mapping IPs to MACs</nf:description>
+   <nf:depth>ARP_TABLE_DEPTH</nf:depth>
+   <nf:entry_type>arp_table_entry</nf:entry_type>
+   <nf:width>3 * 32</nf:width>
+</nf:type>
+%ENDCODE%
+
+The depth of the table is specified as <tt>ARP_TABLE_DEPTH</tt> (a constant defined elsewhere). This example is taken from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:description ==
+'''Description:''' %BR%
+Description of the entity being declared.
+
+'''Parent elements:''' %BR%
+[[#nf_constant|nf:constant]], [[#nf_field|nf:field]], [[#nf_module|nf:module]], [[#nf_project|nf:project]], [[#nf_register_group|nf:register_group]], [[#nf_register|nf:register]], [[#nf_shared|nf:shared]], [[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:register>
+   <nf:name>arp_num_misses</nf:name>
+   <nf:description>Number of arp misses</nf:description>
+   <nf:type>counter32</nf:type>
+</nf:register>
+%ENDCODE%
+
+== nf:dev_id ==
+'''Description:''' %BR%
+Unique device ID assigned to the project. Device IDs should be register on the [[DeviceIDList|Device ID List]].
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+   <nf:name>Project example</nf:name>
+   <nf:description>Example of a project.xml file</nf:description>
+   ...
+   <nf:dev_id>100</nf:dev_id>
+%ENDCODE%
+
+Specifies a device ID of 100 for the project named "Project example".
+
+== nf:entry_type ==
+'''Description:''' %BR%
+Type of each "entry"/row in a table type. Types must be declared.
+
+'''Parent elements:''' %BR%
+[[#nf_table|nf:table]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:CompoundType">
+   <nf:name>arp_table_entry</nf:name>
+   <nf:description>An entry in the ARP table -- contains an IP address and a corresponding Ethernet MAC address</nf:description>
+   ...
+</nf:type>
+<nf:type xsi:type="nf:TableType" table_type="indirect">
+   <nf:name>arp_table</nf:name>
+   <nf:description>The ARP table for mapping IPs to MACs</nf:description>
+   <nf:depth>ARP_TABLE_DEPTH</nf:depth>
+   <nf:entry_type>arp_table_entry</nf:entry_type>
+</nf:type>
+%ENDCODE%
+
+The entry type for the ARP table is "arp_table_entry". This type is declared as well. Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:field ==
+'''Description:''' %BR%
+A field in a compound type. (Compound types assemble a number of fields.)
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_name|nf:name]], [[#nf_description|nf:description]], [[#nf_type|nf:type]], [[#nf_width|nf:width]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:CompoundType">
+   <nf:name>arp_table_entry</nf:name>
+   <nf:description>An entry in the ARP table -- contains an IP address and a corresponding Ethernet MAC address</nf:description>
+   <nf:field>
+      <nf:name>mac</nf:name>
+      <nf:description>ARP MAC</nf:description>
+      <nf:type>ethernet_addr</nf:type>
+   </nf:field>
+%ENDCODE%
+
+Definition of a field within the <tt>arp_table_entry</tt> type. Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:force_base ==
+'''Description:''' %BR%
+Force the module instance to be allocated memory at this memory address.
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+	<nf:name>device_id</nf:name>
+	<nf:prefix>dev_id</nf:prefix>
+	...
+	<nf:force_base>0x0400000</nf:force_base>
+%ENDCODE%
+
+Force the device_id module to be located at address 0x0400000. Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
+
+== nf:global ==
+'''Description:''' %BR%
+Global configuration file. Allows constants and types to be declared that are shared across all projects.
+
+*Parent elements: *%BR%
+None
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None [[#nf_constants|nf:constants]], [[#nf_types|nf:types]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:global>
+   <nf:constants>
+      <nf:constant>
+          <nf:name>MAX_PHY_PORTS</nf:name>
+          <nf:description>Maximum number of phy ports</nf:description>
+          <nf:value>4</nf:value>
+      </nf:constant>
+%ENDCODE%
+
+Example from <tt>lib/verilog/core/common/xml/global.xml</tt>
+
+== nf:group ==
+'''Description:''' %BR%
+A memory allocation group.
+
+'''Parent elements:''' %BR%
+[[#nf_memalloc|nf:memalloc]]
+
+'''Attributes:''' %BR%
+; name  : The name of the group. This '''must''' be one of the following:
+{| border="1"
+|-
+| '''Name''' || '''Address range''' || '''Description''' 
+|-
+| cpci || 0x0000000 - 0x03fffff || Modules instantiated inside the CPCI (Spartan) 
+|-
+| core1 || 0x0400000 - 0x07fffff || Modules instantiated outside the user data path, connected to the first arbiter in <tt>nf_core</tt> 
+|-
+| core2 || 0x0800000 - 0x0bfffff || Modules instantiated outside the user data path, connected to the second arbiter in <tt>nf_core</tt> 
+|-
+| core3 || 0x0c00000 - 0x0ffffff || Modules instantiated outside the user data path, connected to the third arbiter in <tt>nf_core</tt> 
+|-
+| udp || 0x2000000 - 0x3ffffff || Modules instantiated inside the user data path 
+
+|}
+
+Modules should be added to a group matching their location (see [[#nf_location|nf:location]]). For example, a module with the location of "core" should be added to one of the three core groups.
+
+'''Child elements:''' %BR%
+[[#nf_instance|nf:instance]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:memalloc layout="reference">
+   <nf:group name="core1">
+      <nf:instance name="device_id" />
+      <nf:instance name="dma" base="0x0500000"/>
+      <nf:instance name="mdio" />
+      <nf:instance name="nf2_mac_grp" count="4" />
+      <nf:instance name="cpu_dma_queue" count="4" />
+   </nf:group>
+%ENDCODE%
+
+The "core1" group instantiates the following modules: device_id, dma, mdio, nf2_mac_grp (four instances), and cpu_dma_queue (four instances). Example from <tt>projects/reference_router/include/project.xml</tt>.
+
+== nf:instance ==
+'''Description:''' %BR%
+An instance within a memory allocation group ([[#nf_group|nf:group]])
+
+'''Parent elements:''' %BR%
+[[#nf_group|nf:group]]
+
+'''Attributes:''' %BR%
+; name  : The module to instantiate. This '''must''' be the name declared in the module's configuration file. (It is '''not''' the module directory name.)
+; count  : The number of instances to instantiate. Default is 1.
+; base  : The base address to use if possible. The register system allocates an address by default.
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:group name="core1">
+   <nf:instance name="device_id" />
+   <nf:instance name="dma" base="0x0500000"/>
+   <nf:instance name="mdio" />
+   <nf:instance name="nf2_mac_grp" count="4" />
+   <nf:instance name="cpu_dma_queue" count="4" />
+</nf:group>
+%ENDCODE%
+
+Instantiation of the following modules: device_id, dma (base address 0x0500000 requested), mdio, nf2_mac_grp (four instances), and cpu_dma_queue (four instances). Example from <tt>projects/reference_router/include/project.xml</tt>.
+
+== nf:instances ==
+'''Description:''' %BR%
+Number of instances in a register group. This is the number of times each of the registers in the group should be repeated.
+
+'''Parent elements:''' %BR%
+[[#nf_register_group|nf:register_group]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+   <nf:name>output_queues</nf:name>
+   <nf:prefix>oq</nf:prefix>
+   ...
+   <nf:register_group>
+      <nf:name>queue</nf:name>
+      <nf:instances>:NUM_OUTPUT_QUEUES</nf:instances>
+      <nf:register>
+         <nf:name>ctrl</nf:name>
+         <nf:description>Control register</nf:description>
+         <nf:type>oq_control</nf:type>
+      </nf:register>
+%ENDCODE%
+
+Creation of a register group in the output queues. Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+In this example, NUM_OUTPUT_QUEUES (8) groups will be created. Each group will contain one register, named <tt>ctrl</tt>. The resultant registers as they appear in the C header file are:
+%CODE{lang="c"}%
+#define OQ_QUEUE_0_CTRL_REG                         0x2001000
+#define OQ_QUEUE_1_CTRL_REG                         0x2001200
+#define OQ_QUEUE_2_CTRL_REG                         0x2001400
+#define OQ_QUEUE_3_CTRL_REG                         0x2001600
+#define OQ_QUEUE_4_CTRL_REG                         0x2001800
+#define OQ_QUEUE_5_CTRL_REG                         0x2001a00
+#define OQ_QUEUE_6_CTRL_REG                         0x2001c00
+#define OQ_QUEUE_7_CTRL_REG                         0x2001e00
+%ENDCODE%
+
+Note: In C and Perl, the register names are formed as <tt>&lt;module prefix&gt;_&lt;group name&gt;_&lt;instance number&gt;_&lt;register name&gt;_REG</tt>
+
+== nf:instance_size ==
+'''Description:''' %BR%
+Amount of memory to be allocated to each instance (in bytes). The register group will occupy all available memory within the instance (limited to powers of 2), with the memory divided equally between all instances (rounding the number of instances to a power of 2).
+
+'''Parent elements:''' %BR%
+[[#nf_register_group|nf:register_group]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:register_group>
+   <nf:name>phy</nf:name>
+   <nf:instances>:MAX_PHY_PORTS</nf:instances>
+   <nf:instance_size>0x80</nf:instance_size>
+   <nf:register>
+%ENDCODE%
+
+Each register group is 0x80 (128 bytes) in size. Example from <tt>lib/verilog/core/io/mdio/xml/mdio.xml</tt>
+
+== nf:location ==
+'''Description:''' %BR%
+Location within the NetFPGA where the module can be instantiated.
+Valid locations are:
+{| border="1"
+|-
+| '''Location''' || '''Description''' 
+|-
+| cpci || Module should be instantiated in the CPCI 
+|-
+| core || Module should be instantiated in the Virtex ''outside'' the user data path 
+|-
+| udp || Module should be instantiated in the Virtex ''inside'' the user data path 
+|}
+
+The location specified for a module dictates which groups ([[#nf_group|nf:group]]) it can be added to.
+
+*Parent elements: *%BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>output_queues</nf:name>
+   <nf:prefix>oq</nf:prefix>
+   <nf:location>udp</nf:location>
+%ENDCODE%
+The output queues module should be instantiated within the User Data Path (UDP). Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+== nf:memalloc ==
+'''Description:''' %BR%
+Memory allocation to use for the project.
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+; layout  : The memory layout to use. Valid layouts are:
+{| border="1"
+|-
+| '''Layout''' || '''Description''' 
+|-
+| cpci || CPCI (Spartan) design. Locate all registers in the region 0x0000000 - 0x03fffff 
+|-
+| reference || Virtex design with reference layout. See FIXME 
+|-
+| freeform || Virtex design without a fixed layout. See FIXME 
+
+|}
+
+'''Child elements:''' %BR%
+[[#nf_group|nf:group]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+  <nf:memalloc layout="reference">
+    <nf:group name="core1">
+      <nf:instance name="device_id" />
+      <nf:instance name="dma" base="0x0500000"/>
+      <nf:instance name="mdio" />
+      <nf:instance name="nf2_mac_grp" count="4" />
+      <nf:instance name="cpu_dma_queue" count="4" />
+    </nf:group>
+    ...
+%ENDCODE%
+
+Memory allocation using the ''reference'' layout. The "core1" group is shown, other groups have been omitted. Example from <tt>projects/reference_router/include/project.xml</tt>
+
+== nf:module ==
+'''Description:''' %BR%
+Module configuration file. Declares information about a module include name, location, size, registers, types and constants.
+
+'''Parent elements:''' %BR%
+None
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_name|nf:name]], [[#nf_prefix|nf:prefix]], [[#nf_description|nf:description]], [[#nf_location|nf:location]], [[#nf_blocksize|nf:blocksize]], [[#nf_preferred_base|nf:preferred_base]], [[#nf_force_base|nf:force_base]], [[#nf_registers|nf:registers]], [[#nf_constants|nf:constants]], [[#nf_types|nf:types]], [[#nf_use_shared|nf:use_shared]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>output_queues</nf:name>
+   <nf:prefix>oq</nf:prefix>
+   <nf:location>udp</nf:location>
+   <nf:description>SRAM-based output queue using round-robin removal</nf:description>
+   <nf:blocksize>4k</nf:blocksize>
+   <nf:registers>
+   ...
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>
+
+== nf:name ==
+'''Description:''' %BR%
+Name of the entity being declared. This name is used when referencing the entity within the register system.
+
+'''Parent elements:''' %BR%
+[[#nf_constant|nf:constant]], [[#nf_field|nf:field]], [[#nf_module|nf:module]], [[#nf_project|nf:project]], [[#nf_register_group|nf:register_group]], [[#nf_register|nf:register]], [[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>output_queues</nf:name>
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>
+
+== nf:pos ==
+'''Description:''' %BR%
+Bit number of a single-bit field within a (simple) type.
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+   <nf:name>mac_grp_control</nf:name>
+   <nf:description>MAC group control register</nf:description>
+   <nf:width>9</nf:width>
+   <nf:bitmask>
+      <nf:name>tx_queue_disable</nf:name>
+      <nf:description>Disable the TX queue</nf:description>
+      <nf:pos>0</nf:pos>
+   </nf:bitmask>
+%ENDCODE%
+Define bit 0 of the mac_grp_control type to be the TX queue disable. Example from <tt>lib/verilog/core/io_queues/ethernet_mac/xml/ethernet_mac.xml</tt>
+
+== nf:pos_hi ==
+'''Description:''' %BR%
+Bit number of the most-significant bit of a multi-bit field within a (simple) type.
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>cpci_id</nf:name>
+   <nf:description>CPCI ID</nf:description>
+   <nf:width>32</nf:width>
+   <nf:bitmask>
+      <nf:name>version</nf:name>
+      <nf:description>Version number (major)</nf:description>
+      <nf:pos_lo>0</nf:pos_lo>
+      <nf:pos_hi>23</nf:pos_hi>
+   </nf:bitmask>
+   <nf:bitmask>
+      <nf:name>revision</nf:name>
+      <nf:description>Revision number (minor)</nf:description>
+      <nf:pos_lo>24</nf:pos_lo>
+      <nf:pos_hi>31</nf:pos_hi>
+   </nf:bitmask>
+</nf:type>
+%ENDCODE%
+Definition of the version and revision fields within the cpci_id type. Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
+
+== nf:pos_lo ==
+'''Description:''' %BR%
+Bit number of the least-significant bit of a multi-bit field within a (simple) type.
+
+'''Parent elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>cpci_id</nf:name>
+   <nf:description>CPCI ID</nf:description>
+   <nf:width>32</nf:width>
+   <nf:bitmask>
+      <nf:name>version</nf:name>
+      <nf:description>Version number (major)</nf:description>
+      <nf:pos_lo>0</nf:pos_lo>
+      <nf:pos_hi>23</nf:pos_hi>
+   </nf:bitmask>
+   <nf:bitmask>
+      <nf:name>revision</nf:name>
+      <nf:description>Revision number (minor)</nf:description>
+      <nf:pos_lo>24</nf:pos_lo>
+      <nf:pos_hi>31</nf:pos_hi>
+   </nf:bitmask>
+</nf:type>
+%ENDCODE%
+Definition of the version and revision fields within the cpci_id type. Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
+
+== nf:preferred_base ==
+'''Description:''' %BR%
+Specify the ''preferred'' base address where the module instance should be allocated memory. Since this address is only ''preferred'', the register system can locate it elsewhere if necessary.
+
+This element is useful for modules that may be instantiated multiple times within a project (eg. the Ethernet MAC). The register system will try to place the modules consecutively in memory starting at the preferred address.
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>nf2_mac_grp</nf:name>
+   <nf:prefix>mac_grp</nf:prefix>
+   <nf:location>core</nf:location>
+   <nf:description>Ethernet MAC group</nf:description>
+   <nf:blocksize>256k</nf:blocksize>
+   <nf:preferred_base>0x0600000</nf:preferred_base>
+%ENDCODE%
+Request that the Ethernet MAC group be located at address 0x0600000. Example from <tt>lib/verilog/core/io_queues/ethernet_mac/xml/ethernet_mac.xml</tt>
+
+== nf:prefix ==
+'''Description:''' %BR%
+Prefix to prepend to all registers and constants within the module. The module name and prefix may be different.
+
+Global constants can be accessed by prefixing the constant with a colon (:).
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>router_op_lut</nf:name>
+   <nf:prefix>router_op_lut</nf:prefix>
+   ...
+   <nf:registers>
+      <nf:register>
+         <nf:name>arp_num_misses</nf:name>
+         <nf:description>Number of arp misses</nf:description>
+         <nf:type>counter32</nf:type>
+      </nf:register>
+%ENDCODE%
+The prefix for the module is <tt>router_op_lut</tt>. The register shown here will be named <tt>ROUTER_OP_LUT_ARP_NUM_MISSES</tt> (with _REG appended in C/Perl). Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:project ==
+'''Description:''' %BR%
+Project configuration file. Specifies information about a project including the name, description, list of modules, and memory layout to use.
+
+'''Parent elements:''' %BR%
+None
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_constant|nf:constant]], [[#nf_field|nf:field]], [[#nf_module|nf:module]], [[#nf_project|nf:project]], [[#nf_register_group|nf:register_group]], [[#nf_register|nf:register]], [[#nf_type|nf:type]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+   <nf:name>Reference router</nf:name>
+   <nf:description>Reference IPv4 router</nf:description>
+   ...
+   <nf:use_modules>
+      core/io_queues/cpu_dma_queue
+      core/io_queues/ethernet_mac
+      ...
+   </nf:use_modules>
+   <nf:memalloc layout="reference">
+      ...
+   </nf:memalloc>
+</nf:project>
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>
+
+== nf:register ==
+'''Description:''' %BR%
+A single register.
+
+'''Parent elements:''' %BR%
+[[#nf_registers|nf:registers]], [[#nf_register_group|nf:register_group]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_name|nf:name]], [[#nf_description|nf:description]], [[#nf_type|nf:type]], [[#nf_width|nf:width]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:registers>
+   <nf:register>
+      <nf:name>arp_num_misses</nf:name>
+      <nf:description>Number of arp misses</nf:description>
+      <nf:type>counter32</nf:type>
+   </nf:register>
+%ENDCODE%
+
+== nf:register_group ==
+'''Description:''' %BR%
+A group of registers that are repeated across a number of "instances". These are useful when a set of registers needs to be maintained per port. They are used in the output queues to maintain counters for each queue (one queue per port).
+
+'''Parent elements:''' %BR%
+[[#nf_registers|nf:registers]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_name|nf:name]], [[#nf_description|nf:description]], [[#nf_instances|nf:instances]], [[#nf_instance_size|nf:instance_size]], [[#nf_register|nf:register]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:registers>
+   <nf:register_group>
+      <nf:name>queue</nf:name>
+      <nf:instances>:NUM_OUTPUT_QUEUES</nf:instances>
+      <nf:register>
+         <nf:name>ctrl</nf:name>
+         <nf:description>Control register</nf:description>
+         <nf:type>oq_control</nf:type>
+      </nf:register>
+      <nf:register>
+         <nf:name>num_pkt_bytes_stored</nf:name>
+         <nf:description>Number of packet bytes stored</nf:description>
+         <nf:type>sram_byte_cnt</nf:type>
+      </nf:register>
+      ...
+%ENDCODE%
+Register group defined within the output queues. Each group has a control register (to enable/disable the particular queue), and a counter of the number of bytes stored. Other registers are defined but not shown here. Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+== nf:registers ==
+'''Description:''' %BR%
+List of registers provided by the module.
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_register|nf:register]],
+[[#nf_register_group|nf:register_group]],
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>device_id</nf:name>
+   ...
+   <nf:registers>
+      <nf:register>
+         <nf:name>md5</nf:name>
+         <nf:description>MD5 hash identifying the module</nf:description>
+         <nf:type>md5sum</nf:type>
+      </nf:register>
+%ENDCODE%
+Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
+
+== nf:shared ==
+'''Description:''' %BR%
+Shared configuration file. Allows definition of constants and types that will be used by ''some'' modules.
+
+'''Parent elements:''' %BR%
+None
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_description|nf:description]], [[#nf_constants|nf:constants]], [[#nf_types|nf:types]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:shared>
+   <nf:description>Example shared constants</nf:description>
+   <nf:constants>
+      <nf:constant>
+         <nf:name>MAX_ITEMS</nf:name>
+         <nf:value>10</nf:value>
+      </nf:constant>
+      ...
+%ENDCODE%
+
+== nf:type (type ''declaration'') ==
+'''Description:''' %BR%
+Declare a new type (see FIXME for a discussion of why types are used). Four different types exist: simple, bitmask, compound, and table. All except the bitmask are declared directly in the [[#nf_types|nf:types]] section. (Bitmasks are declared as parts of a simple type.)
+
+Each of the types is documented below. To declare a particular type, the type must be specified via the <tt>xsi:type</tt> attribute. As an example:
+
+'''Parent elements:''' %BR%
+[[#nf_types|nf:types]]
+
+'''Attributes:''' %BR%
+(Common to all types)
+; xsi :type : Particular type to declare. Must be one of "SimpleType", "CompoundType", or "BitmaskType".
+
+'''Child elements:''' %BR%
+(Common to all types)
+[[#nf_name|nf:name]], [[#nf_description|nf:description]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>sram_pkt_cnt</nf:name>
+   <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
+</nf:type>
+%ENDCODE%
+Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+=== nf:SimpleType ===
+'''Description:''' %BR%
+Simple types represent either a single data value or a data value made up of bitmasks fields. (Note: Compound types serve a similar purpose to simple types with bitmasks but allow the grouping of multiple types to form an aggregate type.)
+
+'''Attributes:''' %BR%
+None specific to nf:SimpleType
+
+'''Child elements:''' %BR%
+(Specific to nf:SimpleType) %BR%
+[[#nf_width|nf:width]], [[#nf_bitmask|nf:bitmask]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>sram_pkt_cnt</nf:name>
+   <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
+</nf:type>
+%ENDCODE%
+Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+=== nf:CompoundType ===
+'''Description:''' %BR%
+Represents a type composed of other types. Similar to a struct in C. Useful when grouping related information.
+
+'''Attributes:''' %BR%
+None specific to nf:CompoundType
+
+'''Child elements:''' %BR%
+(Specific to nf:CompoundType) %BR%
+[[#nf_field|nf:field]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:CompoundType">
+   <nf:name>arp_table_entry</nf:name>
+   <nf:description>An entry in the ARP table -- contains an IP address and a corresponding Ethernet MAC address</nf:description>
+   <nf:field>
+      <nf:name>mac</nf:name>
+      <nf:description>ARP MAC</nf:description>
+      <nf:type>ethernet_addr</nf:type>
+   </nf:field>
+   <nf:field>
+      <nf:name>next_hop_ip</nf:name>
+      <nf:description>ARP next hop IP address</nf:description>
+      <nf:type>ip_addr</nf:type>
+   </nf:field>
+</nf:type>
+%ENDCODE%
+Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+=== nf:TableType ===
+'''Description:''' %BR%
+Type to describe a table. Tables consist of multiple rows, with each row having the same structure.
+
+Currently the only table type supported (see attributes) is an "indirect" table. Indirect tables are tables which have one or more registers that hold a single row, and read address and write address registers for reading/writing the row from/to the table.
+
+'''Attributes:''' %BR%
+(Specific to nf:TableType) %BR%
+; table_type  : The type of table. Currently all tables must be "indirect".
+
+'''Child elements:''' %BR%
+(Specific to nf:TableType) %BR%
+[[#nf_depth|nf:depth]], [[#nf_entry_type|nf:entry_type]], [[#nf_width|nf:width]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:TableType" table_type="indirect">
+   <nf:name>arp_table</nf:name>
+   <nf:description>The ARP table for mapping IPs to MACs</nf:description>
+   <nf:depth>ARP_TABLE_DEPTH</nf:depth>
+   <nf:entry_type>arp_table_entry</nf:entry_type>
+   <nf:width>3 * 32</nf:width>
+</nf:type>
+%ENDCODE%
+Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:type (type ''usage'') ==
+'''Description:''' %BR%
+Specify the type to use for a given register.
+
+'''Parent elements:''' %BR%
+[[#nf_register|nf:register]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:register>
+   <nf:name>arp_num_misses</nf:name>
+   <nf:description>Number of arp misses</nf:description>
+   <nf:type>counter32</nf:type>
+</nf:register>
+%ENDCODE%
+Declare the <tt>arp_num_misses_ register to be a 32-bit counter. Example from =lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
+
+== nf:types ==
+'''Description:''' %BR%
+Collection of types.
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]], [[#nf_project|nf:project]], [[#nf_shared|nf:shared]], [[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+[[#nf_type|nf:type]]
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:types>
+   <nf:type xsi:type="nf:SimpleType">
+      <nf:name>sram_pkt_cnt</nf:name>
+      <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
+   </nf:type>
+%ENDCODE%
+Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
+
+== nf:use_modules ==
+'''Description:''' %BR%
+List of library modules to include in the project.
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+   <nf:name>Reference router</nf:name>
+   <nf:description>Reference IPv4 router</nf:description>
+   ...
+   <nf:use_modules>
+      core/io_queues/cpu_dma_queue
+      core/io_queues/ethernet_mac
+      ...
+   </nf:use_modules>
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>
+
+== nf:use_shared ==
+'''Description:''' %BR%
+List of shared configuration files to use.
+
+'''Parent elements:''' %BR%
+[[#nf_module|nf:module]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:module>
+   <nf:name>simple_module</nf:name>
+   ...
+   <nf:use_shared>
+      contrib/stanford/example/xml/example.xml
+   </nf:use_shared>
+</nf:module>
+%ENDCODE%
+
+== nf:value ==
+'''Description:''' %BR%
+Value of a constant. Can be a value or a simple mathematical expression, possibly referencing other constants.
+
+'''Parent elements:''' %BR%
+[[#nf_constant|nf:constant]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:constant>
+   <nf:name>MD5SUM_LENGTH</nf:name>
+   <nf:description>Length of MD5 sum (bits)</nf:description>
+   <nf:value>128</nf:value>
+</nf:constant>
+<nf:constant>
+   <nf:name>NON_STR_REGS</nf:name>
+   <nf:description>Number of non string registers</nf:description>
+   <nf:value>(MD5SUM_LENGTH/32) + 3</nf:value>
+</nf:constant>
+%ENDCODE%
+The value of the NON_STR_REGS constant is an expression involving the MD5SUM_LENGTH constant. Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
+
+== nf:version_major ==
+'''Description:''' %BR%
+Major version number. (Version number is of the form: major.minor.revision)
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+  <nf:name>Reference router</nf:name>
+  <nf:description>Reference IPv4 router</nf:description>
+  <nf:version_major>1</nf:version_major>
+  <nf:version_minor>0</nf:version_minor>
+  <nf:version_revision>0</nf:version_revision>
+  ...
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>.
+
+== nf:version_minor ==
+'''Description:''' %BR%
+Minor version number. (Version number is of the form: major.minor.revision)
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+  <nf:name>Reference router</nf:name>
+  <nf:description>Reference IPv4 router</nf:description>
+  <nf:version_major>1</nf:version_major>
+  <nf:version_minor>0</nf:version_minor>
+  <nf:version_revision>0</nf:version_revision>
+  ...
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>.
+
+== nf:version_revision ==
+'''Description:''' %BR%
+Revision version number. (Version number is of the form: major.minor.revision)
+
+'''Parent elements:''' %BR%
+[[#nf_project|nf:project]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:project>
+  <nf:name>Reference router</nf:name>
+  <nf:description>Reference IPv4 router</nf:description>
+  <nf:version_major>1</nf:version_major>
+  <nf:version_minor>0</nf:version_minor>
+  <nf:version_revision>0</nf:version_revision>
+  ...
+%ENDCODE%
+Example from <tt>projects/reference_router/include/project.xml</tt>.
+
+== nf:width ==
+'''Description:''' %BR%
+Width (in bits) of a constant, type, register, or field.
+
+'''Parent elements:''' %BR%
+[[#nf_constant|nf:constant]], [[#nf_field|nf:field]], [[#nf_register|nf:register]], [[#nf_type|nf:type]]
+
+'''Attributes:''' %BR%
+None
+
+'''Child elements:''' %BR%
+None
+
+'''Example:''' %BR%
+%CODE{lang="xml" el="textarea"}%
+<nf:type xsi:type="nf:SimpleType">
+   <nf:name>cpci_id</nf:name>
+   <nf:description>CPCI ID</nf:description>
+   <nf:width>32</nf:width>
+%ENDCODE%Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
+
+== See also ==
+Refer to the main [[RegisterSystem|Register System]] page for more information.

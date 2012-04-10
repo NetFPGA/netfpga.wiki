@@ -1,0 +1,22 @@
+
+
+=!! NetFPGA release note &mdash; 3.0.1 package =
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== Release date ==
+NOV 18, 2011
+
+== Changes since release 3.0.0 ==
+=== Improvements: ===
+* Verification infrastructure:
+** support masks in nf_test_expect
+** terminate tests if a thread fails to start
+
+=== Bug fixes: ===
+* Fix kernel compilation in 2.6.37+ (init_MUTEX removed)

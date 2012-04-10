@@ -1,0 +1,99 @@
+
+=!! [[%TOPIC%|Registers]] =
+== Global register map ==
+
+{| border="1"
+|-
+| '''Block''' || '''Size''' || '''Address Range''' |
+|-
+| CPCI || 4MB ||  0x0000000 <br /> &ndash; <br /> 0x03FFFFF |
+|-
+| NF2 || 12MB ||  0x0400000 <br /> &ndash; <br /> 0x0FFFFFF |
+|-
+| SRAM || 16MB ||  0x1000000 <br /> &ndash; <br /> 0x1FFFFFF |
+|-
+| NF2 || 32MB ||  0x0200000 <br /> &ndash; <br /> 0x3FFFFFF |
+|-
+| DRAM || 64MB ||  0x4000000 <br /> &ndash; <br /> 0x7FFFFFF |
+
+|}
+
+== NF2 local register map ==
+
+The NF2 address area is divided into a number of "address spaces". At the top level the address is divided into the following sections: 16MB (includes CPCI address space), 16MB (SRAM), 32MB (typically used by the user data path) and 64MB (DRAM). Each of these spaces can be further subdivided. The first 16MB address space is divided into 4 x 4MB chunks -- the second of which is subdivided further into 256KB chunks. In the table below the ''Address Sequence'' illustrates which subdivisions to follow.
+
+{| border="1"
+|-
+| '''Module''' || '''Size''' || '''Address Range''' || '''Address Sequence''' |
+|-
+| NF2 Device Identification || 256KB ||  0x0400000 &ndash; 0x043FFFF ||  0.1.0 |
+|-
+| MDIO || 256KB ||  0x0440000 &ndash; 0x047FFFF ||  0.1.1 |
+|-
+| DMA || 256KB ||  0x0480000 &ndash; 0x04CFFFF ||  0.1.2 |
+|-
+| ??? || 256KB ||  0x05C0000 &ndash; 0x05FFFFF ||  0.1.3 |
+|-
+| colspan="4" || ... ||||
+|-
+| ??? || 256KB ||  0x05C0000 &ndash; 0x05FFFFF ||  0.1.7 |
+|-
+| MAC Group 0 || 256KB ||  0x0600000 &ndash; 0x063FFFF ||  0.1.8 |
+|-
+| MAC Group 1 || 256KB ||  0x0640000 &ndash; 0x067FFFF ||  0.1.9 |
+|-
+| MAC Group 2 || 256KB ||  0x0680000 &ndash; 0x06BFFFF ||  0.1.10 |
+|-
+| MAC Group 3 || 256KB ||  0x06C0000 &ndash; 0x06FFFFF ||  0.1.11 |
+|-
+| CPU Queue 0 || 256KB ||  0x0700000 &ndash; 0x073FFFF ||  0.1.12 |
+|-
+| CPU Queue 1 || 256KB ||  0x0740000 &ndash; 0x077FFFF ||  0.1.13 |
+|-
+| CPU Queue 2 || 256KB ||  0x0780000 &ndash; 0x07BFFFF ||  0.1.14 |
+|-
+| CPU Queue 3 || 256KB ||  0x07C0000 &ndash; 0x07FFFFF ||  0.1.15 |
+|-
+| 4MB block 2 || 4MB ||  0x0800000 &ndash; 0x0BFFFFF ||  0.2 |
+|-
+| 4MB block 3 || 4MB ||  0x0C00000 &ndash; 0x0FFFFFF ||  0.3 |
+|-
+| SRAM || 16MB ||  0x1000000 &ndash; 0x1FFFFFF ||  1 |
+|-
+| User Data Path || 32MB ||  0x2000000 &ndash; 0x3FFFFFF ||  2 |
+|-
+| DRAM || 64MB ||  0x4000000 &ndash; 0x7FFFFFF ||  3 |
+
+|}
+
+== NF2 device identification ==
+
+The NF2 device identification block allows software on the host to quickly identify the image loaded in the Virtex. The register layout is as follows:
+
+{| border="1"
+|-
+| '''Register''' || '''Description''' || '''Size (words)''' || '''Address''' |
+|-
+| MD5 Identifier || MD5 sum that identifies this block ||  4 ||  0x0400000 &ndash; 0x040000C |
+|-
+| Device ID || Unique identifier that identifies the project ||  1 ||  0x0400010 |
+|-
+| Version || Version number of project ||  1 ||  0x0400014 |
+|-
+| CPCI ID || Version and revision of the CPCI ||  1 ||  0x0400018 |
+|-
+| ID string || String identifying the device<br />String should be NULL ('\0') terminated ||  25 ||  0x040001C &ndash; 0x040007C |
+
+|}
+
+== UDP register path ==
+
+The UDP register path is a scan chain: each register block forwards the data to the next. There is support for reading the registers of other UDP modules (the reg_src) option, but this is not currently tested.
+
+Attached are two useful files.
+
+The first is a design by Nick Weaver for a [[RegBlkGrpV|reg_blk_grp.v]]. This is a simple design for a 1024 entry BlockRAM based register file for UDP applications.
+
+The second is a dinky [[ProcessUdpC|process_udp.c]] that directly creates both C and Verilog register defines (use sed to separate) in the simple format [[MinishuntUdpTxt|minishunt_udp.txt]]
+
+---

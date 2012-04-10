@@ -1,0 +1,42 @@
+
+
+=!! NetFPGA release note &mdash; 3.0.0 package =
+
+showlink="Show Contents..."
+hidelink="Hide Contents..."
+start="show"
+}% 
+%TOC{title="Contents" depth="4"}% 
+%ENDTWISTY%
+
+== Release date ==
+Sept 1, 2011
+
+== Major changes since the 2.2.0 release ==
+This update introduces the following major features and changes:
+* New Python-based verification infrastructure (see [[Verification|Verification]])
+
+Minor changes introduced in this update include: 
+* Removed unused modules from <tt>project.xml</tt> for all reference projects
+
+== Upgrading from the 2.2.0 release ==
+
+Projects designed for the 2.2.0 release should work unmodified with the 3.0.0 release. It is recommended but not required that tests be rewritten to use the new verification infrastructure.
+
+== Full change log ==
+=== Improvements: ===
+* See 3.0.0_pre1
+
+=== Removed:  ===
+* Legacy tests from
+** reference_nic
+** reference_router
+** reference_switch
+** router_buffer_sizing
+** scone
+** router_kit
+
+=== Bug fixes: ===
+* Map file for tests is working
+* Modified router_buffer_sizing test hw_time_stamp to pass
+** (needs to be rewritten)
