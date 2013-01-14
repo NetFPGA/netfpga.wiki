@@ -26,7 +26,7 @@ Writing script to start event capturing router gui...</pre>
 
 To run the GUI for the router, cd into netfpga/lib/java/gui and type ./router.sh. The GUI should pop-up. The GUI constantly polls the data it reads from the hardware. To make updates faster, you can change the update rate under the File menu at the top left.
 
-The Quickstart Panel provides a summary of things that can be done with the hardware. There is also a tab for viewing statistics and a tab for details. The details page will show the data path pipeline we saw earlier under the [[Reference_NIC_Walkthrough|Reference NIC Walkthrough]] with clickable buttons. Clicking on those buttons will open up new buttons with more details and configuration settings.
+The Quickstart Panel provides a summary of things that can be done with the hardware. There is also a tab for viewing statistics and a tab for details. The details page will show the data path pipeline we saw earlier under the [[ReferenceNICWalkthrough|Reference NIC Walkthrough]] with clickable buttons. Clicking on those buttons will open up new buttons with more details and configuration settings.
 
 == Command Line Interpreter ==
 
