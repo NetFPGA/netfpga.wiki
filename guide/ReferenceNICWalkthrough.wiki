@@ -386,7 +386,7 @@ Num bytes sent from port 3:            0</pre>
 
 == Reference Pipeline ==
 
-<img src="images/igp_300_ReferencePipeline.jpg" width="60px" text="Diagram of the reference pipeline" align="right" /> 
+[[images/ReferencePipeline.jpg|width=60px|text="Diagram of the reference pipeline"|float|align="right"]] 
 
 The division of the hardware into modules was hinted at in the previous section. Understanding these modules is essential in making the most of the available designs. The distributed projects in the NFP, including the NIC, all follow the same modular structure. This design is a pipeline where each stage is a separate module. A diagram of the pipeline is shown on the right.
 
@@ -394,7 +394,7 @@ The first stage in the pipeline consists of several queues which we call the Rx 
 
 In the User Data Path, the first module a packet passes through is the Input Arbiter. The input arbiter decides which Rx queue to service next, and pulls the packet from that Rx queue and hands it to the next module in the pipeline: The output port lookup module. The output port lookup module is responsible for deciding which port a packet goes out of. After that decision is made, the packet is then handed to the output queues module which stores the packet in the output queues corresponding to the output port until the Tx queue is ready to accept the packet for transmission.
 
-The Tx queues are analogous to the Rx queues and they send packets out of the IO ports instead of receiving. Tx queues are also interleaved so that packets sent out of User Data Path port 0 are sent to Ethernet Tx queue 0, and packets sent out of User Data Path port 1 are sent to CPU DMA Tx queue 0, and so on. Packets that are handed to DMA Tx queue X pop out of interface nf2cX. For more information on these modules, you can go [[VerilogLibraryModules|here]].
+The Tx queues are analogous to the Rx queues and they send packets out of the IO ports instead of receiving. Tx queues are also interleaved so that packets sent out of User Data Path port 0 are sent to Ethernet Tx queue 0, and packets sent out of User Data Path port 1 are sent to CPU DMA Tx queue 0, and so on. Packets that are handed to DMA Tx queue X pop out of interface nf2cX. 
 
 For almost each of these modules, there is a set of registers that access status information and set control signals for the module. These registers are described in the [[RegisterMap|Register Map]].
 
