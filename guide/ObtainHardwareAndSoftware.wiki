@@ -23,17 +23,17 @@ Academic institutions can order the hardware with a discount by placing a purcha
 
 = Obtaining a Host PC for the NetFPGA =
 
-NetFPGAs host systems can be built from commodity, off-the-shelf (COTS) parts. The NetFPGA card fits into a standard PCI slot in a desktop or server-class PC. We have only tested the NetFPGA in a few of a few widely-available systems. The NetFPGA may work with other PCs as well, but we do not support such configurations. In fact, according to <a target="_blank" href="http://netfpga.org/forums/showthread.php?705-NetFPGA-host-PC&referrerid=702" title="NetFPGA forum post">this thread</a>, current versions of board will work on most PC's.
+NetFPGAs host systems can be built from commodity, off-the-shelf (COTS) parts. The NetFPGA card fits into a standard PCI slot in a desktop or server-class PC. We have only tested the NetFPGA in a few of a few widely-available systems. The NetFPGA may work with other PCs as well, but we do not support such configurations. In fact, according to <a target="_blank" href="http://fourms.netfpga.org/forums/showthread.php?705-NetFPGA-host-PC&referrerid=702" title="NetFPGA forum post">this thread</a>, current versions of board will work on most PC's.
 
 There are currently multiple ways to obtain a NetFPGA host system:
-# [[Guide#Assemble_your_PC_from_Components|Assemble your on PC using from components]]
-# [[Guide#Purchase_a_Dell_2950|Purchase a Dell 2950]] from Dell.com then add the NetFPGA.
-# [[Guide#Purchase_a_Pre_built_Machine|Purchase a complete pre-built system]]
+# [[ObtainHardwareAndSoftware#wiki-Assemble_your_PC_from_Components|Assemble your on PC using from components]]
+# [[ObtainHardwareAndSoftware#wiki-Purchase_a_Dell_2950|Purchase a Dell 2950]] from Dell.com then add the NetFPGA.
+# [[ObtainHardwareAndSoftware#wiki-Purchase_a_Pre_built_Machine|Purchase a complete pre-built system]]
 To install a NetFPGA, you will need to open the case to your computer. To minimize the chance that you damage your computer or the NetFPGA module, we suggest that you wear an [http://www.uline.com/Browse_Listing_7401.asp?searchedkeywords=anti%20static%20wrist anti-static wrist strap] when handing the hardware.
 
 == Assemble your PC from Components ==
 
-The most cost-effective way to build a high-performance NetFPGA host system is to purchase the components from on-line vendors and assemble your own machine. This effort is not for the faint of heart, however, as you will need to place multiple orders for components and have the time to assemble and test the PC. We assembled all of the [http://netfpga.org/nf-test/ nf-test machines] at Stanford University. You can use the Bill of Materials (BOM) below to do the same.
+The most cost-effective way to build a high-performance NetFPGA host system is to purchase the components from on-line vendors and assemble your own machine. This effort is not for the faint of heart, however, as you will need to place multiple orders for components and have the time to assemble and test the PC. We assembled all of the nf-test machines at Stanford University. You can use the Bill of Materials (BOM) below to do the same.
 
 [[images/CAD_PC.jpg]]
 
