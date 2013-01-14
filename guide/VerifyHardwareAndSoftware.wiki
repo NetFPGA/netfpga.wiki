@@ -132,11 +132,7 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </pre>
 
 * Verify that the driver loaded:
 
-{| border="1"
-|-
 <pre> lsmod  || grep nf2 </pre>
-
-|}
 
 * Sample correct output:
 
@@ -199,13 +195,13 @@ Install a SATA cable to loopback the board-to-board high-speed serial I/O.
 
 ''Note: To minimize the chance that you damage your computer or the NetFPGA module, wear an [http://www.uline.com/Browse_Listing_7401.asp?searchedkeywords=anti%20static%20wrist anti-static wrist strap] when handing the hardware.''
 
-<img src="images/SATA_Loopback.jpg" align="center" />
+[[images/SATA_Loopback.jpg|align=center]]
 
 Install two Ethernet cables as shown:
 
-<img src="images/ENET_Loopback1.jpg" align="center" />
+[[images/ENET_Loopback1.jpg|align=center]]
 
-<img src="images/ENET_Loopback2.jpg" align="center" />
+[[images/ENET_Loopback2.jpg|align=center]]
 
 == Bring nf2cX interfaces up ==
 
@@ -251,7 +247,7 @@ Please make sure that you have successfully completed the selftest before procee
 * Connect 'eth2' to 'nf2c1' (c1 is the port one away from the mainboard) <br /> 
 ** The location of your eth1 and eth2 ports may vary depending on your NIC
 ** The photo below shows the configuration of a nf-test machine <br /> 
-*** <img src="images/Ethernet_Test_Cables.jpg" align="center" />
+*** [[images/Ethernet_Test_Cables.jpg|align=center]]
 
 == Log in as root through X session ==
 
@@ -418,11 +414,7 @@ time make </pre>
 
 * Verify the reference_router bitfile (nf2_top_par.bit) has been created.
 
-{| border="1"
-|-
 <pre> ls || grep nf2_top_par.bit </pre>
-
-|}
 
 * Sample correct output:
 
