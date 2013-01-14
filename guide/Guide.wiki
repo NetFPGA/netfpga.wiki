@@ -48,23 +48,19 @@ If your task is to set up machines, start by reading the steps to '''[[ObtainHar
 
 === To use the NetFPGA Packages ===
 
-If you already have NetFPGA systems up and running in your laboratory and want to understand how it works, read the '''[[Guide#Walkthrough_the_Reference_Design|walkthroughs of the Reference Designs]]''' to understand the operation of the reference NIC, the software component of the router (SCONE), the router kit, the reference router hardware, and the buffer monitoring system.
+If you already have NetFPGA systems up and running in your laboratory and want to understand how it works, read the '''[[Guide#wiki-Walkthrough_the_Reference_Designs|walkthroughs of the Reference Designs]]''' to understand the operation of the reference NIC, the software component of the router (SCONE), the router kit, the reference router hardware, and the buffer monitoring system.
 
 == Connecting with the Community ==
 
 We encourage feedback and discussion about the progress and problems with the NetFPGA. A bug-tracking system called Bugzilla is available to read about and post bugs. A forum is available to communicate with other members of the community and submit patches.
 
-=== Track Bugs with Bugzilla ===
+=== Track Bugs ===
 
-We track and maintain bugs using [http://netfpga.org/bugzilla/ BugZilla]
-* [http://netfpga.org/bugzilla/createaccount.cgi Create an account for yourself]
-* [http://netfpga.org/bugzilla/query.cgi Search for a bug]
-* [http://netfpga.org/bugzilla/report.cgi View summaries]
-* [http://netfpga.org/bugzilla/enter_bug.cgi Report a bug]
+We track and maintain bugs using GitHub issues [https://github.com/NetFPGA/netfpga/issues BugZilla]
 
 === NetFPGA Forums ===
 
-We've created a forum where users can post their questions and have them answered. The forum is easily searchable and anyone can register. It is available [http://netfpga.org/forums here].
+We've created a forum where users can post their questions and have them answered. The forum is easily searchable and anyone can register. It is available [http://forums.netfpga.org/forums here].
 
 * Feel free to use the forum for: 
 ** Announcements on progress with the NetFPGA
@@ -74,7 +70,7 @@ We've created a forum where users can post their questions and have them answere
 
 == NO GUARANTEES ==
 
-We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[License|license]].
+We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[http://netfpga.org/1G_license.html|license]].
 
 = Obtain Hardware and Software =
 
