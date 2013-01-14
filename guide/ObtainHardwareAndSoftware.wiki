@@ -181,7 +181,7 @@ Download the tarballs from [[Releases|Releases]]. Later, you will unpack them in
 
 * Goto [[InstallSoftware|Installing Software]] section
 * Goto [[VerifyHardwareAndSoftware|Verify the Software and Hardware]] section
-* Goto [[Guide#wiki-Walkthrough_the_Reference_Design|Walkthrough the Reference Designs]] Section
+* Goto [[Guide#wiki-Walkthrough_the_Reference_Designs|Walkthrough the Reference Designs]] Section
 * Return to the [[Guide|Main Guide]]
 
 
