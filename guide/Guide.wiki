@@ -70,7 +70,7 @@ We've created a forum where users can post their questions and have them answere
 
 == NO GUARANTEES ==
 
-We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[http://netfpga.org/1G_license.html|license]].
+We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[http://netfpga.org/1G_license.html]](license).
 
 = Obtain Hardware and Software =
 
@@ -126,12 +126,6 @@ An Allegro layout of the board is also available:
 ** [http://netfpga.org/net_fpga-2p1_051807_v15.zip http://netfpga.org/net_fpga-2p1_051807_v15.zip]
 * Revision 3: 
 ** Allegro layout will be released when we have a confirmed working revision 3 board
-
-== Contributed Packages ==
-
-Packages contributed by Alpha testers and Beta Users
-* [[Contributed|Wiki]]: editable by Dev and Alpha Users
-* [http://netfpga.org/static/contributed.html Web page viewable by all]
 
 == Tutorial Setup ==
 
