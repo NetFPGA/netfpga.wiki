@@ -50,4 +50,3 @@ Details about how each feature is tested is documented in the [[BetaReleaseRegre
 
 Instructions on how to install and use the Linux driver, synthesize the source code for the software and hardware components, and run the regression tests are documented in the NetFPGA [[Guide|Guide]]
 
-A list of bugs and their resolution are available through the [http://netfpga.org/bugzilla/ NetFPGA Bugzilla system]. You will need register yourself with Bugzilla to view and submit bugs.
