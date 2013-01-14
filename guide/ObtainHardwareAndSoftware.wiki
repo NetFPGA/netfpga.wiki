@@ -4,7 +4,7 @@
 
 = Obtaining NetFPGA Hardware =
 
-[[images/NetFPGA_150.gif]]
+[[images/NetFPGA_150.gif|float|align=right]]
 
 The NetFPGA boards can be obtained from a third-party company, Digilent Inc. The cards are sold for a discounted price when used for Educational purposes. They are also available for commercial use, but pricing is higher. Stanford University provided the open reference design to Digilent Inc., but is not involved in the sale of the hardware.
 
@@ -35,7 +35,7 @@ To install a NetFPGA, you will need to open the case to your computer. To minimi
 
 The most cost-effective way to build a high-performance NetFPGA host system is to purchase the components from on-line vendors and assemble your own machine. This effort is not for the faint of heart, however, as you will need to place multiple orders for components and have the time to assemble and test the PC. We assembled all of the nf-test machines at Stanford University. You can use the Bill of Materials (BOM) below to do the same.
 
-[[images/CAD_PC.jpg]]
+[[images/CAD_PC.jpg|float|align=right|size=50]]
 
 == List of PC Components ==
 
@@ -125,7 +125,7 @@ At Stanford, we built 11 nf-test PCs that we use in the lab and used at the Nort
 
 A pre-configured Dell 2950 2U Rackmount PC can be purchased from Dell. We have verified that the NetFPGA works in the PCI-X slot of the Dell 2950 2U Rack-mount server. The cost for a pre-built Dell server typically ranges from $3,000 to $5,000 depending on the configuration you select. Running the selftest requires purchasing a SATA cable and two Ethernet cables.
 
-[[images/Dell_2950.jpg]]
+[[images/Dell_2950.jpg|float|align=right]]
 
 Note: When installing the NetFPGA in a system, it is important that the card is securely fastened to the chassis.
 
@@ -139,7 +139,7 @@ To use the card in the Dell 2950, a laser-cut extender was built to enable the c
 
 During shipment, the printed circuit board can vibrate or shake within the chasis causing mechanical damage. Systems should not be shipped with the NetFPGA card pre-installed.
 
-[[images/NetFPGA_in_Dell_2950.jpg|size="500"]]
+[[images/NetFPGA_in_Dell_2950.jpg|float|align=right|size="500"]]
 
 == Purchase a Pre-built Machine ==
 
