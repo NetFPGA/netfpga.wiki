@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.0"
+   width="581.40265"
+   height="232.6077"
+   id="svg4269">
+  <defs
+     id="defs4271" />
+  <g
+     transform="translate(-9,-82.310705)"
+     id="layer1">
+    <path
+       d="M 9.448747,92.315136 L 73.859858,92.315136 L 589.14875,92.315136 L 589.14875,112.32399 L 73.859858,112.32399 L 73.859858,92.315136 L 73.859858,112.32399 L 9.448747,112.32399 L 9.448747,92.315136 z "
+       style="fill:#ffffff;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4279" />
+    <text
+       x="13.57565"
+       y="81.691986"
+       transform="scale(0.8970967,1.114707)"
+       style="font-size:10.76992702px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4281"
+       xml:space="preserve"><tspan
+         x="13.57565"
+         y="81.691986"
+         id="tspan4283">7</tspan></text>
+    <text
+       x="72.647232"
+       y="82.663101"
+       transform="scale(0.8970967,1.114707)"
+       style="font-size:10.76992702px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4285"
+       xml:space="preserve"><tspan
+         x="72.647232"
+         y="82.663101"
+         id="tspan4287">0</tspan></text>
+    <text
+       x="82.3321"
+       y="82.815605"
+       transform="scale(0.8970967,1.114707)"
+       style="font-size:10.76992702px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4289"
+       xml:space="preserve"><tspan
+         x="82.3321"
+         y="82.815605"
+         id="tspan4291">63</tspan></text>
+    <text
+       x="650.59125"
+       y="81.833969"
+       transform="scale(0.8970967,1.114707)"
+       style="font-size:10.76992702px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4293"
+       xml:space="preserve"><tspan
+         x="650.59125"
+         y="81.833969"
+         id="tspan4295">0</tspan></text>
+    <text
+       x="286.93823"
+       y="107.43184"
+       transform="scale(1.0014744,0.9985278)"
+       style="font-size:16.67165184px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4305"
+       xml:space="preserve"><tspan
+         x="286.93823"
+         y="107.43184"
+         id="tspan4307">DATA BUS</tspan></text>
+    <path
+       d="M 9.448747,112.82421 L 73.859858,112.82421 L 589.14875,112.82421 L 589.14875,132.83307 L 73.859858,132.83307 L 73.859858,112.82421 L 73.859858,132.83307 L 9.448747,132.83307 L 9.448747,112.82421 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4309" />
+    <text
+       x="20.192837"
+       y="160.96439"
+       transform="scale(1.2295464,0.8133081)"
+       style="font-size:13.89363861px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4323"
+       xml:space="preserve"><tspan
+         x="20.192837"
+         y="160.96439"
+         id="tspan4325">0xff</tspan></text>
+    <text
+       x="458.6861"
+       y="137.4068"
+       transform="scale(1.0398141,0.9617103)"
+       style="font-size:13.7539053px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4327"
+       xml:space="preserve"><tspan
+         x="458.6861"
+         y="137.4068"
+         id="tspan4329">BYTE LENGTH</tspan></text>
+    <text
+       x="381.88263"
+       y="120.1747"
+       transform="scale(0.9094117,1.099612)"
+       style="font-size:12.02903748px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4331"
+       xml:space="preserve"><tspan
+         x="381.88263"
+         y="120.1747"
+         id="tspan4333">SRC PORT BINARY</tspan></text>
+    <text
+       x="107.38626"
+       y="111.49511"
+       transform="scale(0.8414969,1.1883585)"
+       style="font-size:11.52824402px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4339"
+       xml:space="preserve"><tspan
+         x="107.38626"
+         y="111.49511"
+         id="tspan4341">DST PORT ONE-HOT</tspan></text>
+    <path
+       d="M 74.262428,132.33284 L 203.08465,132.33284 L 203.08465,112.32399 L 331.90687,112.32399 L 331.90687,132.33284 L 460.72909,132.33284 L 460.72909,112.32399"
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4343" />
+    <text
+       x="221.19893"
+       y="130.68724"
+       transform="scale(0.9889644,1.0111588)"
+       style="font-size:13.08132935px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4335"
+       xml:space="preserve"><tspan
+         x="221.19893"
+         y="130.68724"
+         id="tspan4337">WORD LENGTH</tspan></text>
+    <path
+       d="M 9.448747,132.83307 L 73.859858,132.83307 L 589.14875,132.83307 L 589.14875,152.84192 L 73.859858,152.84192 L 73.859858,132.83307 L 73.859858,152.84192 L 9.448747,152.84192 L 9.448747,132.83307 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4347" />
+    <text
+       x="223.94734"
+       y="159.32472"
+       transform="scale(1.047096,0.9550223)"
+       style="font-size:13.53565598px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4353"
+       xml:space="preserve"><tspan
+         x="223.94734"
+         y="159.32472"
+         id="tspan4355">Other Module Header</tspan></text>
+    <text
+       x="25.807608"
+       y="148.14485"
+       transform="scale(0.9736481,1.0270652)"
+       style="font-size:12.87872982px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4357"
+       xml:space="preserve"><tspan
+         x="25.807608"
+         y="148.14485"
+         id="tspan4359">0xXX</tspan></text>
+    <path
+       d="M 9.448747,152.84192 L 73.859858,152.84192 L 589.14875,152.84192 L 589.14875,172.85078 L 73.859858,172.85078 L 73.859858,152.84192 L 73.859858,172.85078 L 9.448747,172.85078 L 9.448747,152.84192 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4361" />
+    <text
+       x="223.94736"
+       y="180.27591"
+       transform="scale(1.047096,0.9550223)"
+       style="font-size:13.53565598px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4363"
+       xml:space="preserve"><tspan
+         x="223.94736"
+         y="180.27591"
+         id="tspan4365">Other Module Header</tspan></text>
+    <text
+       x="25.807606"
+       y="167.62643"
+       transform="scale(0.9736481,1.0270652)"
+       style="font-size:12.87872982px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4367"
+       xml:space="preserve"><tspan
+         x="25.807606"
+         y="167.62643"
+         id="tspan4369">0xYY</tspan></text>
+    <text
+       x="107.48023"
+       y="-69.54203"
+       transform="matrix(0,1.6535235,-0.6047691,0,0,0)"
+       style="font-size:17.60191727px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4381"
+       xml:space="preserve"><tspan
+         x="107.48023"
+         y="-69.54203"
+         id="tspan4383">...</tspan></text>
+    <text
+       x="108.40044"
+       y="-520.00647"
+       transform="matrix(0,1.6535235,-0.6047691,0,0,0)"
+       style="font-size:17.60191727px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4385"
+       xml:space="preserve"><tspan
+         x="108.40044"
+         y="-520.00647"
+         id="tspan4387">...</tspan></text>
+    <path
+       d="M 10.253886,211.86805 L 74.664997,211.86805 L 589.95389,211.86805 L 589.95389,231.8769 L 74.664997,231.8769 L 74.664997,211.86805 L 74.664997,231.8769 L 10.253886,231.8769 L 10.253886,211.86805 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4389" />
+    <text
+       x="36.683464"
+       y="225.09709"
+       transform="scale(0.9736481,1.0270652)"
+       style="font-size:12.87872982px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4395"
+       xml:space="preserve"><tspan
+         x="36.683464"
+         y="225.09709"
+         id="tspan4397">0</tspan></text>
+    <text
+       x="256.23337"
+       y="242.27361"
+       transform="scale(1.047096,0.9550223)"
+       style="font-size:13.53565598px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4391"
+       xml:space="preserve"><tspan
+         x="256.23337"
+         y="242.27361"
+         id="tspan4393">First Packet Word</tspan></text>
+    <path
+       d="M 10.253886,231.8769 L 74.664997,231.8769 L 589.95389,231.8769 L 589.95389,251.88576 L 74.664997,251.88576 L 74.664997,231.8769 L 74.664997,251.88576 L 10.253886,251.88576 L 10.253886,231.8769 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4401" />
+    <text
+       x="36.683464"
+       y="244.5787"
+       transform="scale(0.9736481,1.0270652)"
+       style="font-size:12.87872982px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4403"
+       xml:space="preserve"><tspan
+         x="36.683464"
+         y="244.5787"
+         id="tspan4405">0</tspan></text>
+    <text
+       x="242.91351"
+       y="263.03311"
+       transform="scale(1.047096,0.9550223)"
+       style="font-size:13.53565598px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4407"
+       xml:space="preserve"><tspan
+         x="242.91351"
+         y="263.03311"
+         id="tspan4409">Second Packet Word</tspan></text>
+    <text
+       x="157.76541"
+       y="-69.54203"
+       transform="matrix(0,1.6535235,-0.6047691,0,0,0)"
+       style="font-size:17.60191727px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4411"
+       xml:space="preserve"><tspan
+         x="157.76541"
+         y="-69.54203"
+         id="tspan4413">...</tspan></text>
+    <text
+       x="156.80339"
+       y="-520.00647"
+       transform="matrix(0,1.6535235,-0.6047691,0,0,0)"
+       style="font-size:17.60191727px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4415"
+       xml:space="preserve"><tspan
+         x="156.80339"
+         y="-520.00647"
+         id="tspan4417">...</tspan></text>
+    <path
+       d="M 10.253886,291.90347 L 74.664997,291.90347 L 589.95389,291.90347 L 589.95389,311.91232 L 74.664997,311.91232 L 74.664997,291.90347 L 74.664997,311.91232 L 10.253886,311.91232 L 10.253886,291.90347 z "
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4429" />
+    <text
+       x="25.185091"
+       y="311.02261"
+       transform="scale(0.9949546,1.005071)"
+       style="font-size:13.66270542px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4431"
+       xml:space="preserve"><tspan
+         x="25.185091"
+         y="311.02261"
+         id="tspan4433">0x40</tspan></text>
+    <path
+       d="M 74.262428,312.41255 L 138.67354,312.41255 L 138.67354,292.40369 L 203.08465,292.40369 L 203.08465,312.41255"
+       style="fill:none;fill-rule:evenodd;stroke:#00007b;stroke-width:0.89749396px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:0.55113639"
+       id="path4439" />
+    <text
+       x="120.20135"
+       y="206.91949"
+       transform="scale(0.6786061,1.4736089)"
+       style="font-size:11.17783165px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4441"
+       xml:space="preserve"><tspan
+         x="120.20135"
+         y="206.91949"
+         id="tspan4443">Byte b4 Last</tspan></text>
+    <text
+       x="175.1799"
+       y="253.82681"
+       transform="scale(0.8323133,1.2014707)"
+       style="font-size:11.2671175px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4445"
+       xml:space="preserve"><tspan
+         x="175.1799"
+         y="253.82681"
+         id="tspan4447">LAST BYTE</tspan></text>
+    <text
+       x="260.97293"
+       y="285.84537"
+       transform="scale(0.9379982,1.0661001)"
+       style="font-size:12.12536621px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text4453"
+       xml:space="preserve"><tspan
+         x="260.97293"
+         y="285.84537"
+         id="tspan4455">Example last packet word with two valid bytes</tspan></text>
+    <text
+       x="12.953481"
+       y="87.706818"
+       transform="scale(0.807879,1.2378091)"
+       style="font-size:14.85370922px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text6395"
+       xml:space="preserve"><tspan
+         x="12.953481"
+         y="87.706818"
+         id="tspan6397">CTRL BUS</tspan></text>
+  </g>
+</svg>
