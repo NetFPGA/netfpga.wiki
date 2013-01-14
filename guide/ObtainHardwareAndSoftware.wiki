@@ -139,7 +139,7 @@ To use the card in the Dell 2950, a laser-cut extender was built to enable the c
 
 During shipment, the printed circuit board can vibrate or shake within the chasis causing mechanical damage. Systems should not be shipped with the NetFPGA card pre-installed.
 
-[[images/NetFPGA_in_Dell_2950.jpg|float|align=right|width=500px]]
+[[images/NetFPGA_in_Dell_2950.jpg|align=center|width=500px]]
 
 == Purchase a Pre-built Machine ==
 
