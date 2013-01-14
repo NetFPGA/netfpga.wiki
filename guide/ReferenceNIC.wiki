@@ -27,23 +27,23 @@ Functionally, the NetFPGA implements a quad-port GiGE NIC that:
 The NIC does not:
 * Transport jumbo frames
 <pre>
-Ethernet packets with a length > 2,000 bytes are not supported <br />
+Ethernet packets with a length > 2,000 bytes are not supported 
 </pre>
 * support Virtual LANs (VLAN)
 <pre>
-VLANs were not tested in the Beta 1.0 release <br />
+VLANs were not tested in the Beta 1.0 release 
 </pre>
 * support IPV6
 <pre>
-IPV6 was not tested for the Beta 1.0 release <br />
+IPV6 was not tested for the Beta 1.0 release 
 </pre>
 * connect to Ethernets links running at 10 Mbps or 100 Mbps
 <pre>
-(it only operates at a link speed of 1 Gbps) <br />
+(it only operates at a link speed of 1 Gbps) 
 </pre>
 * operate in a non-promiscuous mode
 <pre>
-(all packets received are forwarded up to the host) <br />
+(all packets received are forwarded up to the host) 
 </pre>
 
 Details about how each feature is tested is documented in the [[BetaReleaseRegressionTests#NIC_Tests|NIC Regression Test document]].
