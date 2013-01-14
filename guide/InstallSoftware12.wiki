@@ -127,7 +127,7 @@ For CentOS 4: <br />[http://wiki.centos.org/AdditionalResources/Repositories/RPM
 
 == Create NF2 directory in your user account ==
 
-Run the following script to copy the entire NF2 directory into your account (typically: /root/NF2). <span style="color: red;"> WARNING: Running this command WILL overwrite any existing NF2 directory or files in your user account! </span> If you have files that you want to preserve, 'mv' your NF2 directory to another location, such as NF2_backup.
+Run the following script to copy the entire NF2 directory into your account (typically: /root/NF2). <pre span style="color: red;"> WARNING: Running this command WILL overwrite any existing NF2 directory or files in your user account! </pre> If you have files that you want to preserve, 'mv' your NF2 directory to another location, such as NF2_backup.
 
 To copy the NetFPGA directory and set the environment variables run the following command
 
