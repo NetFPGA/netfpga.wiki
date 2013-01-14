@@ -10,7 +10,7 @@
 
 * Sample correct output:
 
-<nowiki>
+<pre>
 make -C C
 make[1]: Entering directory `/home/gac1/temp/NF2/lib/C'
 make -C kernel
@@ -52,7 +52,7 @@ make -C cpci_config_reg_access
 make[2]: Entering directory `/home/gac1/temp/NF2/lib/scripts/cpci_config_reg_access'
 make[2]: Nothing to be done for `all'.
 make[2]: Leaving directory `/home/gac1/temp/NF2/lib/scripts/cpci_config_reg_access'
-make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </nowiki>
+make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </pre>
 
 * If you get an error message such as "make: *** /lib/modules/2.6.9-42.ELsmp/build: No such file or directory. Stop.", then kernel sources are need to build the driver.
 
@@ -60,11 +60,11 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </nowiki>
 
 * Install the driver and reboot. The driver will be stored in /lib/modules/`uname -r`/kernel/drivers/nf2.ko
 
-<nowiki> make install </nowiki>
+<pre> make install </pre>
 
 * Sample correct output:
 
-<nowiki>  
+<pre>  
  for dir in lib bitfiles projects/scone/base projects/selftest/sw ; do \
          make -C $dir install; \
  done
@@ -122,11 +122,11 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </nowiki>
  make[1]: Entering directory `/home/gac1/temp/NF2/projects/selftest/sw'
  make[1]: Nothing to be done for `install'.
  make[1]: Leaving directory `/home/gac1/temp/NF2/projects/selftest/sw'
- </nowiki>
+ </pre>
 
 * Reboot the machine. The driver currently crashes upon rmmod, so a reboot is required to load the newly compiled driver. You may want to check if other users are on the machine with the 'who' command first. If you don't like the other current machine users or you're the only one on the machine, run the following:
 
-<nowiki> reboot </nowiki>
+<pre> reboot </pre>
 
 * After reboot log in as root.
 
@@ -134,13 +134,13 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </nowiki>
 
 {| border="1"
 |-
-<nowiki> lsmod  || grep nf2 </nowiki>
+<pre> lsmod  || grep nf2 </pre>
 
 |}
 
 * Sample correct output:
 
-<nowiki> nf2                    28428  0 </nowiki>
+<pre> nf2                    28428  0 </pre>
 
 == Verify NetFPGA interfaces ==
 
@@ -148,38 +148,38 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </nowiki>
 
 {| border="1"
 |-
-<nowiki> ifconfig -a || grep nf2 </nowiki>
+<pre> ifconfig -a || grep nf2 </pre>
 
 |}
 
 * Sample correct output:
 
-<nowiki> 
+<pre> 
 nf2c0     Link encap:Ethernet  HWaddr 00:4E:46:32:43:00 
 nf2c1     Link encap:Ethernet  HWaddr 00:4E:46:32:43:01 
 nf2c2     Link encap:Ethernet  HWaddr 00:4E:46:32:43:02 
-nf2c3     Link encap:Ethernet  HWaddr 00:4E:46:32:43:03  </nowiki>
+nf2c3     Link encap:Ethernet  HWaddr 00:4E:46:32:43:03  </pre>
 
 == Reprogram the CPCI ==
 
 * Run the cpci reprogramming script
 
-<nowiki> 
+<pre> 
 /usr/local/sbin/cpci_reprogram.pl --all               
-(to reprogram all NetFPGAs in a system) </nowiki>
+(to reprogram all NetFPGAs in a system) </pre>
 
 * Expected output:
 
-<nowiki>  
+<pre>  
 Loading the CPCI Reprogrammer on NetFPGA 0   
 Loading the CPCI on NetFPGA 0   
-CPCI on NetFPGA 0 has been successfully reprogrammed </nowiki>
+CPCI on NetFPGA 0 has been successfully reprogrammed </pre>
 
 * Every time you restart the computer, you need to reload the CPCI!
 
 * To have the CPCI reprogrammed when the computer boots add the following line to /etc/rc.local
 
-<nowiki>  /usr/local/netfpga/lib/scripts/cpci_reprogram/cpci_reprogram.pl --all </nowiki>
+<pre>  /usr/local/netfpga/lib/scripts/cpci_reprogram/cpci_reprogram.pl --all </pre>
 
 * If the NetFPGA refuses to send packets, and the regression or selftest is failing, make sure you've reprogrammed the cpci.
 
@@ -211,26 +211,26 @@ Install two Ethernet cables as shown:
 
 * Type:
 
-<nowiki> for i in `seq 0 3`; do ifconfig nf2c$i up; done </nowiki>
+<pre> for i in `seq 0 3`; do ifconfig nf2c$i up; done </pre>
 
 == Load self-test bitfile ==
 
 * Type:
 
-<nowiki> nf_download ~/netfpga/bitfiles/selftest.bit </nowiki>
+<pre> nf_download ~/netfpga/bitfiles/selftest.bit </pre>
 
 == Run Selftest ==
 
-* If you have connected a SATA cable to the NetFPGA, type the following command. <nowiki>  ~/netfpga/projects/selftest/sw/selftest </nowiki>
+* If you have connected a SATA cable to the NetFPGA, type the following command. <pre>  ~/netfpga/projects/selftest/sw/selftest </pre>
 
-* Otherwise, type the following command. <nowiki>  ~/netfpga/projects/selftest/sw/selftest -n </nowiki>
+* Otherwise, type the following command. <pre>  ~/netfpga/projects/selftest/sw/selftest -n </pre>
 
 * Expected Output:
 
-<nowiki>  
+<pre>  
 Found net device: nf2c0  
 NetFPGA selftest 1.00 alpha  
-Running..... PASSED  </nowiki>
+Running..... PASSED  </pre>
 
 = Run Regression Tests =
 
@@ -291,11 +291,11 @@ Please make sure that you have successfully completed the selftest before procee
 
 * Download the reference bitfile to the NetFPGA board:
 
-<nowiki> nf_download ~/netfpga/bitfiles/reference_router.bit </nowiki>
+<pre> nf_download ~/netfpga/bitfiles/reference_router.bit </pre>
 
 * Sample correct output:
 
-<nowiki> 
+<pre> 
 Found net device: nf2c0
 Bit file built from: nf2_top_par.ncd
 Part: 2vp50ff1152
@@ -304,18 +304,18 @@ Time: 22: 3: 4
 Error Registers: 1000000
 Good, after resetting programming interface the FIFO is empty
 Download completed -  2377668 bytes. (expected 2377668).
-DONE went high - chip has been successfully programmed.</nowiki>
+DONE went high - chip has been successfully programmed.</pre>
 
 == Run regression test suite ==
 
 * Run the regression test suite. The tests should take about 10 minutes total.
 Note: Prior to release 2.0.0 the command was nf21_regress_test.pl
 
-<nowiki> ~/netfpga/bin/nf_regress_test.pl </nowiki>
+<pre> ~/netfpga/bin/nf_regress_test.pl </pre>
 
 * Sample correct output:
 
-<nowiki>
+<pre>
  Running tests on project 'driver'...
    Running test 'driver_compile'... PASS
    Running test 'driver_install'... PASS
@@ -392,7 +392,7 @@ Note: Prior to release 2.0.0 the command was nf21_regress_test.pl
    Running global setup... PASS
    Running test 'test_time_stamp/run'... PASS
    Running test 'test_store_event/run'... PASS
-   Running global teardown... PASS</nowiki>
+   Running global teardown... PASS</pre>
 
 * If there are no errors (all tests say PASS), you can play with your router, or go on to creating a bitfile from source.
 
@@ -412,38 +412,38 @@ If you installed the CAD tools, you should run this test to verify that you can 
 
 * Go to the synthesis directory for the reference_nic and run make. This step should take under an hour on a well-endowed machine.
 
-<nowiki> 
+<pre> 
 cd ~/netfpga/projects/reference_router/synth   
-time make </nowiki>
+time make </pre>
 
 * Verify the reference_router bitfile (nf2_top_par.bit) has been created.
 
 {| border="1"
 |-
-<nowiki> ls || grep nf2_top_par.bit </nowiki>
+<pre> ls || grep nf2_top_par.bit </pre>
 
 |}
 
 * Sample correct output:
 
-<nowiki> nf2_top_par.bit </nowiki>
+<pre> nf2_top_par.bit </pre>
 
 == Load new bitfile ==
 
 * Download the fresh bitfile to the NetFPGA board:
 
-<nowiki> nf_download nf2_top_par.bit </nowiki>
+<pre> nf_download nf2_top_par.bit </pre>
 
 == Run regression-test suite on new bitfile ==
 
 * Re-run the regression test suite.
 Note: Prior to release 2.0.0 the command was nf21_regress_test.pl
 
-<nowiki> ~/netfpga/bin/nf2_regress_test.pl </nowiki>
+<pre> ~/netfpga/bin/nf2_regress_test.pl </pre>
 
 * Sample correct output:
 
-<nowiki>
+<pre>
  Running tests on project 'driver'...
    Running test 'driver_compile'... PASS
    Running test 'driver_install'... PASS
@@ -520,7 +520,7 @@ Running tests on project 'reference_nic'...
    Running global setup... PASS
    Running test 'test_time_stamp/run'... PASS
    Running test 'test_store_event/run'... PASS
-   Running global teardown... PASS</nowiki>
+   Running global teardown... PASS</pre>
 
 = What to do from here =
 
