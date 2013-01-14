@@ -37,13 +37,13 @@ This module reads events from the evt_rcrdr module and delineates them into pack
 
 The system follows the reference user data path.
 
-<img src="images/Schematic.gif" align="center" />
+[[images/Schematic.gif|align=center]]
 
 == Packet Format ==
 
 Following the Ethernet, IP, and UDP headers, there are 4 reserved bits, then 4 bits indicating the version of the buffer monitoring system, then 8 bits indicating the number of event types excluding the Timestamp event type. This is followed by a 32 bit sequence number (starting at 0) and a list of the queue sizes before the first short event. A series of short events then follows. Periodic Time Stamps make it possible to keep track of the exact time of each event.
 
-<img src="images/Pkt_format.gif" align="center" />
+[[images/Pkt_format.gif|align=center]]
 
 There are four event types:
 
@@ -51,7 +51,7 @@ There are four event types:
 
 2- Timestamp Event: Periodically recorded to keep the time updated.
 
-<img src="images/Evt_format.gif" align="center" />
+[[images/Evt_format.gif|align=center]]
 
 == What to do From Here ==
 
