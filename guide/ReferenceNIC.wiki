@@ -2,7 +2,7 @@
 =!! [[%TOPIC%|Reference NIC]] =
 === NetFPGA: Four Port Network Interface Card (NIC) ===
 
-The NetFPGA reference NIC design implements a quad-port Gigabit Ethernet Network Interface Card (NIC) function. The design supports the set of features described below. Each feature has a corresponding test ([[BetaReleaseRegressionTests#NIC_Tests|Beta_Release_Regression_Tests#NIC_Tests]]) that verifies the functionality of that feature. A master regression test is included with the NIC distribution that allows a single script to test most features.
+The NetFPGA reference NIC design implements a quad-port Gigabit Ethernet Network Interface Card (NIC) function. The design supports the set of features described below. Each feature has a corresponding test ([[BetaReleaseRegressionTests#wiki-NIC_Tests|NIC_Tests]]) that verifies the functionality of that feature. A master regression test is included with the NIC distribution that allows a single script to test most features.
 
 Functionally, the NetFPGA implements a quad-port GiGE NIC that:
 * fits into a 32-bit, 33 MHz PCI slot of a Host PC
@@ -26,25 +26,25 @@ Functionally, the NetFPGA implements a quad-port GiGE NIC that:
 
 The NIC does not:
 * Transport jumbo frames
-<blockquote>
+<pre>
 Ethernet packets with a length > 2,000 bytes are not supported <br />
-</blockquote>
+</pre>
 * support Virtual LANs (VLAN)
-<blockquote>
+<pre>
 VLANs were not tested in the Beta 1.0 release <br />
-</blockquote>
+</pre>
 * support IPV6
-<blockquote>
+<pre>
 IPV6 was not tested for the Beta 1.0 release <br />
-</blockquote>
+</pre>
 * connect to Ethernets links running at 10 Mbps or 100 Mbps
-<blockquote>
+<pre>
 (it only operates at a link speed of 1 Gbps) <br />
-</blockquote>
+</pre>
 * operate in a non-promiscuous mode
-<blockquote>
+<pre>
 (all packets received are forwarded up to the host) <br />
-</blockquote>
+</pre>
 
 Details about how each feature is tested is documented in the [[BetaReleaseRegressionTests#NIC_Tests|NIC Regression Test document]].
 
