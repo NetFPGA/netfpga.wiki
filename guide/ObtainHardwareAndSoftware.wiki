@@ -145,9 +145,9 @@ During shipment, the printed circuit board can vibrate or shake within the chasi
 
 A third-party vendor has just started building complete system with the NetFPGA hardware and software pre-installed. The complete turn-key system, including the NetFPGA card, are available from Accent Technolgy Inc.
 
-http://www.accenttechnologyinc.com/product_details.php?category_id=0&item_id=1
+[[http://www.accenttechnologyinc.com/product_details.php?category_id=0&item_id=1]]
 
-[[images/Prebuilt_NetFPGA_System.jpg]]
+[[images/Prebuilt_NetFPGA_System.jpg|float|align=right]]
 
 During shipment, the printed circuit board can vibrate or shake within the chasis causing mechanical damage. Systems should not be shipped with the NetFPGA card pre-installed. Cards should be shipped separately from the chassis and installed on site to avoid damage.
 
