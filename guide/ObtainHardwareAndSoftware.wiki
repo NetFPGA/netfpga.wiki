@@ -35,7 +35,7 @@ To install a NetFPGA, you will need to open the case to your computer. To minimi
 
 The most cost-effective way to build a high-performance NetFPGA host system is to purchase the components from on-line vendors and assemble your own machine. This effort is not for the faint of heart, however, as you will need to place multiple orders for components and have the time to assemble and test the PC. We assembled all of the nf-test machines at Stanford University. You can use the Bill of Materials (BOM) below to do the same.
 
-[[images/CAD_PC.jpg|float|align=right|size="500"]]
+[[images/CAD_PC.jpg|float|align=right|width="250"]]
 
 == List of PC Components ==
 
@@ -139,7 +139,7 @@ To use the card in the Dell 2950, a laser-cut extender was built to enable the c
 
 During shipment, the printed circuit board can vibrate or shake within the chasis causing mechanical damage. Systems should not be shipped with the NetFPGA card pre-installed.
 
-[[images/NetFPGA_in_Dell_2950.jpg|float|align=right|size="100"]]
+[[images/NetFPGA_in_Dell_2950.jpg|float|align=right|width="100"]]
 
 == Purchase a Pre-built Machine ==
 
