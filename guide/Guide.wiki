@@ -26,7 +26,7 @@ Another way to modify the NetFPGA is to start with the reference router and exte
 
 A block diagram that shows the major components of NetFPGA platform is shown below.
 
-[[images/Block_diagram.gif]]
+[[images/Block_diagram.gif|right]]
 
 The NetFPGA platform contains one large Xilinx Virtex2-Pro 50 FPGA which is programmed with user-defined logic and has a core clock that runs at 125MHz. The NetFPGA platform also contains one small Xilinx Spartan II FPGA holding the logic that implements the control logic for the PCI interface to the host processor.
 
