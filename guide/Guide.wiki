@@ -1,4 +1,4 @@
-<img src="images/NetFPGA_Logo.gif" align="right" />
+[[images/NetFPGA_Logo.gif|align=center]]
 
 = Introduction =
 
@@ -8,13 +8,13 @@ The NetFPGA is a low-cost platform, primarily designed as a tool for teaching ne
 
 At a high level, the board contains four 1 Gigabit/second Ethernet (GigE) interfaces, a user programmable Field Programmable Gate Array (FPGA), and four banks of locally-attached Static and Dynamic Random Access Memory (SRAM and DRAM). It has a standard PCI interface allowing it to be connected to a desktop PC or server. A reference design can be downloaded from the http://NetFPGA.org website that contains a hardware-accelerated Network Interface Card (NIC) or an Internet Protocol Version 4 (IPv4) router that can be readily configured into the NetFPGA hardware. The router kit allows the NetFPGA to interoperate with other IPv4 routers.
 
-[[images/System_Diagram_1.gif|align=right]]
+[[images/System_Diagram_1.gif|align=center]]
 
 The NetFPGA offloads processing from a host processor. The host's CPU has access to main memory and can DMA to read and write registers and memories on the NetFPGA. Unlike other open-source projects, the NetFPGA provides a hardware-accelerated hardware datapath. The NetFPGA provides a direct hardware interface connected to four GigE ports and multiple banks of local memory installed on the card.
 
 NetFPGA packages (NFPs) are available that contain source code (both for hardware and software) that implement networking functions. Using the reference router as an example, there are three main ways that a developer can use the NFP. In the first usage model, the default router hardware can be configured into the FPGA and the software can be modified to implement a custom protocol.
 
-<img src="images/System_Diagram_2.gif" align="right" />
+[[images/System_Diagram_2.gif|align=right]]
 
 Another way to modify the NetFPGA is to start with the reference router and extend the design with a custom user module. Finally, it is also possible to implement a completely new design where the user can place their own logic and data processing functions directly in the FPGA.
 
@@ -26,7 +26,7 @@ Another way to modify the NetFPGA is to start with the reference router and exte
 
 A block diagram that shows the major components of NetFPGA platform is shown below.
 
-<img src="images/Block_diagram.gif" />
+[[images/Block_diagram.gif]]
 
 The NetFPGA platform contains one large Xilinx Virtex2-Pro 50 FPGA which is programmed with user-defined logic and has a core clock that runs at 125MHz. The NetFPGA platform also contains one small Xilinx Spartan II FPGA holding the logic that implements the control logic for the PCI interface to the host processor.
 
@@ -102,7 +102,7 @@ The first thing to be done is putting the board in the the box and making sure i
 
 This section describes some walkthroughs to help in using the distributed source code. Each walkthrough will deal with a different aspect of using the reference designs. Some sections will be marked as optional reading. These sections explain what is going on behind the scenes to put things together and are not within the main focus of the walkthrough. The walkthroughs are the following:
 
-<img src="images/HW_SW_Diagram.gif" />
+[[images/HW_SW_Diagram.gif]]
 
 [[ReferenceNICWalkthrough|Reference NIC Walkthrough]]: Mainly an introduction to the software/hardware interface. How to make software talk to the hardware.
 
