@@ -386,7 +386,7 @@ Num bytes sent from port 3:            0</pre>
 
 == Reference Pipeline ==
 
-[[images/ReferencePipeline.jpg|text="Diagram of the reference pipeline"|float|align=right]] 
+[[images/ReferencePipeline.jpg|text="Diagram of the reference pipeline"|float|align=right|width=250px]] 
 
 The division of the hardware into modules was hinted at in the previous section. Understanding these modules is essential in making the most of the available designs. The distributed projects in the NFP, including the NIC, all follow the same modular structure. This design is a pipeline where each stage is a separate module. A diagram of the pipeline is shown on the right.
 
