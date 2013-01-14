@@ -25,15 +25,13 @@ You can create your own bootable CentOS DVD by downloading an ISO [http://www.mi
 
 Burn the image onto a DVD:
 
-<img src="images/CentOS_DVD.jpg" align="center" />
-
 Install CentOS http://netfpga.org/CentOS_Install.pdf
 
 * Modify your grub.conf file so that that kernel will be able to allocate memory space for the NetFPGA 
 ** Log in to the test computer as root
 ** Type: gnome-text-editor /boot/grub/grub.conf
 ** Add the line:uppermem 524288 before the kernel line, as shown below
-<img src="images/Grub.jpg" align="center" />
+[[images/Grub.jpg|center]]
 
 * Add the following text at the end the kernel line: vmalloc=256M 
 ** The vmalloc=256M text itself needs to be on the same line as kernel.
