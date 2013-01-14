@@ -49,25 +49,22 @@ Installation instructions are available on-line: http://java.sun.com/javase/6/we
 
 <pre>  Dependencies Resolved
   
-  '''<tt>=========================================================================</tt>'''
+  =========================================================================
    Package                 Arch       Version          Repository        Size
-  '''<tt>=========================================================================</tt>'''
+  =========================================================================
   Installing:
    java-1.6.0-sun-compat   i586       1.6.0.06-1jpp    jpackage-generic-nonfree
   54 k
   
   Transaction Summary
-  '''<tt>=========================================================================</tt>'''
+  =========================================================================
   Install      1 Package(s)
   Update       0 Package(s)
   Remove       0 Package(s)
   Total download size: 54 k
   Is this ok [y/N]: y
   Downloading Packages:
-{| border="1"
-|-
   (1/1): java-1.6.0-sun-com 100% ||=========================||  54 kB    00:00
-|}
 
   Running Transaction Test
   Finished Transaction Test
