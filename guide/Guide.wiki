@@ -8,13 +8,13 @@ The NetFPGA is a low-cost platform, primarily designed as a tool for teaching ne
 
 At a high level, the board contains four 1 Gigabit/second Ethernet (GigE) interfaces, a user programmable Field Programmable Gate Array (FPGA), and four banks of locally-attached Static and Dynamic Random Access Memory (SRAM and DRAM). It has a standard PCI interface allowing it to be connected to a desktop PC or server. A reference design can be downloaded from the http://NetFPGA.org website that contains a hardware-accelerated Network Interface Card (NIC) or an Internet Protocol Version 4 (IPv4) router that can be readily configured into the NetFPGA hardware. The router kit allows the NetFPGA to interoperate with other IPv4 routers.
 
-[[images/System_Diagram_1.gif|align=center]]
+[[images/System_Diagram_1.gif|float|right]]
 
 The NetFPGA offloads processing from a host processor. The host's CPU has access to main memory and can DMA to read and write registers and memories on the NetFPGA. Unlike other open-source projects, the NetFPGA provides a hardware-accelerated hardware datapath. The NetFPGA provides a direct hardware interface connected to four GigE ports and multiple banks of local memory installed on the card.
 
 NetFPGA packages (NFPs) are available that contain source code (both for hardware and software) that implement networking functions. Using the reference router as an example, there are three main ways that a developer can use the NFP. In the first usage model, the default router hardware can be configured into the FPGA and the software can be modified to implement a custom protocol.
 
-[[images/System_Diagram_2.gif|align=right]]
+[[images/System_Diagram_2.gif|center]]
 
 Another way to modify the NetFPGA is to start with the reference router and extend the design with a custom user module. Finally, it is also possible to implement a completely new design where the user can place their own logic and data processing functions directly in the FPGA.
 
@@ -56,7 +56,7 @@ We encourage feedback and discussion about the progress and problems with the Ne
 
 === Track Bugs ===
 
-We track and maintain bugs using GitHub issues [https://github.com/NetFPGA/netfpga/issues BugZilla]
+We track and maintain bugs using GitHub issues [https://github.com/NetFPGA/netfpga/issues GitHub-issues]
 
 === NetFPGA Forums ===
 
