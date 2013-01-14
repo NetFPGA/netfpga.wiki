@@ -70,7 +70,7 @@ We've created a forum where users can post their questions and have them answere
 
 == NO GUARANTEES ==
 
-We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[http://netfpga.org/1G_license.html]](license).
+We do not guarantee that any or all of the NetFPGA components will work for you. FPGAs allow for an enormous range of freedom in the implementation of circuits. We do not guarantee that anything you get from us will not damage the hardware on the NetFPGA, the software on the PC, or anything else. And finally we do not guarantee that you will get support. However, we do guarantee that we did/will do our best. Hence, the [[license|http://netfpga.org/1G_license.html]].
 
 = Obtain Hardware and Software =
 
