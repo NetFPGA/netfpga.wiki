@@ -56,7 +56,7 @@ Hopefully you still remember the [[ReferenceNICWalkthrough#wiki-Reference_Pipeli
 
 The user data path is 64-bits wide running at 125MHz. This would give the data path a peak bandwidth of 8Gbps. Packets are passed between modules using a fifo-like simple push interface with four signals: WR, RDY, DATA, and CTRL. The WR and RDY signals are each one bit wide while the CTRL is 8 bits wide and the DATA is 64 bits wide. Say module ''i_ wants to push a packet to module _i+1'' . When ''i+1'' is ready to accept some data, it will assert the RDY signal. Module ''i_ then puts the packet data on the DATA bus, sets the CTRL bus according to the data it is transmitting (the values of the CTRL bus are discussed later), and raises the WR signal whenever it is ready to send. Module _i+1'' should be ready to latch the data transmitted the next clock cycle after asserting the RDY signal. If module ''i+1'' cannot accept anymore data, it will deassert the RDY signal '''at least one clock cycle before''' the data should stop arriving. The figure below demonstrates a valid transaction. 
 
-[[images/ModuleInterface.svg|frame|alt="Packet hand-off between two consecutive modules."|float|align=left|width=500px]]
+[[images/ModuleInterface.png|frame|alt="Packet hand-off between two consecutive modules."|float|align=left|width=500px]]
 
 
 
@@ -66,7 +66,7 @@ The CTRL bus is used for two purposes. The first is to distinguish module header
 
 The Rx Queues create a module header when they receive a packet and prepend it to the beginning of the packet. The Rx queues store the length of the packet in bytes at the lowest 16 bits of the module header, the source port as a binary-encoded number (port 0 is MAC port 0 and port 1 is CPU port 0, ...) in bits 16&ndash;31, and the packet length in 64-bit words in bits 32&ndash;47. We call this module header the IOQ module header.
 
-[[images/PacketFormat.svg|frame|alt="Format of a packet as it passes through the hardware pipeline."|float|align=right|width=600px]]
+[[images/PacketFormat.png|frame|alt="Format of a packet as it passes through the hardware pipeline."|float|align=right|width=600px]]
 
 The Input Arbiter selects an Rx queue to service and pushes a packet into the Output Port Lookup module without modifying the module header. The Output Port Lookup module decides which output port(s) a packet goes out of and writes the output ports selection as a one-hot-encoded number into bits 48&ndash;63 of the IOQ module header. This number has a one for every port the packet should go out on where port 0 is MAC0, port 1 is CPU0, port 2 is MAC1, ...
 
