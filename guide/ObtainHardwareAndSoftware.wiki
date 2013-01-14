@@ -155,8 +155,6 @@ During shipment, the printed circuit board can vibrate or shake within the chasi
 
 The Beta release of the NetFPGA Package (NFP) contains the source code for gateware, system software, and regression tests. The NFP includes an IPv4 Router, a four-port NIC, an IPv4 Router with Output Queues Monitoring System, the PW-OSPF software that interacts with the IPv4 Router (SCONE), and the Router Kit which is a daemon that reflects the routing table and ARP cache from the Linux host to the IPv4 router on NetFPGA.
 
-'''The instructions in this section have been superseded by the instructions in the [[InstallSoftware12|Install Software 1.2]] section below.'''
-
 == Register to download the NetFPGA Package (NFP) ==
 
 To download the NFP:
