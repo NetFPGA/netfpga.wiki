@@ -4,13 +4,13 @@
 Note there is a newer version of the Package available. The install steps have been simplified. This page exists for archival purposes only.
 
 
-[[#wiki-Installing_an_Operating_System_on_the_Host_PC|Installing an Operating System on the Host PC]]:
+[[InstallSoftware10#wiki-Installing_an_Operating_System_on_the_Host_PC|Installing an Operating System on the Host PC]]:
 Describes how to install CentOS on the host computer 
 
-[[#wiki-Software_installation|Software installation]]:
+[[InstallSoftware10#wiki-Software_installation|Software installation]]:
 Install the NetFPGA device driver and self-test program & bitfile 
 
-[[#wiki-Install_CAD_Tools|Install CAD Tools]]:
+[[InstallSoftware10#wiki-Install_CAD_Tools|Install CAD Tools]]:
 Install Computer Aided Design tools to enable synthesis and simulation of hardware circuits (Optional)
 
 == Installing an Operating System on the Host PC ==
