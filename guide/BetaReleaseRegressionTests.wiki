@@ -45,48 +45,73 @@ Done
 
 === Test 1.3: nf2c[0-3] interfaces present in system with  ''one'' NetFPGA card ===
 
-; Owner : Glen
-; Description : Booting system with single NetFPGA board results in nf2c[0-3] 
-      <br />* Test using  <tt>ls /sys/class/net</tt>  and searching for nf2c*
-      <br />* Test using  <tt>ifconfig -a</tt>  and searching for nf2c*
+; Owner : 
+Glen
+; Description : 
+Booting system with single NetFPGA board results in nf2c[0-3] 
+
+Test using  <tt>ls /sys/class/net</tt>  and searching for nf2c
+
+Test using  <tt>ifconfig -a</tt>  and searching for nf2c
 ; Prerequisites : 
-      <br />* Driver should be compiled and installed
-      <br />* Machine should have  ''one'' NetFPGA cards installed
-; Location : projects/driver/regress/verify_4_interfaces
-; Regression suite : Yes
-; Release  : 1.0
+Driver should be compiled and installed
+Machine should have  ''one'' NetFPGA cards installed
+; Location : 
+projects/driver/regress/verify_4_interfaces
+; Regression suite : 
+Yes
+; Release  : 
+1.0
 ; Known bugs/issues : 
-; Due date : Done
+; Due date : 
+Done
 
 === Test 1.4: Ability to load driver with modprobe ===
 
-; Owner : Glen
-; Description : The driver should be loadable with  <tt>modprobe</tt> .
-      <br /> Note: Driver loading on boot uses modprobe. A success for test " ''nf2c[0-3] interfaces present in system with one NetFPGA card'' " implies success for this test.
-; Invocation : None (Test covered by "nf2c[0-3] interfaces present in system with one NetFPGA card")
-; Output : None
-; Regression suite : Yes
+; Owner : 
+Glen
+; Description : 
+The driver should be loadable with  <tt>modprobe</tt> .
+      
+Note: Driver loading on boot uses modprobe. A success for test " ''nf2c[0-3] interfaces present in system with one NetFPGA card'' " implies success for this test.
+; Invocation : 
+None (Test covered by "nf2c[0-3] interfaces present in system with one NetFPGA card")
+; Output : 
+None
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Done
+; Due date : 
+Done
 
 === Test 1.5: Driver advertises MTU of 1500 bytes ===
 
-; Owner : Glen
-; Description : The driver advertises a maximum MTU of 1500 bytes to kernel. (This MTU excludes the Ethernet header and the Ethernet FCS.)
-      <br /> On a system with at least 1 NetFPGA card and the driver installed, run:
+; Owner : 
+Glen
+; Description : 
+The driver advertises a maximum MTU of 1500 bytes to kernel. (This MTU excludes the Ethernet header and the Ethernet FCS.)
+
+On a system with at least 1 NetFPGA card and the driver installed, run:
 <pre> ifconfig nf2c0
 </pre>
-      <br /> One of the lines should display the MTU. The MTU should state 1500 bytes. Example:
-      <br />: <tt>UP BROADCAST RUNNING MULTICAST  <b>MTU:1500</b>  Metric:1</tt> 
-; Location : projects/driver/regress/verify_mtu
-; Regression suite : yes
+
+One of the lines should display the MTU. The MTU should state 1500 bytes. Example:
+
+<tt>UP BROADCAST RUNNING MULTICAST  <b>MTU:1500</b>  Metric:1</tt> 
+; Location : 
+projects/driver/regress/verify_mtu
+; Regression suite : 
+yes
 ; Known bugs/issues : 
-; Due date : Done
+; Due date : 
+Done
 
 === Test 1.6: IP address can be assigned to nf2cX interfaces ===
 
-; Owner : Adam
-; Description : Perl script that clears all IP addresses from nf2c0-nf2c4. Sets the IP address for each interface and then checks the ifconfig to verify that the IP was set. 
+; Owner : 
+Adam
+; Description : 
+Perl script that clears all IP addresses from nf2c0-nf2c4. Sets the IP address for each interface and then checks the ifconfig to verify that the IP was set. 
 ; Location : 
 <pre> reference_router/regress/test_interface
 </pre>
@@ -96,10 +121,13 @@ Done
  Testing IP assignment to nf2c2...Success
  Testing IP assignment to nf2c3...Success
 </pre>
-; Regression suite : Yes
-; Target : Alpha
+; Regression suite : 
+Yes
+; Target : 
+Alpha
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 == Test 2: Hardware Tests ==
 
