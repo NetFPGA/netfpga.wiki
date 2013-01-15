@@ -236,9 +236,9 @@ The features exercised by regression test suite are the '''only''' features we w
 
 For more information on the features we support, as defined by tests, see the following:
 * The NIC supports a set of [[ReferenceNIC|features]] 
-** The details of how each feature is tested is described in the NIC Regression test document available both on the [[BetaReleaseRegressionTests#NIC_Tests|Wiki]] and [http://netfpga.org/static/beta_release_regression_tests.html#NIC_Tests Web].
+** The details of how each feature is tested is described in the NIC Regression test document available on the [[BetaReleaseRegressionTests#wiki-NIC_Tests|Wiki]].
 * The Reference Router (RR) supports a set of [[ReferenceRouter|features]] 
-** The details of how each feature is tested is described in the RR Regression test, a large document available both on the [[BetaReleaseRegressionTests#Router_Tests|Wiki]] and [http://netfpga.org/static/beta_release_regression_tests.html#Router_Tests Web].
+** The details of how each feature is tested is described in the RR Regression test, a large document available on the [[BetaReleaseRegressionTests#wiki-Router_Tests|Wiki]].
 Please make sure that you have successfully completed the selftest before proceeding to the regression tests. <!-- To synthesize a new bitfile from source, you will also need to have Xilinx ISE installed.  --> <!--  '''If any steps in the installation process fail, please email a detailed description of your issue to netfpga-beta@lists.stanford.edu''' -->
 
 == Connect Ethernet test cables ==
@@ -247,7 +247,7 @@ Please make sure that you have successfully completed the selftest before procee
 * Connect 'eth2' to 'nf2c1' (c1 is the port one away from the mainboard) <br /> 
 ** The location of your eth1 and eth2 ports may vary depending on your NIC
 ** The photo below shows the configuration of a nf-test machine <br /> 
-*** [[images/Ethernet_Test_Cables.jpg|align=center]]
+[[images/Ethernet_Test_Cables.jpg|align=center]]
 
 == Log in as root through X session ==
 
