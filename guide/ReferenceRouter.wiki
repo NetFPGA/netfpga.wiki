@@ -12,7 +12,7 @@ The NetFPGA Reference Router (RR):
 NetFPGA hardware platform to forward packets at full wire-speed.
 * has FPGA hardware that can be obtained from a 3rd party source and integrates into a standard Host PC that can be purchased as a system or assembled from commodity, off the shelf parts.
 * has the major components shown in the diagram below
-<img src="images/HW_SW_Diagram.gif />
+[[images/HW_SW_Diagram.gif]]
 * supports the features tested by the Reference Router Regression Tests and includes a
 master regression test suite that exercises each of the supported features in the regression test.
 * comes with Guide that describe how to install and use the NetFPGA and reference router
