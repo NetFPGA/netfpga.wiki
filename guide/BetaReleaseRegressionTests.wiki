@@ -352,14 +352,14 @@ Done
 Surender
 ; Description : 
 Send 300 packets to each interface from an external card with either IP header options or version other than 4. Packets should be sent to the CPU. Check the counters.
-
-## Initialize netfpga hardware
-##  Send 300 packet with IP_Version = 0x5 with random size from external ethernet port to router port
-## Check that packet are forwarded to CPU
-## Get the drop counter for the router port.
-## Check that drop counter is 300.
-## Repeat test for other router port.
-
+<ol>
+# Initialize netfpga hardware
+#  Send 300 packet with IP_Version = 0x5 with random size from external ethernet port to router port
+# Check that packet are forwarded to CPU
+# Get the drop counter for the router port.
+# Check that drop counter is 300.
+# Repeat test for other router port.
+</ol>
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_nonipv4_packet
