@@ -227,6 +227,7 @@ Yes
 Glen
 ; Description : 
 Verify that packets are dropped correctly and only at the SRAM output queues. Test using loopback functionality on PHY.
+<ol>
 # Set PHY to loopback via MDIO
 # Disable output queues
 # Send in 10,000 maximum sized packets (1514 bytes) equally distributed between all four ports. This should be sufficient to fill up all SRAM queues. (1,514 * 10,000 = 15,140,000 bytes = 15 MB approx).
@@ -235,7 +236,7 @@ Verify that packets are dropped correctly and only at the SRAM output queues. Te
 #* Number of bytes arriving at SRAM output queues is identical to bytes exiting Ethernet MAC queues
 #* Number of bytes dropped + number of bytes stored = number of bytes sent
 # Verify that packets can still be sent/received through NetFPGA interfaces
-
+</ol>
 ; Location : 
 reference_nic/regress/test_loopback_drop
 ; Regression suite : 
@@ -273,7 +274,7 @@ Perl script that clears all IP addresses from nf2c0-nf2c4. Sets the IP address f
 Jad
 ; Description : 
 Send 10000 packets from the CPU on each port and check they are received correctly on an external interface. Check the counters.
-
+<ol>
 # Connect nf2c0 to eth1 and nf2c1 to eth2
 # put the PHY for ports 2 and 3 in internal loopback mode
 # Send 10000 packets of random lengths out of the nf2cX interfaces
@@ -282,7 +283,7 @@ Send 10000 packets from the CPU on each port and check they are received correct
 # Check that the Tx MAC counters show 10000 packets sent on each port
 # Check that the Tx MAC counters show the correct number of bytes sent on each port
 # Check that output port lookup counters show 40000 packets sent from the CPU
-
+</ol>
 ; Prerequisites :
 Run as root
 ; Location : 
@@ -302,12 +303,13 @@ Complete
 Surender
 ; Description : 
 Send 300 packets to each interface from an external card with MAC addresses that do not match the ports they are received on. Check the counters.
+<ol>
 # Initialize netfpga hardware
 #  Send 300 packet with wrong DA with random size from external ethernet port to router port
 # Get the drop counter for the router port.
 # Check that drop counter is 300.
 # Repeat test for other router port.
-
+</ol>
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_wrong_dest_mac
@@ -326,14 +328,14 @@ Done
 Surender
 ; Description : 
 Send 300 packets to each interface from an external card with an Ethertype that is not IP. Packets should be sent to the CPU. Check the counters.
-
+<ol>
 # Initialize netfpga hardware
 #  Send 300 packet with EtherType= 0x802 with random size from external ethernet port to router port
 # Get the drop counter for the router port.
 # Check that packet are forwarded to CPU
 # Check that drop counter is 300.
 # Repeat test for other router port.
-
+</ol>
 ; Prerequisites : 
 ; Location :
 projects/reference_router/regress/test_nonip_packet
@@ -374,67 +376,91 @@ Done
 
 ==== Test 2.2.5: Receiving packets with IP TTL <= 1 ====
 
-; Owner : Surender
-; Description : Send 300 packets to each interface from an external card with IP time-to-live=1 or 0. Packets should be sent to the CPU. Check the counters.
-      <br /># Initialize netfpga hardware
-      <br />#  Send 300 packet with TTL = 0x0 with random size from external ethernet port to router port
-      <br /># Check that packet are forwarded to CPU
-      <br /># Get the drop counter for the router port.
-      <br /># Check that drop counter is 300.
-      <br /># Repeat test for other router port.
+; Owner : 
+Surender
+; Description : 
+Send 300 packets to each interface from an external card with IP time-to-live=1 or 0. Packets should be sent to the CPU. Check the counters.
+<ol>
+# Initialize netfpga hardware
+#  Send 300 packet with TTL = 0x0 with random size from external ethernet port to router port
+# Check that packet are forwarded to CPU
+# Get the drop counter for the router port.
+# Check that drop counter is 300.
+# Repeat test for other router port.
+</ol>
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_invalidttl_packet
 ; Output : 
 <pre>  SUCCESS!
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
 ; Due date : 
 Done
 
 ==== Test 2.2.6: LPM Misses ====
 
-; Owner : Adam
-; Description : Send 300 packets to each interface from an external card to an IP address that does not match in the routing table. Packets should be sent to the CPU. Check LPM miss counter.
-; Prerequisites : Run as root, Reference Router bitfile is loaded 
-; Location : projects/reference_router/regress/test_lpm_misses
+; Owner : 
+Adam
+; Description : 
+Send 300 packets to each interface from an external card to an IP address that does not match in the routing table. Packets should be sent to the CPU. Check LPM miss counter.
+; Prerequisites : 
+Run as root, Reference Router bitfile is loaded 
+; Location : 
+projects/reference_router/regress/test_lpm_misses
 ; Output : 
 <pre> SUCCESS!
 </pre>
-; Regression suite : Yes
-; Known bugs/issues : Ignore 'Scalars leaked: 1'
-; Due date : Complete
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+Ignore 'Scalars leaked: 1'
+; Due date : 
+Complete
 
 ==== Test 2.2.7: ARP Misses ====
 
-; Owner : Adam
-; Description : Send 300 packets to each interface from an external card such that the routing table matches, but the ARP table misses. Packets should be sent to the CPU. Check ARP miss counter.
-; Prerequisites : Run as root, Reference Router bitfile is loaded
-; Location : /projects/reference_router/regress/test_arp_misses
+; Owner : 
+Adam
+; Description : 
+Send 300 packets to each interface from an external card such that the routing table matches, but the ARP table misses. Packets should be sent to the CPU. Check ARP miss counter.
+; Prerequisites : 
+Run as root, Reference Router bitfile is loaded
+; Location : 
+/projects/reference_router/regress/test_arp_misses
 ; Output : 
 <pre> SUCCESS!
 </pre>
-; Regression suite : Yes
-; Known bugs/issues : Ignore 'Scalars leaked: 1'
-; Due date : Complete
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+Ignore 'Scalars leaked: 1'
+; Due date : 
+Complete
 
 ==== Test 2.2.8: Dropping packets with bad IP Checksum ====
 
-; Owner : Surender
-; Description : Send 300 IP packets to each interface from an external card with a bad IP header checksum. Check that the packets are all dropped. Check the counters.
-      <br /># Initialize netfpga hardware
-      <br />#  Send 300 packet with bad ip checksum with random size from external ethernet port to router port
-      <br /># Get the drop counter for the router port.
-      <br /># Check that drop counter is 300.
-      <br /># Repeat test for other router port.
+; Owner : 
+Surender
+; Description : 
+Send 300 IP packets to each interface from an external card with a bad IP header checksum. Check that the packets are all dropped. Check the counters.
+<ol>
+# Initialize netfpga hardware
+#  Send 300 packet with bad ip checksum with random size from external ethernet port to router port
+# Get the drop counter for the router port.
+# Check that drop counter is 300.
+# Repeat test for other router port.
+</ol>
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_badipchecksum_packet
 ; Output : 
 <pre>  SUCCESS!
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
 ; Due date : 
 Done
@@ -442,218 +468,295 @@ Done
 ==== Test 2.2.9: IP Destination Address Filter Hit ====
 
 ; Owner : Surender
-; Description : Send 300 packets to each interface from an external card destined to IP addresses in the destination IP filter table (such as the router's IP addresses). Packets should be sent to the CPU. Check the counters.
+; Description : 
+Send 300 packets to each interface from an external card destined to IP addresses in the destination IP filter table (such as the router's IP addresses). Packets should be sent to the CPU. Check the counters.
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_ipdest_filter_hit
 ; Output : 
 <pre>  SUCCESS
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
 ; Due date : 
 Done
 
 ==== Test 2.2.10: Packet Forwarding ====
 
-; Owner : Adam
-; Description : Send 1000 packets to each eth1 with the routing table and arp table entries to route the traffic to eth2. Send 1000 packets to each eth2 with the routing table and arp table entries to route the traffic to eth1. This generates a routing table and an ARP table hit. 
-; Prerequisites : Run as root, Reference Router bitfile loaded
-; Location : /projects/reference_router/regress/test_packet_fowarding
+; Owner : 
+Adam
+; Description : 
+Send 1000 packets to each eth1 with the routing table and arp table entries to route the traffic to eth2. Send 1000 packets to each eth2 with the routing table and arp table entries to route the traffic to eth1. This generates a routing table and an ARP table hit. 
+; Prerequisites : 
+Run as root, Reference Router bitfile loaded
+; Location : 
+/projects/reference_router/regress/test_packet_fowarding
 ; Output : 
 <pre> SUCCESS!
 </pre>
-; Regression suite : Yes
-; Known bugs/issues : Ignore 'Scalars leaked: 1'
-; Due date : Complete
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+Ignore 'Scalars leaked: 1'
+; Due date : 
+Complete
 
 ==== Test 2.2.11: Longest Prefix Matching ====
 
-; Owner : Adam
-; Description : Insert two entries in the table with one entry being a subnet of the other. Send 100 packets matching the longer prefix and check that it was received on the correct interface.
-; Prerequisites : Run as root, Reference Router bitfile loaded
-; Location : /project/reference_router/regress/test_lpm
+; Owner : 
+Adam
+; Description : 
+Insert two entries in the table with one entry being a subnet of the other. Send 100 packets matching the longer prefix and check that it was received on the correct interface.
+; Prerequisites : 
+Run as root, Reference Router bitfile loaded
+; Location : 
+/project/reference_router/regress/test_lpm
 ; Output : 
 <pre> SUCCESS!
 </pre>
-; Regression suite : Yes
-; Known bugs/issues : Ignore 'Scalars leaked: 1'
-; Due date : Complete
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+Ignore 'Scalars leaked: 1'
+; Due date : 
+Complete
 
 ==== Test 2.2.12: Longest Prefix Matching Next Hop ====
 
-; Owner : Adam
-; Description : Insert an entry in the routing table with next hop 0.0.0.0 then send 100 packets to that subnet. Check that the packets are being sent with the next hop set as the destination address.
-; Prerequisites : Run as root, Reference Router bitfile loaded
-; Location : /project/reference_router/regress/test_lpm_next_hop
+; Owner : 
+Adam
+; Description : 
+Insert an entry in the routing table with next hop 0.0.0.0 then send 100 packets to that subnet. Check that the packets are being sent with the next hop set as the destination address.
+; Prerequisites : 
+Run as root, Reference Router bitfile loaded
+; Location : 
+/project/reference_router/regress/test_lpm_next_hop
 ; Output : 
 <pre> SUCCESS!
 </pre>
-; Regression suite : Yes
-; Known bugs/issues : Ignore 'Scalars leaked: 1'
-; Due date : Complete
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+Ignore 'Scalars leaked: 1'
+; Due date : 
+Complete
 
 ==== Test 2.2.13: Packets dropped when internal queues overflow (loopback) ====
 
-; Owner : Glen
-; Description : Verify that packets are dropped correctly and only at the SRAM output queues. Test using loopback functionality on PHY.
-      <br /># Set PHY to loopback via MDIO
-      <br /># Disable output queues
-      <br /># Send in 1000 maximum sized packets (1514 bytes) equally distributed between all four ports. This should be sufficient to fill up all SRAM queues. (1,514 * 1000 = 1,514,000 bytes = 1.5 MB approx. Each queue is 512 KB).
-      <br /># Read byte counters and verify:
-      <br />#* Number of bytes received is correct
-      <br />#* Number of bytes arriving at SRAM output queues is identical to bytes exiting Ethernet MAC queues
-      <br />#* Number of bytes dropped + number of bytes stored = number of bytes sent
-      <br /># Verify that packets can still be sent/received through NetFPGA interfaces
-; Location : reference_nic/regress/test_loopback_drop
-; Regression suite : yes
+; Owner : 
+Glen
+; Description : 
+Verify that packets are dropped correctly and only at the SRAM output queues. Test using loopback functionality on PHY.
+<ol>
+# Set PHY to loopback via MDIO
+# Disable output queues
+# Send in 1000 maximum sized packets (1514 bytes) equally distributed between all four ports. This should be sufficient to fill up all SRAM queues. (1,514 * 1000 = 1,514,000 bytes = 1.5 MB approx. Each queue is 512 KB).
+# Read byte counters and verify:
+#* Number of bytes received is correct
+#* Number of bytes arriving at SRAM output queues is identical to bytes exiting Ethernet MAC queues
+#* Number of bytes dropped + number of bytes stored = number of bytes sent
+# Verify that packets can still be sent/received through NetFPGA interfaces
+</ol>
+; Location : 
+reference_nic/regress/test_loopback_drop
+; Regression suite : 
+yes
 ; Known bugs/issues : 
-; Due date : 10/03/07
+; Due date : 
+10/03/07
 
 ==== Test 2.2.14: Output Queue Packet Limiting ====
 
 ; Owner : Jad
 ; Description : 
-      <br /># Set the maximum number of packets in the output queues to 10
-      <br /># Disable servicing the output queues
-      <br /># Send 10 packets that should be forwarded out of each port
-      <br /># Check the counters to verify that there are 10 packets in each output queue
-      <br /># Send 10 more packets to each output queue
-      <br /># Enable the output queues to receive the first 10 packets sent
-      <br /># Check the counters to verify that 10 packets were dropped at each output queue
-      <br /># Reset the output queues limits to 0xffffffff
+<ol>
+#Set the maximum number of packets in the output queues to 10
+# Disable servicing the output queues
+# Send 10 packets that should be forwarded out of each port
+# Check the counters to verify that there are 10 packets in each output queue
+# Send 10 more packets to each output queue
+# Enable the output queues to receive the first 10 packets sent
+# Check the counters to verify that 10 packets were dropped at each output queue
+# Reset the output queues limits to 0xffffffff
+</ol>
 ; Prerequisites :
-; Location : projects/reference_router/regress/test_oq_limit
+; Location : 
+projects/reference_router/regress/test_oq_limit
 ; Output : 
-<pre> Test PASSES
+<pre> 
+Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 ==== Test 2.2.15: IP Destination Address Filtering ====
 
-; Owner : Jad
+; Owner : 
+Jad
 ; Description :
-      <br /># Insert 192.168.4.1, 192.168.5.1, and 143.123.123.123 into the IP Destination Address Filter table
-      <br /># Send 10 packets to each of these IP addresses on each port.
-      <br /># Check that the packets are received by the CPU from each port
-      <br /># Remove 192.168.4.1 from the table, and add it in the routing table and the ARP table.
-      <br /># Repeat step 2, and check that the packets destined to 192.168.4.1 are forwarded.
+<ol>
+# Insert 192.168.4.1, 192.168.5.1, and 143.123.123.123 into the IP Destination Address Filter table
+# Send 10 packets to each of these IP addresses on each port.
+# Check that the packets are received by the CPU from each port
+# Remove 192.168.4.1 from the table, and add it in the routing table and the ARP table.
+# Repeat step 2, and check that the packets destined to 192.168.4.1 are forwarded.
+</ol>
 ; Prerequisites :
-; Location : projects/reference_router/regress/test_ipdest_filter
+; Location : 
+projects/reference_router/regress/test_ipdest_filter
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 ==== Test 2.2.16: CPU Output Queue Resizing ====
 
-; Owner : Jianying
+; Owner : 
+Jianying
 ; Description :
-      <br /># Clear the ARP table and the Routing Table
-      <br /># Set nf2c2 and nf2c3 PHYs in the loopback mode
-      <br /># Clear all four CPU Output Queues' dropped packet counter and dequeued packet counter
-      <br /># Set all four CPU Output Queue sizes to 12KB each. Disable CPU Output Queue dequeuing service
-      <br /># Generate 9 packets for each interface of eth1, eth2, nf2c2, nf2c3. Every packet is of size (1024-8)=1016 bytes. Send these packets out of the interfaces eth1, eth2, nf2c2, nf2c3
-      <br /># Check each CPU Output Queue stored packet counter is 8 packet and the dropped packet counter is 1
-      <br /># Then enable all four CPU Output Queue dequeuing service, check each CPU Output Queue dequeued packet counter is 8, and the first 8 packets sent out at eth1, eth2, nf2c2, nf2c3 match the 8 packets which the driver receives from the CPU Output Queues for nf2c0, nf2c1, nf2c2, nf2c3
-; Prerequisites : Run as root
-; Location : projects/reference_router/regress/test_oq_sram_sz_cpu
+<ol>
+# Clear the ARP table and the Routing Table
+# Set nf2c2 and nf2c3 PHYs in the loopback mode
+# Clear all four CPU Output Queues' dropped packet counter and dequeued packet counter
+# Set all four CPU Output Queue sizes to 12KB each. Disable CPU Output Queue dequeuing service
+# Generate 9 packets for each interface of eth1, eth2, nf2c2, nf2c3. Every packet is of size (1024-8)=1016 bytes. Send these packets out of the interfaces eth1, eth2, nf2c2, nf2c3
+# Check each CPU Output Queue stored packet counter is 8 packet and the dropped packet counter is 1
+# Then enable all four CPU Output Queue dequeuing service, check each CPU Output Queue dequeued packet counter is 8, and the first 8 packets sent out at eth1, eth2, nf2c2, nf2c3 match the 8 packets which the driver receives from the CPU Output Queues for nf2c0, nf2c1, nf2c2, nf2c3
+</ol>
+; Prerequisites : 
+Run as root
+; Location : 
+projects/reference_router/regress/test_oq_sram_sz_cpu
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 ==== Test 2.2.17: MAC Output Queue Resizing ====
 
-; Owner : Jianying
+; Owner : 
+Jianying
 ; Description :
-      <br /># Clear the ARP table and the Routing Table
-      <br /># Set nf2c2 and nf2c3 PHYs in the loopback mode
-      <br /># Clear all four MAC Output Queues' dropped packet counter and dequeued packet counter
-      <br /># Set all four MAC Output Queue sizes to 8KB each. Disable MAC Output Queue dequeuing service
-      <br /># Generate 5 packets for each interface of nf2c0, nf2c1, nf2c2, nf2c3. Every packet is of size (1024-8)=1016 bytes. Make the driver send these packets out of the interfaces nf2c0, nf2c1, nf2c2, nf2c3
-      <br /># Check each MAC Output Queue stored packet counter is 4 packet and the dropped packet counter is 1
-      <br /># Then enable all four MAC Output Queue dequeuing service, check each MAC Output Queue dequeued packet counter is 4, and the first 4 packets the driver sent out at nf2c0, nf2c1, nf2c2, nf2c3 match the 4 packets which the driver receives from eth1, eth2 and CPU Output Queues for nf2c2, nf2c3
-; Prerequisites : Run as root
-; Location : projects/reference_router/regress/test_oq_sram_sz_mac
+<ol>
+# Clear the ARP table and the Routing Table
+# Set nf2c2 and nf2c3 PHYs in the loopback mode
+# Clear all four MAC Output Queues' dropped packet counter and dequeued packet counter
+# Set all four MAC Output Queue sizes to 8KB each. Disable MAC Output Queue dequeuing service
+# Generate 5 packets for each interface of nf2c0, nf2c1, nf2c2, nf2c3. Every packet is of size (1024-8)=1016 bytes. Make the driver send these packets out of the interfaces nf2c0, nf2c1, nf2c2, nf2c3
+# Check each MAC Output Queue stored packet counter is 4 packet and the dropped packet counter is 1
+# Then enable all four MAC Output Queue dequeuing service, check each MAC Output Queue dequeued packet counter is 4, and the first 4 packets the driver sent out at nf2c0, nf2c1, nf2c2, nf2c3 match the 4 packets which the driver receives from eth1, eth2 and CPU Output Queues for nf2c2, nf2c3
+</ol>
+; Prerequisites : 
+Run as root
+; Location : 
+projects/reference_router/regress/test_oq_sram_sz_mac
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 ==== Test 2.2.18: Port Saturation via Loopback, small ====
 
-; Owner : Brandon
+; Owner : 
+Brandon
 ; Description :
-      <br /># Clear the ARP table and the routing Table
-      <br /># Set all ports to loopback mode
-      <br /># Clear all MAC counters
-      <br /># Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
-      <br /># Send 128B packets for up to (timeout) seconds, attempting to load each queue to 75% full
-      <br /># Send packets, attempting to maintain each queue at 75% full
-      <br /># Wait for packets to finish looping 
-      <br /># Print statistics for each interface
-      <br /># Reset PHY
-; Prerequisites : Run as root
-; Location : projects/reference_router/regress/test_burn_small
+<ol>
+# Clear the ARP table and the routing Table
+# Set all ports to loopback mode
+# Clear all MAC counters
+# Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
+# Send 128B packets for up to (timeout) seconds, attempting to load each queue to 75% full
+# Send packets, attempting to maintain each queue at 75% full
+# Wait for packets to finish looping 
+# Print statistics for each interface
+# Reset PHY
+</ol>
+; Prerequisites : 
+Run as root
+; Location : 
+projects/reference_router/regress/test_burn_small
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 ==== Test 2.2.19: Port Saturation via Loopback, medium ====
 
-; Owner : Brandon
+; Owner : 
+Brandon
 ; Description :
-      <br /># Clear the ARP table and the routing Table
-      <br /># Set all ports to loopback mode
-      <br /># Clear all MAC counters
-      <br /># Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
-      <br /># Send 512B packets for up to (timeout) seconds, attempting to load each queue to 75% full
-      <br /># Send packets, attempting to maintain each queue at 75% full
-      <br /># Wait for packets to finish looping 
-      <br /># Print statistics for each interface
-      <br /># Reset PHY
-; Prerequisites : Run as root
-; Location : projects/reference_router/regress/test_burn_small
+<ol>
+# Clear the ARP table and the routing Table
+# Set all ports to loopback mode
+# Clear all MAC counters
+# Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
+# Send 512B packets for up to (timeout) seconds, attempting to load each queue to 75% full
+# Send packets, attempting to maintain each queue at 75% full
+# Wait for packets to finish looping 
+# Print statistics for each interface
+# Reset PHY
+</ol>
+; Prerequisites : 
+Run as root
+; Location : 
+projects/reference_router/regress/test_burn_small
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 ==== Test 2.2.20: Port Saturation via Loopback, large ====
 
-; Owner : Brandon
+; Owner : 
+Brandon
 ; Description :
-      <br /># Clear the ARP table and the routing Table
-      <br /># Set all ports to loopback mode
-      <br /># Clear all MAC counters
-      <br /># Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
-      <br /># Send 1496B packets for up to (timeout) seconds, attempting to load each queue to 75% full
-      <br /># Send packets, attempting to maintain each queue at 75% full
-      <br /># Wait for packets to finish looping 
-      <br /># Print statistics for each interface
-      <br /># Reset PHY
-; Prerequisites : Run as root
-; Location : projects/reference_router/regress/test_burn_small
+<ol>
+# Clear the ARP table and the routing Table
+# Set all ports to loopback mode
+# Clear all MAC counters
+# Set ARP table and routing table to loop packets within an interface, until TTL goes to zero
+# Send 1496B packets for up to (timeout) seconds, attempting to load each queue to 75% full
+# Send packets, attempting to maintain each queue at 75% full
+# Wait for packets to finish looping 
+# Print statistics for each interface
+# Reset PHY
+</ol>
+; Prerequisites : 
+Run as root
+; Location : 
+projects/reference_router/regress/test_burn_small
 ; Output : 
 <pre> Test PASSES
 </pre>
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 == Test 3: Software Router ==
 
