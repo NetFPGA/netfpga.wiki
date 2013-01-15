@@ -1,13 +1,6 @@
 
 
-=!! NetFPGA release note &mdash; 2.1.1 package =
-
-showlink="Show Contents..."
-hidelink="Hide Contents..."
-start="show"
-}% 
-%TOC{title="Contents" depth="4"}% 
-%ENDTWISTY%
+= NetFPGA release note &mdash; 2.1.1 package =
 
 == Release date ==
 Jun 6, 2010

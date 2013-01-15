@@ -1,6 +1,6 @@
 
 
-=!! NetFPGA-1G release notes =
+= NetFPGA-1G release notes =
 
 Releases:
 * [[ReleaseNotes_3_0_0|3.0.0 release notes]] (Sept 7, 2011)

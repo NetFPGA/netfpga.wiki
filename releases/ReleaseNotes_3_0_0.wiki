@@ -1,13 +1,6 @@
 
 
-=!! NetFPGA release note &mdash; 3.0.0 package =
-
-showlink="Show Contents..."
-hidelink="Hide Contents..."
-start="show"
-}% 
-%TOC{title="Contents" depth="4"}% 
-%ENDTWISTY%
+= NetFPGA release note &mdash; 3.0.0 package =
 
 == Release date ==
 Sept 1, 2011
