@@ -762,233 +762,326 @@ Completed
 
 === Test 3.0.1: Software Router Compiles ===
 
-; Owner : David
-; Description : Software Router Compiles without errors
-; Location : /projects/scone/regress/test_build
+; Owner : 
+David
+; Description : 
+Software Router Compiles without errors
+; Location : 
+/projects/scone/regress/test_build
 ; Output : 
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.0.2: Setting the MAC addresses of the router's ports ===
 
-; Owner : David 
-; Description : Ensure that the software router component sets the MAC address registers in the hardware
-; Location : /projects/scone/regress/test_mac_set
-; Output : Returns 0 else returns 1 and prints error message
-; Regression suite : will be called by Glen's Master suite (regression)
+; Owner : 
+David 
+; Description : 
+Ensure that the software router component sets the MAC address registers in the hardware
+; Location : 
+/projects/scone/regress/test_mac_set
+; Output : 
+Returns 0 else returns 1 and prints error message
+; Regression suite : 
+will be called by Glen's Master suite (regression)
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.0.3: Setting the IP addresses of the router's ports ===
 
-; Owner : David
-; Description : Ensure that the software router component sets the IP address registers in the hardware
-; Location : /projects/scone/regress/test_ip_set
+; Owner : 
+David
+; Description : 
+Ensure that the software router component sets the IP address registers in the hardware
+; Location : 
+/projects/scone/regress/test_ip_set
 ; Output : 
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Nov 2, 2007
+; Due date : 
+Nov 2, 2007
 
 === Test 3.0.4: Setting default routes ===
 
-; Owner : David 
-; Description : Ensure that the software router component sets any default routes into the hardware. Set default routes in the rtable file, after the software component has launched ensure that the routes are pushed into the hardware route table registers
-; Location : /projects/scone/regress/test_rtable_set
+; Owner : 
+David 
+; Description : 
+Ensure that the software router component sets any default routes into the hardware. Set default routes in the rtable file, after the software component has launched ensure that the routes are pushed into the hardware route table registers
+; Location : 
+/projects/scone/regress/test_rtable_set
 ; Output : 
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.1: Disabled Interfaces Drop Packets ===
 
-; Owner : David
-; Description : Create a route that accepts packets in eth0 (nf2c0) and forwards them out eth1 (nf2c1).  Disable eth1 (nf2c1), send packets to eth0 (nf2c0) that based on the routing rules will come out eth1 (nf2c1), ensure no packets come out of eth1 (nf2c1)
-; Location : /projects/scone/regress/test_disabled_interfaces
+; Owner : 
+David
+; Description : 
+Create a route that accepts packets in eth0 (nf2c0) and forwards them out eth1 (nf2c1).  Disable eth1 (nf2c1), send packets to eth0 (nf2c0) that based on the routing rules will come out eth1 (nf2c1), ensure no packets come out of eth1 (nf2c1)
+; Location : 
+/projects/scone/regress/test_disabled_interfaces
 ; Output : 
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.2: Non ip/arp ethertype ===
 
-; Owner : Jianying
-; Description : Ensure that ethernet packets whose next protocol is not ip or arp are dropped
-; Location : projects/scone/regress/test_noniparp_ethtype
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Ensure that ethernet packets whose next protocol is not ip or arp are dropped
+; Location : 
+projects/scone/regress/test_noniparp_ethtype
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.3: Arp Reply ===
 
-; Owner : Jianying
-; Description : Sending an arp request in to the software router for one of the ip addresses of its interfaces returns a correct arp reply out the same interface the arp request was received on
-; Location : projects/scone/regress/test_arp_rpl
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Sending an arp request in to the software router for one of the ip addresses of its interfaces returns a correct arp reply out the same interface the arp request was received on
+; Location : 
+projects/scone/regress/test_arp_rpl
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.4: No Arp Reply ===
 
-; Owner : Jianying
-; Description : Sending an arp request in to the software router for an ip address that is not one of its interfaces does not return an arp reply
-; Location : projects/scone/regress/test_arp_norpl
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Sending an arp request in to the software router for an ip address that is not one of its interfaces does not return an arp reply
+; Location : 
+projects/scone/regress/test_arp_norpl
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.5: Proper Arp Table Updates ===
 
-; Owner : Jianying
-; Description : Create a route from interface 1 to interface 2.  Send a packet in interface 1 that is destined for an ip on the route out of interface 2, an arp request should come out interface 2, reply with an arp reply, then ensure that the arp cache table in hardware is updated.
-; Location : projects/scone/regress/test_arp_quepkt
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Create a route from interface 1 to interface 2.  Send a packet in interface 1 that is destined for an ip on the route out of interface 2, an arp request should come out interface 2, reply with an arp reply, then ensure that the arp cache table in hardware is updated.
+; Location : 
+projects/scone/regress/test_arp_quepkt
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.6: Queued packets awaiting Arp reply ===
 
-; Owner : Jianying
-; Description : Create a route from interface 1 to interface 2.  Send 2 packets in interface 1 that are destined for an ip on the route out of interface 2, an arp request should come out interface 2, reply with an arp reply, then ensure that both packets are sent out of interface 2 with the correct ethernet mac destinations.
-; Location : projects/scone/regress/test_arp_quepkt
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Create a route from interface 1 to interface 2.  Send 2 packets in interface 1 that are destined for an ip on the route out of interface 2, an arp request should come out interface 2, reply with an arp reply, then ensure that both packets are sent out of interface 2 with the correct ethernet mac destinations.
+; Location : 
+projects/scone/regress/test_arp_quepkt
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.7: Non IPv4, options, fragmentation, bad checksum ===
 
-; Owner : Jianying
-; Description : Create 4 individual packets, one that is IP but not version 4, one with IPv4 header option, one that is fragmented, one with a bad checksum, and ensure none of them is routed.
-; Location : projects/scone/regress/test_ip_error
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Create 4 individual packets, one that is IP but not version 4, one with IPv4 header option, one that is fragmented, one with a bad checksum, and ensure none of them is routed.
+; Location : 
+projects/scone/regress/test_ip_error
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.8: Rtable miss ===
 
-; Owner : Jianying
-; Description : Send a packet in to the software component that will not get an rtable hit and confirm that an icmp destination unreachable packet comes out
-; Location : projects/scone/regress/test_ip_rtblmiss
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Send a packet in to the software component that will not get an rtable hit and confirm that an icmp destination unreachable packet comes out
+; Location : 
+projects/scone/regress/test_ip_rtblmiss
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.9: Incoming interface is outgoing interface ===
 
-; Owner : Jianying
-; Description : Create an rtable entry for a specific IP address to interface 1.  Send a packet in to interface 1 for that destination IP.  The packet should be dropped because the incoming interface matches the outgoing interface. An ICMP packet of network unreachable is generated and sent out of interface 1. 
-; Location : projects/scone/regress/test_ip_intfc
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Create an rtable entry for a specific IP address to interface 1.  Send a packet in to interface 1 for that destination IP.  The packet should be dropped because the incoming interface matches the outgoing interface. An ICMP packet of network unreachable is generated and sent out of interface 1. 
+; Location : 
+projects/scone/regress/test_ip_intfc
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.10: TTL decrement check ===
 
-; Owner : Jianying
-; Description : Ensure routed packets have decremented TTL's
-; Location : projects/scone/regress/test_arp_quepkt
-; Output : SUCCESS
-; Regression suite : Yes
+; Owner : 
+Jianying
+; Description : 
+Ensure routed packets have decremented TTL's
+; Location : 
+projects/scone/regress/test_arp_quepkt
+; Output : 
+SUCCESS
+; Regression suite : 
+Yes
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.11: IP checksum ===
 
-; Owner : Sara
-; Description : Ensure routed packets have correct ip checksums
+; Owner : 
+Sara
+; Description : 
+Ensure routed packets have correct ip checksums
 ; Location : 
-      <br /> projects/scone/regress/test_ip_checksum
+projects/scone/regress/test_ip_checksum
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.12: TTL expired ===
 
-; Owner : Sara
-; Description : Ensure that a packet with ttl 1 sent to the software component received an icmp ttl expired message
+; Owner : 
+Sara
+; Description : 
+Ensure that a packet with ttl 1 sent to the software component received an icmp ttl expired message
 ; Pseudocode  
 ; Location : 
-      <br /> /projects/scone/regress/test_ttl_expired
+/projects/scone/regress/test_ttl_expired
 ; Output : 
-      <br /> Success
+Success
 ; Regression suite : 
 ; Target : 
 ; Test issues :
 ; Known bugs/issues : 
-; Due date : Nov 6
+; Due date : 
+Nov 6
 
 === Test 3.1.13: Correctly sent packets ===
 
-; Owner : Sara
-; Description : Ensure that a packet moving through the software component that gets an rtable hit and an arp table hit is correctly sent out 
+; Owner : 
+Sara
+; Description : 
+Ensure that a packet moving through the software component that gets an rtable hit and an arp table hit is correctly sent out 
 ; Location :
-      <br /> /projects/scone/regress/test_send_receive 
+/projects/scone/regress/test_send_receive 
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Completed
+; Due date : 
+Completed
 
 === Test 3.1.14: Arp Request ===
 
-; Owner : Sara
-; Description : Ensure a packet sent in to be routed that does not have an existing ARP table entry generates a proper arp request
+; Owner : 
+Sara
+; Description : 
+Ensure a packet sent in to be routed that does not have an existing ARP table entry generates a proper arp request
 ; Location : 
-      <br /> /projects/scone/regress/test_arp_req
+/projects/scone/regress/test_arp_req
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Nov 6
+; Due date : 
+Nov 6
 
 === Test 3.1.15: TCP Port 23/80 connections ===
 
-; Owner : Sara
-; Description : Ensure that the software component replies to a TCP connection setup packet to any of its ips to ports 23/80 for telnet and http
+; Owner : 
+Sara
+; Description : 
+Ensure that the software component replies to a TCP connection setup packet to any of its ips to ports 23/80 for telnet and http
 ; Location : 
-      <br /> /projects/scone/regress/test_tcp_port
+/projects/scone/regress/test_tcp_port
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Nov 6
+; Due date : 
+Nov 6
 
 === Test 3.1.16: UDP port unreachable ===
 
-; Owner : Sara
-; Description : Ensure any udp packets destined to the interface's ips reply with port unreachable
+; Owner : 
+Sara
+; Description : 
+Ensure any udp packets destined to the interface's ips reply with port unreachable
 ; Location : 
-      <br /> project/scone/regress/test_udp_packet
+/project/scone/regress/test_udp_packet
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
@@ -996,150 +1089,218 @@ Completed
 
 === Test 3.1.17: Unknown IP packet types ===
 
-; Owner : Sara
-; Description : Ensure any IP packets that are not pwospf/tcp/udp/icmp get dropped
+; Owner : 
+Sara
+; Description : 
+Ensure any IP packets that are not pwospf/tcp/udp/icmp get dropped
 ; Location : 
-      <br /> projects/scone/regress/test_unknown_ip
+projects/scone/regress/test_unknown_ip
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Nov 6
+; Due date : 
+Nov 6
 
 === Test 3.1.18: Ping replies ===
 
-; Owner : Sara
-; Description : Ensure the software component replies to software icmp echo requests
-      <br /> check if echo reply icmp packet is generated
+; Owner : 
+Sara
+; Description : 
+Ensure the software component replies to software icmp echo requests
+check if echo reply icmp packet is generated
 ; Location : 
-      <br /> projects/scone/regress/test_icmp_echo
+projects/scone/regress/test_icmp_echo
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues :
 
 === Test 3.1.19: ICMP packets destined to interface ip's that are not echo request/replies ===
 
-; Owner : Sara
-; Description : Ensure that icmp packets destined to the software router that are not echo request/replies get dropped
+; Owner : 
+Sara
+; Description : 
+Ensure that icmp packets destined to the software router that are not echo request/replies get dropped
 ; Pseudocode 
 ; Location : 
-      <br /> projects/scone/regress/test_icmp_notecho
+projects/scone/regress/test_icmp_notecho
 ; Output : 
-      <br /> SUCCESS
+SUCCESS
 ; Regression suite : 
 ; Target : 
 ; Known bugs/issues : 
-; Due date : Nov 6
+; Due date : 
+Nov 6
 
 == Test 4: Java GUI ==
 
 === Test 4.1: Quick start function to start router ===
 
-; Owner : Neda
-; Description : Checks if the GUI window appears on the screen 
-; Location : projects/gui_scone/regress/test_main_frame
-; Regression suite : Yes
-; Target : RR Alpha 1.0
-; Known bugs/issues : None 
-; Due date : Done
+; Owner : 
+Neda
+; Description : 
+Checks if the GUI window appears on the screen 
+; Location : 
+projects/gui_scone/regress/test_main_frame
+; Regression suite : 
+Yes
+; Target : 
+RR Alpha 1.0
+; Known bugs/issues : 
+None 
+; Due date : 
+Done
 
 === Test 4.2: Adding/Removing/Modifying the routing table entries ===
 
-; Owner : Neda
-; Description : Checks if changes in Routing Table are reflected in hardware
-; Location : projects/gui_scone/regress/test_routing_table
-; Regression suite : Yes
-; Target : RR Alpha 1.0
-; Known bugs/issues : Changes in the output port columns are not reflected in registers until user changes the selected (highlighted row).
-; Due date : Done
+; Owner : 
+Neda
+; Description : 
+Checks if changes in Routing Table are reflected in hardware
+; Location : 
+projects/gui_scone/regress/test_routing_table
+; Regression suite : 
+Yes
+; Target : 
+RR Alpha 1.0
+; Known bugs/issues : 
+Changes in the output port columns are not reflected in registers until user changes the selected (highlighted row).
+; Due date : 
+Done
 
 === Test 4.3: Adding/Removing/Modifying the ARP table entries ===
 
-; Owner : Neda
-; Description : Checks if changes in ARP Table are reflected in hardware.
-; Location : projects/gui_scone/regress/test_arp_table
-; Regression suite : Yes
-; Target : RR Alpha 1.0
-; Known bugs/issues : None
-; Due date : Done
+; Owner : 
+Neda
+; Description : 
+Checks if changes in ARP Table are reflected in hardware.
+; Location : 
+projects/gui_scone/regress/test_arp_table
+; Regression suite : 
+Yes
+; Target : 
+RR Alpha 1.0
+; Known bugs/issues : 
+None
+; Due date : 
+Done
 
 === Test 4.4: Configuring Port MAC addresses ===
 
-; Owner : Neda
-; Description : Checks if changes in Configuration Table are reflected in hardware
-; Location : projects/gui_scone/regress/test_port_config_table
+; Owner : 
+Neda
+; Description : 
+Checks if changes in Configuration Table are reflected in hardware
+; Location : 
+projects/gui_scone/regress/test_port_config_table
 ; Commands to Enter 
-; Regression suite : Yes
-; Target : RR Alpha 1.0
-; Known bugs/issues : None
-; Due date : Done
+; Regression suite : 
+Yes
+; Target : 
+RR Alpha 1.0
+; Known bugs/issues : 
+None
+; Due date : 
+Done
 
 === Test 4.5: PopUp Test ===
 
-; Owner : Neda
-; Description : Checks if all windows can be opened
-; Location : projects/gui_scone/regress/test_popup
-; Regression suite : Yes
-; Target : RR Alpha 1.0
-; Known bugs/issues : None
-; Due date : Done
+; Owner : 
+Neda
+; Description : 
+Checks if all windows can be opened
+; Location : 
+projects/gui_scone/regress/test_popup
+; Regression suite : 
+Yes
+; Target : 
+RR Alpha 1.0
+; Known bugs/issues : 
+None
+; Due date : 
+Done
 
 == Test 5: Router Kit ==
 
 === Test 00: Build ===
 
-; Owner : David
-; Description : Builds Router Kit in the host environment
+; Owner : 
+David
+; Description : 
+Builds Router Kit in the host environment
 ; Prerequisites :
-; Location : projects/router_kit/regress/test_00_make
+; Location : 
+projects/router_kit/regress/test_00_make
 ; Output :
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 === Test 01: Set IP Destination Filters ===
 
-; Owner : David
-; Description : Parses IP addresses from the nf2cX interfaces and sets them in the IP destination filter table on the NetFPGA
+; Owner : 
+David
+; Description : 
+Parses IP addresses from the nf2cX interfaces and sets them in the IP destination filter table on the NetFPGA
 ; Prerequisites :
-; Location : projects/router_kit/regress/test_01_ip_dst_filter
+; Location : 
+projects/router_kit/regress/test_01_ip_dst_filter
 ; Output :
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 === Test 02: Set Route Table ===
 
-; Owner : David
-; Description : Parses the Linux kernel's routing table and places any routes that have an nf2cX interface as the exit port into the route table on the NetFPGA
+; Owner : 
+David
+; Description : 
+Parses the Linux kernel's routing table and places any routes that have an nf2cX interface as the exit port into the route table on the NetFPGA
 ; Prerequisites :
-; Location : projects/router_kit/regress/test_02_route_table
+; Location : 
+projects/router_kit/regress/test_02_route_table
 ; Output :
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 === Test 03: Set ARP Table ===
 
-; Owner : David
-; Description : Parses the Linux kernel's ARP table and places the entries into the ARP table on the NetFPGA
+; Owner : 
+David
+; Description : 
+Parses the Linux kernel's ARP table and places the entries into the ARP table on the NetFPGA
 ; Prerequisites :
-; Location : projects/router_kit/regress/test_03_arp_table
+; Location : 
+projects/router_kit/regress/test_03_arp_table
 ; Output :
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
 
 === Test 04: IP Packet Forwarding test ===
 
-; Owner : David
-; Description : Tests the ability to forward packets generated on eth1 through the NetFPGA (the first couple through the Linux kernel), then back out of the NetFPGA to be detected on eth2
+; Owner : 
+David
+; Description : 
+Tests the ability to forward packets generated on eth1 through the NetFPGA (the first couple through the Linux kernel), then back out of the NetFPGA to be detected on eth2
 ; Prerequisites :
-; Location : projects/router_kit/regress/test_04_ip_packets
+; Location : 
+projects/router_kit/regress/test_04_ip_packets
 ; Output :
-; Regression suite : Yes
+; Regression suite : 
+Yes
 ; Known bugs/issues : 
-; Due date : Complete
+; Due date : 
+Complete
