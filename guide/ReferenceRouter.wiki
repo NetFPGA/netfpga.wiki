@@ -43,7 +43,7 @@ Specifically, the NetFPGA IPv4 Reference Router has:
 *** allows the user to set the maximum number of packets in the output queues (test 2.2.2)
 *** allows the user to send packets with user-specified IP destination addresses to the CPU (test 2.2.3) 
 * has a Software Component of the NetFPGA IPv4 Reference Router (SCONE) that has the features described in Section 3 of the regression tests and is shown below in the diagram:
-<img src="images/Router_Hardware_Decision_Diagram.gif" align="right" />
+[[images/Router_Hardware_Decision_Diagram.gif|float|align=right]]
 ** has core functionality to:
 *** compile for Linux CentOS 4.4
 *** configure MAC addresses for router ports
