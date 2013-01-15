@@ -1,5 +1,5 @@
 
-=!! [[%TOPIC%|Beta Release Regression Tests]] =
+= Beta Release Regression Tests =
  '''Regression Tests''' 
 
 This page describes how each feature was tested.  This document identifies the test number, notes the test developer that wrote each test, describes the test in detail, identifies the location in the automated regression suite that calls the test, lists any known bugs with the test, and provides the date when the task was completed.  
@@ -10,24 +10,37 @@ All of the following tests should be conducted under CentOS 4.4. All tests shoul
 
 === Test 1.1: Driver compiles ===
 
-; Owner : Glen
-; Description : Driver compiles without any errors 
-; Location : projects/driver/regress/driver_compile
-; Regression suite : Yes
-; Known bugs/issues : None
+; Owner : 
+Glen
+; Description : 
+Driver compiles without any errors 
+; Location : 
+projects/driver/regress/driver_compile
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+None
 ; Status  
-; Target Release : 1.0
-; Due date : Done
+; Target Release : 
+1.0
+; Due date : 
+Done
 
 === Test 1.2: Driver installs in the correct location ===
 
-; Owner : Glen
-; Description :  <tt>make install</tt>  installs the driver in the correct location
-      <br />  <tt>nf2.ko</tt>  should be installed in  <tt>/lib/modules/`uname -r`/kernel/drivers/nf2.ko</tt> 
-; Location : projects/driver/regress/driver_install
-; Regression suite : Yes
-; Known bugs/issues : None
-; Due date : Done
+; Owner : 
+Glen
+; Description :  
+<tt>make install</tt>  installs the driver in the correct location
+<tt>nf2.ko</tt>  should be installed in  <tt>/lib/modules/`uname -r`/kernel/drivers/nf2.ko</tt> 
+; Location : 
+projects/driver/regress/driver_install
+; Regression suite : 
+Yes
+; Known bugs/issues : 
+None
+; Due date : 
+Done
 
 === Test 1.3: nf2c[0-3] interfaces present in system with  ''one'' NetFPGA card ===
 
