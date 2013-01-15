@@ -235,6 +235,7 @@ Verify that packets are dropped correctly and only at the SRAM output queues. Te
 #* Number of bytes arriving at SRAM output queues is identical to bytes exiting Ethernet MAC queues
 #* Number of bytes dropped + number of bytes stored = number of bytes sent
 # Verify that packets can still be sent/received through NetFPGA interfaces
+
 ; Location : 
 reference_nic/regress/test_loopback_drop
 ; Regression suite : 
@@ -281,6 +282,7 @@ Send 10000 packets from the CPU on each port and check they are received correct
 # Check that the Tx MAC counters show 10000 packets sent on each port
 # Check that the Tx MAC counters show the correct number of bytes sent on each port
 # Check that output port lookup counters show 40000 packets sent from the CPU
+
 ; Prerequisites :
 Run as root
 ; Location : 
@@ -305,6 +307,7 @@ Send 300 packets to each interface from an external card with MAC addresses that
 # Get the drop counter for the router port.
 # Check that drop counter is 300.
 # Repeat test for other router port.
+
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_wrong_dest_mac
@@ -330,6 +333,7 @@ Send 300 packets to each interface from an external card with an Ethertype that 
 # Check that packet are forwarded to CPU
 # Check that drop counter is 300.
 # Repeat test for other router port.
+
 ; Prerequisites : 
 ; Location :
 projects/reference_router/regress/test_nonip_packet
@@ -355,6 +359,7 @@ Send 300 packets to each interface from an external card with either IP header o
 # Get the drop counter for the router port.
 # Check that drop counter is 300.
 # Repeat test for other router port.
+
 ; Prerequisites :
 ; Location :
 projects/reference_router/regress/test_nonipv4_packet
