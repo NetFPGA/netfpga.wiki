@@ -31,8 +31,8 @@ Done
 ; Owner : 
 Glen
 ; Description :  
-<tt>make install</tt>  installs the driver in the correct location
-<tt>nf2.ko</tt>  should be installed in  <tt>/lib/modules/`uname -r`/kernel/drivers/nf2.ko</tt> 
+* <tt>make install</tt>  installs the driver in the correct location
+* <tt>nf2.ko</tt>  should be installed in  <tt>/lib/modules/`uname -r`/kernel/drivers/nf2.ko</tt> 
 ; Location : 
 projects/driver/regress/driver_install
 ; Regression suite : 
