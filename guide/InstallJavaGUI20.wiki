@@ -1,0 +1,107 @@
+
+=!! [[%TOPIC%|Install Java GUI 2.0]] =
+== Install Java ==
+
+* Download the Java JDK (JDK 6 Update 6) Linux RPM in self-extracting file from SUN <br /> <br />[http://java.sun.com/products/archive/j2se/6u6/index.html Java JDK 6 update 6]
+
+* If running the command:
+
+<nowiki>  java -version</nowiki>
+
+* reports at least version 1.6.*, then proceed to the next major step to [[Guide#Install_NetFPGA_Base_Package|Install NetFPGA Base Package]]. Otherwise, download Java 1.6 from: http://java.sun.com/products/archive/j2se/6u6/index.html <br /> <!-- <br /> Installation instructions are available on-line: http://java.sun.com/javase/6/webnotes/install/jre/install-linux.html -->
+
+* Add execute permission to JDK file
+<nowiki>  chmod +x jdk-6u6-linux-i586-rpm.bin</nowiki>
+
+* Install JDK. Scroll down and say 'yes' when prompted.
+<nowiki>  ./jdk-6u6-linux-i586-rpm.bin</nowiki>
+
+* Install the key for the JPackage repository
+
+<nowiki>  rpm --import http://jpackage.org/jpackage.asc</nowiki>
+
+* Install the JPackage repository information for yum
+
+<nowiki>  cd /etc/yum.repos.d
+  wget http://www.jpackage.org/jpackage17.repo</nowiki>
+
+* Install the Java JRE
+
+<nowiki> yum -y --enablerepo=jpackage-generic-nonfree install java-1.6.0-sun-compat.i586</nowiki>
+
+* Expected Output
+
+<nowiki>  Dependencies Resolved
+  
+  '''<tt>=========================================================================</tt>'''
+   Package                 Arch       Version          Repository        Size
+  '''<tt>=========================================================================</tt>'''
+  Installing:
+   java-1.6.0-sun-compat   i586       1.6.0.06-1jpp    jpackage-generic-nonfree
+  54 k
+  
+  Transaction Summary
+  '''<tt>=========================================================================</tt>'''
+  Install      1 Package(s)
+  Update       0 Package(s)
+  Remove       0 Package(s)
+  Total download size: 54 k
+  Is this ok [y/N]: y
+  Downloading Packages:
+{| border="1"
+|-
+  (1/1): java-1.6.0-sun-com 100% ||=========================||  54 kB    00:00
+|}
+
+  Running Transaction Test
+  Finished Transaction Test
+  Running Transaction 
+    Installing : java-1.6.0-sun-compat        ######################### [1/1]
+  
+  Installed: java-1.6.0-sun-compat.i586 0:1.6.0.06-1jpp
+  Complete!</nowiki>
+
+* Set default JAVA path to new JRE
+
+<nowiki>  /usr/sbin/alternatives --config java</nowiki>
+
+<br />Expected Output
+
+<nowiki>  There are 2 programs which provide 'java'.
+  
+    Selection    Command
+  -----------------------------------------------
+     1           /usr/lib/jvm/jre-1.4.2-gcj/bin/java
+  *+ 2           /usr/lib/jvm/jre-1.6.0-sun/bin/java
+  
+  Enter to keep the current selection[+], or type selection number:</nowiki>
+
+<br />Select number corresponding to jre-1.6.0-sun
+
+== Install Java GUI Package ==
+
+<nowiki> yum install netfpga-gui</nowiki>
+
+== Java GUI Regression Tests ==
+
+* Run the regression tests
+
+<nowiki> nf2_regress_test.pl --project gui_scone</nowiki>
+
+* Sample correct output:
+
+<nowiki> NetFPGA environment:
+  Root dir:       /usr/local/NF2
+  Project name:   gui_scone
+  Project dir:    /usr/local/NF2/projects/gui_scone
+  Work dir:       /tmp/gac1
+ 
+ Root directory is /usr/local/NF2
+ Running tests on project 'gui_scone'...
+  Running global setup... PASS
+  Running test 'test_main_frame'... PASS
+  Running test 'test_routing_table'... PASS
+  Running test 'test_arp_table'... PASS
+  Running test 'test_port_config_table'... PASS
+  Running test 'test_popup'... PASS
+  Running global teardown... PASS</nowiki>
