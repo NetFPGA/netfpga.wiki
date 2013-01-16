@@ -1,15 +1,8 @@
 
 
-=!! [[%TOPIC%|Register System]] =
+= Register System =
 
 This page describes the register system that was introduced with the NetFPGA 2.0.0 package release.
-
-showlink="Show Contents..."
-hidelink="Hide Contents..."
-start="show"
-}% 
-%TOC{title="Contents" depth="4"}% 
-%ENDTWISTY%
 
 == Overview ==
 
