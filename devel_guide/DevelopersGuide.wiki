@@ -56,7 +56,7 @@ A new project is created by following these steps:
 # Create a new project directory inside <span class="WYSIWYG_TT">netfpga</span><span class="WYSIWYG_TT"><span class="WYSIWYG_TT">/</span>projects</span>
 # Update the <tt>NF_DESIGN_DIR</tt> directory to point to the new project directory. Example (Bourne shell syntax): <tt>export NF_DESIGN_DIR=$(HOME)/netfpga/projects/my_first_project</tt> (See [[Guide#Create_NF2_directory_in_your_use|the guide]] for more information.)
 # Create the following directories inside the project directory: <tt>include</tt>, <tt>src</tt>, <tt>synth</tt>, and <tt>test</tt>. Optionally create <tt>doc</tt>, <tt>lib</tt>, and <tt>sw</tt>. (Note: <tt>lib</tt> will be automatically created when the register generation tool is run.)
-# Create a <tt>project.xml</tt> file inside the include directory. See the [[#RegisterSystem|Register System]] section below for more information.
+# Create a <tt>project.xml</tt> file inside the include directory. See the [[RegisterSystem|Register System]] section below for more information.
 # Add any library modules to the <tt>project.xml</tt> file.
 # Write any project-specific Verilog and place inside the <tt>src</tt> directory.
 # Write module-specific XML files for any new modules you have written and place in the <tt>include</tt> directory.
@@ -87,7 +87,7 @@ As previously mentioned, the NetFPGA platform supports reusable hardware modules
 
 Many new developers do not realize that modules are included as part of the compilation process; this causes confusion to many new developers when they look at the <tt>src</tt> directory of a project and see very few files, or even none at all. For example, reference router's <tt>src</tt> directory is completely empty; ''all'' of the functionality of the reference router is provided by the reusable modules.
 
-The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[#RegisterSystem|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
+The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[RegisterSystem|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
 
 <pre> 
 <nf:use_modules>
@@ -108,7 +108,7 @@ This section of code instructs the build system to use these modules: CPU DMA qu
 
 == Register system ==
 
-<font color=red>This section provides an ''overview'' of the register system. Detailed information about the register system can be found on the [[Register System|Register System]] page.</font>
+<font color=red>This section provides an ''overview'' of the register system. Detailed information about the register system can be found on the [[RegisterSystem|Register System]] page.</font>
 
 The register system provides a mechanism for:
 * specifying the registers provided by each module
@@ -172,7 +172,7 @@ Line 18 specifies that the <tt>dma</tt> module should be instantiated inside the
 
 Line 20 specifies that the <tt>nf2_mac_grp</tt> module should be instantiated inside the <tt>core1</tt> region. The <tt>count</tt> attribute specifies the number of instances of this module to allocate memory for; in this example there are four instances. Each instance requires it's own memory allocation so that the registers for one instance can be uniquely identified from the registers for another instance.
 
-Not shown in the example above is the ability to specify types and constants within the <tt>project.xml</tt>. These features and more are documented in more detail on the [[Register System|Register System]] page.
+Not shown in the example above is the ability to specify types and constants within the <tt>project.xml</tt>. These features and more are documented in more detail on the [[RegisterSystem|Register System]] page.
 
 === Module XML files ===
 
@@ -246,7 +246,7 @@ Line 4 specifies the prefix to attach to register names in the Verilog, C and Pe
 
 Line 5 specifies which memory region the module can be instantiated in. Valid locations are "core", "udp", and "cpci". The location is checked when a module is instantiated in the <tt>project.xml</tt> file to ensure that the module is being instantiated in the correct memory region.
 
-Line 7 specifies the block size of the module; this is the ''size of the address space allocated to that module'', the maximum number of registers that can be instantiated is the block size divided by four (each register is 32 bits/4 bytes wide). Common sizes for udp blocks are 64, 256, and 1024; the ''only'' size supported for core blocks is 256k. See [[Register System|Register System]] for more informaiton.
+Line 7 specifies the block size of the module; this is the ''size of the address space allocated to that module'', the maximum number of registers that can be instantiated is the block size divided by four (each register is 32 bits/4 bytes wide). Common sizes for udp blocks are 64, 256, and 1024; the ''only'' size supported for core blocks is 256k. See [[RegisterSystem|Register System]] for more informaiton.
 
 Lines 8 -- 24 specify the registers in the module.
 
@@ -282,7 +282,7 @@ Specifying types is not necessary but aids developers working with projects. The
 #define PHY_TEST_STATUS_GOOD       0x00000100
 </pre>
 
-The above example provides an overview module XML files. More detailed information is found on the [[Register System|Register System]] page.
+The above example provides an overview module XML files. More detailed information is found on the [[RegisterSystem|Register System]] page.
 
 === Performing register memory allocation ===
 
