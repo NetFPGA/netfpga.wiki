@@ -291,7 +291,7 @@ The register system tool to perform register memory allocation is invoked automa
 
 == Verification Tests (Simulation and Hardware) ==
 
-[#Verification|Verification]
+[[#Verification|Verification]]
 
 == Backend utilities ==
 
