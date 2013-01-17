@@ -46,7 +46,7 @@ A new project is created by following these steps:
 # Create a new project directory inside netfpga/projects
 # Update the NF_DESIGN_DIR directory to point to the new project directory. Example (Bourne shell syntax): export NF_DESIGN_DIR=$(HOME)/netfpga/projects/my_first_project (See[[Guide#Create_NF2_directory_in_your_use|the guide]] for more information.)
 # Create the following directories inside the project directory: include, regress, src, synth, and verif. Optionally create doc, lib, and sw. (Note: lib will be automatically created when the register generation tool is run.)
-# Create a project.xml file inside the include directory. See the [[#Register_System|Register System]] section below for more information.
+# Create a project.xml file inside the include directory. See the [[RegisterSystem|Register System]] section below for more information.
 # Add any library modules to the project.xml file.
 # Write any project-specific Verilog and place inside the src directory.
 # Write module-specific XML files for any new modules you have written and place in the include directory.
@@ -77,9 +77,18 @@ As previously mentioned, the NetFPGA platform supports reusable hardware modules
 
 Many new developers do not realize that modules are included as part of the compilation process; this causes confusion to many new developers when they look at the src directory of a project and see very few files, or even none at all. For example, reference router's src directory is completely empty; all of the functionality of the reference router is provided by the reusable modules.
 
-The set of modules that a project uses is specified in the project's project.xml file (see [[#Register_System|Register System]] for more information). The nf:use_modules section of the XML files specifies which modules to include. Part of the use_modules section from the reference router is shown below:
+The set of modules that a project uses is specified in the project's project.xml file (see [[RegisterSystem|Register System]] for more information). The nf:use_modules section of the XML files specifies which modules to include. Part of the use_modules section from the reference router is shown below:
 
-<br />%CODE{lang="xml" el="textarea"}% core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac core/input_arbiter/rr_input_arbiter core/nf2/generic_top core/nf2/reference_core ... <br />%ENDCODE%
+<pre>
+<nf:use_modules>
+   core/io_queues/cpu_dma_queue
+   core/io_queues/ethernet_mac
+   core/input_arbiter/rr_input_arbiter
+   core/nf2/generic_top
+   core/nf2/reference_core   
+   ...
+</nf:use_modules>
+<pre>
 
 This section of code instructs the build system to use these modules: CPU DMA queues, Ethernet MAC, the generic top-level Verilog file ( generic_top), and the reference core. The reusable modules are located in thenetfpga/lib/verilog directory. For example, the CPU DMA queues (specified as core/io_queues/cpu_dma_queue in the above code snippet), is located innetfpga/lib/verilog/core/io_queues/cpu_dma_queue.
 
@@ -89,7 +98,7 @@ TBD. This section should discuss the shared makefiles.
 
 == Register system ==
 
-This section provides an overview of the register system. Detailed information about the register system can be found on the [[Register System|Register System]] page.
+This section provides an overview of the register system. Detailed information about the register system can be found on the [[RegisterSystem|Register System]] page.
 
 The register system provides a mechanism for:
 * specifying the registers provided by each module
@@ -101,7 +110,39 @@ Information for each project (eg. name, list of modules, location of modules in 
 
 The project.xml file provides information about the project and specifies the list of shared modules used by the project. A sample XML file is shown below:
 
-<br />%CODE{lang="xml" el="textarea"}% &lt; ?xml version="1.0" encoding="UTF-8"? &gt; Reference router Reference IPv4 router 1 0 0 0 core/io_queues/cpu_dma_queue core/io_queues/ethernet_queue contrib/ucsd/gig_eth_mac core/input_arbiter/rr_input_arbiter ... <br />%ENDCODE%
+<pre>
+< ?xml version="1.0" encoding="UTF-8"? >
+<nf:project xmlns:nf="http://www.NetFPGA.org/NF2_register_system" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.NetFPGA.org/NF2_register_system NF2_register_system.xsd ">
+  <nf:name>Reference router</nf:name>
+  <nf:description>Reference IPv4 router</nf:description>
+  <nf:version_major>1</nf:version_major>
+  <nf:version_minor>0</nf:version_minor>
+  <nf:version_revision>0</nf:version_revision>
+  <nf:dev_id>0</nf:dev_id>
+  <nf:use_modules>
+    core/io_queues/cpu_dma_queue
+    core/io_queues/ethernet_queue
+    contrib/ucsd/gig_eth_mac
+    core/input_arbiter/rr_input_arbiter
+    ...
+  </nf:use_modules>
+  <nf:memalloc layout="reference">
+    <nf:group name="core1">
+      <nf:instance name="device_id" />
+      <nf:instance name="dma" base="0x0500000"/>
+      <nf:instance name="mdio" />
+      <nf:instance name="nf2_mac_grp" count="4" />
+      <nf:instance name="cpu_dma_queue" count="4" />
+    </nf:group>
+    <nf:group name="udp">
+      <nf:instance name="in_arb" />
+      <nf:instance name="router_op_lut" />
+      <nf:instance name="strip_headers" />
+      <nf:instance name="output_queues" />
+    </nf:group>
+  </nf:memalloc>
+</nf:project>
+</pre>
 
 Line 1 specifies that this is an XML file.
 
@@ -121,13 +162,68 @@ Line 18 specifies that the dma module should be instantiated inside the core1 re
 
 Line 20 specifies that the nf2_mac_grp module should be instantiated inside the core1 region. The count attribute specifies the number of instances of this module to allocate memory for; in this example there are four instances. Each instance requires it's own memory allocation so that the registers for one instance can be uniquely identified from the registers for another instance.
 
-Not shown in the example above is the ability to specify types and constants within the project.xml. These features and more are documented in more detail on the [[Register System|Register System]] page.
+Not shown in the example above is the ability to specify types and constants within the project.xml. These features and more are documented in more detail on the [[RegisterSystem|Register System]] page.
 
 === Module XML files ===
 
 An XML file is provided for each module and specifies the registers, constants, and types used by each module. The XML file should be located in the module's xml directory for shared modules, or the project's include directory for project-specific modules. A sample module XML file is shown below:
 
-<br />%CODE{lang="xml" el="textarea"}% &lt; ?xml version="1.0" encoding="UTF-8"? &gt; phy_test phy_test core Ethernet PHY test 256k status Status of the test phy_test_status phy Individual PHY registers 4 tx_status Transmit status phy_test_phy_tx_status num_patterns Number of different test patterns 5 phy_test_status Ethernet PHY test status 32 busy Test in progress 0 done Test completed 4 good Test successful 8 <br />%ENDCODE%
+<pre>
+< ?xml version="1.0" encoding="UTF-8"? >
+<nf:module xmlns:nf="http://www.NetFPGA.org/NF2_register_system" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.NetFPGA.org/NF2_register_system NF2_register_system.xsd ">
+	<nf:name>phy_test</nf:name>
+	<nf:prefix>phy_test</nf:prefix>
+	<nf:location>core</nf:location>
+	<nf:description>Ethernet PHY test</nf:description>
+	<nf:blocksize>256k</nf:blocksize>
+	<nf:registers>
+		<nf:register>
+			<nf:name>status</nf:name>
+			<nf:description>Status of the test</nf:description>
+			<nf:type>phy_test_status</nf:type>
+		</nf:register>
+		<nf:register_group>
+			<nf:name>phy</nf:name>
+			<nf:description>Individual PHY registers</nf:description>
+			<nf:instances>4</nf:instances>
+			<nf:register>
+				<nf:name>tx_status</nf:name>
+				<nf:description>Transmit status</nf:description>
+				<nf:type>phy_test_phy_tx_status</nf:type>
+			</nf:register>
+		</nf:register_group>
+	</nf:registers>
+	<nf:constants>
+		<nf:constant>
+			<nf:name>num_patterns</nf:name>
+			<nf:description>Number of different test patterns</nf:description>
+			<nf:value>5</nf:value>
+		</nf:constant>
+	</nf:constants>
+	<nf:types>		
+		<nf:type xsi:type="nf:SimpleType">
+			<nf:name>phy_test_status</nf:name>
+			<nf:description>Ethernet PHY test status</nf:description>
+			<nf:width>32</nf:width>
+			<nf:bitmask>
+				<nf:name>busy</nf:name>
+				<nf:description>Test in progress</nf:description>
+				<nf:pos>0</nf:pos>
+			</nf:bitmask>
+			<nf:bitmask>
+				<nf:name>done</nf:name>
+				<nf:description>Test completed</nf:description>
+				<nf:pos>4</nf:pos>
+			</nf:bitmask>
+			<nf:bitmask>
+				<nf:name>good</nf:name>
+				<nf:description>Test successful</nf:description>
+				<nf:pos>8</nf:pos>
+			</nf:bitmask>
+		</nf:type>
+	</nf:types>
+</nf:module>
+</pre>
 
 Line 1 specifies that this is an XML file.
 
@@ -139,7 +235,7 @@ Line 4 specifies the prefix to attach to register names in the Verilog, C and Pe
 
 Line 5 specifies which memory region the module can be instantiated in. Valid locations are "core", "udp", and "cpci". The location is checked when a module is instantiated in the project.xml file to ensure that the module is being instantiated in the correct memory region.
 
-Line 7 specifies the block size of the module; this is the size of the address space allocated to that module, the maximum number of registers that can be instantiated is the block size divided by four (each register is 32 bits/4 bytes wide). Common sizes for udp blocks are 64, 256, and 1024; the only size supported for core blocks is 256k. See [[Register System|Register System]] for more informaiton.
+Line 7 specifies the block size of the module; this is the size of the address space allocated to that module, the maximum number of registers that can be instantiated is the block size divided by four (each register is 32 bits/4 bytes wide). Common sizes for udp blocks are 64, 256, and 1024; the only size supported for core blocks is 256k. See [[RegisterSystem|Register System]] for more informaiton.
 
 Lines 8 -- 24 specify the registers in the module.
 
@@ -159,13 +255,23 @@ Lines 33 -- 52 specify a single type named phy_test_status. This type represents
 
 Specifying types is not necessary but aids developers working with projects. The type information is incorporated in the Verilog, C, and Perl output to simplify the developers job; for example, the following constants are provided in the C header file produced by the register system:
 
-<br />%CODE{lang="C" el="textarea"}% // Type: phy_test_status // Description: Ethernet PHY test status // File: projects/selftest/include/phy_test.xml
+<pre>
+// Type: phy_test_status
+// Description: Ethernet PHY test status
+// File: projects/selftest/include/phy_test.xml
 
-// Part 1: bit positions #define PHY_TEST_STATUS_BUSY_POS 0 #define PHY_TEST_STATUS_DONE_POS 4 #define PHY_TEST_STATUS_GOOD_POS 8
+// Part 1: bit positions
+#define PHY_TEST_STATUS_BUSY_POS   0
+#define PHY_TEST_STATUS_DONE_POS   4
+#define PHY_TEST_STATUS_GOOD_POS   8
 
-// Part 2: masks/values #define PHY_TEST_STATUS_BUSY 0x00000001 #define PHY_TEST_STATUS_DONE 0x00000010 #define PHY_TEST_STATUS_GOOD 0x00000100 <br />%ENDCODE%
+// Part 2: masks/values
+#define PHY_TEST_STATUS_BUSY       0x00000001
+#define PHY_TEST_STATUS_DONE       0x00000010
+#define PHY_TEST_STATUS_GOOD       0x00000100
+</pre>
 
-The above example provides an overview module XML files. More detailed information is found on the [[Register System|Register System]] page.
+The above example provides an overview module XML files. More detailed information is found on the [[RegisterSystem|Register System]] page.
 
 === Performing register memory allocation ===
 
