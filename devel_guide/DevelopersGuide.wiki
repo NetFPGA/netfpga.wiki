@@ -89,8 +89,8 @@ Many new developers do not realize that modules are included as part of the comp
 
 The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[#Register_System|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
 
-%CODE{lang="xml" el="textarea"}% core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac core/input_arbiter/rr_input_arbiter core/nf2/generic_top core/nf2/reference_core ... 
-%ENDCODE%
+<code> core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac core/input_arbiter/rr_input_arbiter core/nf2/generic_top core/nf2/reference_core ... 
+</code>
 
 This section of code instructs the build system to use these modules: CPU DMA queues, Ethernet MAC, the generic top-level Verilog file ( <tt>generic_top</tt>), and the reference core. The reusable modules are located in the <tt>netfpga/lib/verilog</tt> directory. For example, the CPU DMA queues (specified as <tt>core/io_queues/cpu_dma_queue</tt> in the above code snippet), is located in <tt>netfpga/lib/verilog/core/io_queues/cpu_dma_queue</tt>.
 
