@@ -66,7 +66,7 @@ A new project is created by following these steps:
 # Write hardware tests and place them in the <tt>test</tt> directory. Run with <tt>nf_test.py</tt> (See [[Verification|Verification]] for more information.)
 # Write any software and place inside the <tt>sw</tt> directory.
 # Add documentation to the <tt>doc</tt> directory.
-# ''Contribute your project'' if you think your project may be useful to others. See the [[Develop|Develop]] page for more information.
+# ''Contribute your project'' if you think your project may be useful to others. See the [[Develop|http://netfpga.org/develop.html]] page for more information.
 Note: The act of running simulations or synthesizing the project causes the registers to be regenerated. Use the <tt>nf_register_gen.pl</tt> tool if you want to regenerate registers without running simulation/synthesis.
 
 == Build system ==
