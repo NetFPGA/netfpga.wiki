@@ -56,7 +56,7 @@ A new project is created by following these steps:
 # Create a new project directory inside <span class="WYSIWYG_TT">netfpga</span><span class="WYSIWYG_TT"><span class="WYSIWYG_TT">/</span>projects</span>
 # Update the <tt>NF_DESIGN_DIR</tt> directory to point to the new project directory. Example (Bourne shell syntax): <tt>export NF_DESIGN_DIR=$(HOME)/netfpga/projects/my_first_project</tt> (See [[Guide#Create_NF2_directory_in_your_use|the guide]] for more information.)
 # Create the following directories inside the project directory: <tt>include</tt>, <tt>src</tt>, <tt>synth</tt>, and <tt>test</tt>. Optionally create <tt>doc</tt>, <tt>lib</tt>, and <tt>sw</tt>. (Note: <tt>lib</tt> will be automatically created when the register generation tool is run.)
-# Create a <tt>project.xml</tt> file inside the include directory. See the [[#wiki-Register_System|Register System]] section below for more information.
+# Create a <tt>project.xml</tt> file inside the include directory. See the [[#RegisterSystem|Register System]] section below for more information.
 # Add any library modules to the <tt>project.xml</tt> file.
 # Write any project-specific Verilog and place inside the <tt>src</tt> directory.
 # Write module-specific XML files for any new modules you have written and place in the <tt>include</tt> directory.
@@ -87,7 +87,7 @@ As previously mentioned, the NetFPGA platform supports reusable hardware modules
 
 Many new developers do not realize that modules are included as part of the compilation process; this causes confusion to many new developers when they look at the <tt>src</tt> directory of a project and see very few files, or even none at all. For example, reference router's <tt>src</tt> directory is completely empty; ''all'' of the functionality of the reference router is provided by the reusable modules.
 
-The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[#Register_System|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
+The set of modules that a project uses is specified in the project's <tt>project.xml</tt> file (see [[#RegisterSystem|Register System]] for more information). The <tt>nf:use_modules</tt> section of the XML files specifies which modules to include. Part of the <tt>use_modules</tt> section from the reference router is shown below:
 
 <pre> 
 core/io_queues/cpu_dma_queue 
