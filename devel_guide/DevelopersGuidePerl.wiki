@@ -53,10 +53,10 @@ A new project is created by following these steps:
 # Write and run simulations to verify your design. Simulations should be placed in the verif directory, and should be of the form test_&lt;major&gt;_&lt;minor&gt;, where major and minor are used to categorize the test. For example, tests that send data could be called: test_send_minlen and test_send_maxlen. (The verification scripts allow subsets of a project's tests to be run by specifying the major and minor.)
 # Copy the Makefile from the reference router synth directory into your synth directory.
 # Synthesize the design by running make inside the synth directory.
-# Write regression tests and place them in the regress directory. Add the regression tests to the tests.txt file in the regress directory. Run with nf_regress_test.pl (See [[#Regression_Tests|Regression Tests]] for more information.)
+# Write regression tests and place them in the regress directory. Add the regression tests to the tests.txt file in the regress directory. Run with nf_regress_test.pl (See [[DevelopersGuidePerl#Regression_Tests|Regression Tests]] for more information.)
 # Write any software and place inside the sw directory.
 # Add documentation to the doc directory.
-# Contribute your project if you think your project may be useful to others. See the [[Develop|Develop]] page for more information.
+# Contribute your project if you think your project may be useful to others. See the [[Develop|http://netfpga.org/develop.html]] page for more information.
 Note: The act of running simulations or synthesizing the project causes the registers to be regenerated. Use the nf_register_gen.pl tool if you want to regenerate registers without running simulation/synthesis.
 
 == Build system ==
@@ -364,9 +364,9 @@ Regression tests are run with the nf_regress_test.pl command. Command line param
 == Backend utilities ==
 
 Common backend utilities that a developer is likely to invoke include:
-; nf_register_gen.pl : Performs register memory allocation for a particular project. See [[#Performing_register_memory_alloc|Performing register memory allocation]].
-; nf_run_tests.pl : Run the simulation tests for the project. See [[#Running_simulations|Running simulations]].
-; nf_regress_tests.pl : Run the regression tests for a project. See [[#Running_regression_tests|Running regression tests]].
+; nf_register_gen.pl : Performs register memory allocation for a particular project. See [[DevelopersGuidePerl#Performing_register_memory_alloc|Performing register memory allocation]].
+; nf_run_tests.pl : Run the simulation tests for the project. See [[DevelopersGuidePerl#Running_simulations|Running simulations]].
+; nf_regress_tests.pl : Run the regression tests for a project. See [[DevelopersGuidePerl#Running_regression_tests|Running regression tests]].
 ; nf_download : Download a bitfile to the NetFPGA
 ; nf_info : Read the device ID info from the active design in the Virtex. Note: This is not installed by default prior to the 2.0.1 release. The source is located in netfpga/lib/C/tools/nf_info
 ; cpci_reprogram.pl : Download the latest CPCI design to the Spartan
