@@ -1,6 +1,6 @@
 
 
-=!! Verification =
+= Verification =
 {| border="1"
 |-
 | Attention: This guide applies to the Python-based verification infrastructure available in 3.0.0 and above releases. 
@@ -8,8 +8,6 @@
 |}
 
 This document provides a reference for the Python-based verification infrastructure. The infrastructure allows for testing in simulation and on hardware using the same source test files.
-
-%ENDTWISTY%
 
 = What's New =
 
@@ -67,8 +65,9 @@ shows that nf2c0 is connected to eth1 and nf2c1 is connected to eth2.
 
 <tt>run.py</tt> is the executable script which runs the test. If <tt>run.py</tt> calls another script which calls nftest_init, it is important to know that arguments passed to <tt>run.py</tt> must be passed along so the test will know whether to run in hardware mode instead of simulation mode. For example, run.py in the router_buffer_sizing test hw_store_events test calls send_pkts.py, which runs nftest_init, so the arguments are passed to send_pkts.py, as shown below.
 
-%CODE{lang="python" el="textarea"}% send_pkts = "./send_pkts.py" for arg in sys.argv: send_pkts += " %s"%arg subprocess.call(send_pkts.split()) 
-%ENDCODE%
+<pre>
+send_pkts = "./send_pkts.py" for arg in sys.argv: send_pkts += " %s"%arg subprocess.call(send_pkts.split()) 
+</pre>
 
 <tt>config.txt</tt> is only necessary for tests which can run in simulation, and specifies a test description. It is no longer necessary to specify a finish time, as this is done by the last barrier.
 
@@ -130,7 +129,7 @@ The libraries are located in netfpga/lib/python/NFTest/.
 
 == A Test Explained (both_loopback_random, reference_nic) ==
 
-%CODE{lang="python" el="textarea"}%
+<pre>
 
 #!/bin/env python
 
@@ -184,8 +183,7 @@ for i in range(4):
 
 nftest_finish()
 
-
-%ENDCODE%
+</pre>
 
 Line 1 specifies that this is a python script
 
