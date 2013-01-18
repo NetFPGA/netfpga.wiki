@@ -1,6 +1,6 @@
 
 
-=!! Packet generator revision history =
+= Packet generator revision history =
 
 
 == Change log ==
@@ -60,15 +60,23 @@ Version 1.0 beta
 
 == Previous versions ==
 === 1.1.0 ===
-; NetFPGA package requirement : 2.1.0 pre-release
-; Download : http://netfpga.org/beta/distributions/netfpga_packet_generator_1_1_0.tar.gz
+; NetFPGA package requirement : 
+2.1.0 pre-release
+; Download : 
+[[netfpga_packet_generator_1_1_0.tar.gz | https://docs.google.com/file/d/0B4EuVzA5UdPRbjVTUFBWS0ppaDg]]
 
 === 1.0.3 ===
-; Known issues : A problem with the output queues prevents the packet generator from simultaneously generating and receiving traffic on all four ports at 4 Gbps. A version of the bitfile that fixes this can be obtained from: http://yuba.stanford.edu/~grg/packet_generator.bit Note that this version will '''not''' pass any packets up to the host.
-; NetFPGA package requirement : 2.0.0
-; Download : http://netfpga.org/beta/distributions/netfpga_packet_generator_1_0_3.tar.gz
+; Known issues : i
+A problem with the output queues prevents the packet generator from simultaneously generating and receiving traffic on all four ports at 4 Gbps. A version of the bitfile that fixes this can be obtained from: http://yuba.stanford.edu/~grg/packet_generator.bit Note that this version will '''not''' pass any packets up to the host.
+; NetFPGA package requirement : 
+2.0.0
+; Download : 
+[[netfpga_packet_generator_1_0_3.tar.gz | https://docs.google.com/file/d/0B4EuVzA5UdPRZXUxcWNEa19pemc]]
 
 === 1.0.2 ===
-; Known issues : A problem with the output queues prevents the packet generator from simultaneously generating and receiving traffic on all four ports at 4 Gbps. A version of the bitfile that fixes this can be obtained from: http://yuba.stanford.edu/~grg/packet_generator.bit Note that this version will '''not''' pass any packets up to the host.
-; NetFPGA package requirement : 1.2.5
-; Download : http://netfpga.org/beta/distributions/netfpga_packet_generator_1_0_2.tar.gz
+; Known issues : 
+A problem with the output queues prevents the packet generator from simultaneously generating and receiving traffic on all four ports at 4 Gbps. A version of the bitfile that fixes this can be obtained from: http://yuba.stanford.edu/~grg/packet_generator.bit Note that this version will '''not''' pass any packets up to the host.
+; NetFPGA package requirement : 
+1.2.5
+; Download : 
+[[netfpga_packet_generator_1_0_2.tar.gz | https://docs.google.com/file/d/0B4EuVzA5UdPRdnpuX091aml6Z28]]
