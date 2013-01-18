@@ -46,7 +46,7 @@ See [[Packet generator revision history|Packet generator revision history]] for 
 
 === Install from tarball ===
 
-Download from here: [https://docs.google.com/file/d/0B4EuVzA5UdPRdmF2ZEI4QmtSSEU|netfpga_packet_generator_1_1_1.tar.gz] 
+Download from here: [[netfpga_packet_generator_1_1_1.tar.gz | https://docs.google.com/file/d/0B4EuVzA5UdPRdmF2ZEI4QmtSSEU]] 
 
 == Usage ==
 
