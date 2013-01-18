@@ -267,4 +267,5 @@ Nine simple data types are predefined in the global configuration files. Those t
 |-
 | dataword || 64 (DATA_WIDTH) || Data word in the data path 
 |-
-| ctrlword || 8 (CTRL_WIDTH) || Control word in the data path 
+| ctrlword || 8 (CTRL_WIDTH) || Control word in the data path
+|} 
