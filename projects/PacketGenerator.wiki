@@ -6,7 +6,7 @@ The generation feature in the current implementation is a "playback" mechanism&m
 
 The packet generator also be used to report statistics on packets exiting the network and optionally to record the packets exiting the network. These feature are useful for analyzing throughput through a device and for analyzing whether the data exiting a network is correct.
 
-
+<!--
 == Project summary ==
 
 ; Status : 
@@ -223,5 +223,5 @@ See [[Packet generator regression tests|Packet generator regression tests]]
 == Additional Information ==
 
 A more in depth description of the architecture can be found in the following paper.
-
+-->
 [http://netfpga.org/documents/NetFPGA-FCCM-2009-Packet_Generator.pdf FCCM 2009 Packet Generator Paper]
