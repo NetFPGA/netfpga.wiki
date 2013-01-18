@@ -1,5 +1,5 @@
 
-=!! Packet generator =
+= Packet generator =
 This project provides a simple packet generator and capture tool. It is designed for use by anyone who wants to inject packets into a network and/or observe packets exiting a network.
 
 The generation feature in the current implementation is a "playback" mechanism&mdash;a sequence of Ethernet frames is loaded from a [http://wiki.wireshark.org/Development/LibpcapFileFormat PCAP dump file] into the generator which then proceeds to transmit that sequence of frames. Delay between individual frames can be tightly controlled; by default the generator will use the delay specified in the pcap source file. A user can optionally specify a maximum data rate and/or a set delay between frames.
@@ -28,7 +28,7 @@ See [[Packet generator revision history|Packet generator revision history]] for 
 
 === Install from NetFPGA Yum repository ===
 
-%RED% '''WARNING:''' The yum package is not yet available for 1.1.1. %ENDCOLOR%
+<font color=red> '''WARNING:''' The yum package is not yet available for 1.1.1. </font>
 # Install the [http://netfpga.org/netfpgawiki/index.php/Guide#Install_NetFPGA_Base_Package NetFPGA Base Package]
 # Install the packet generator
 <pre> yum install netfpga-packet_generator
