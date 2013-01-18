@@ -28,10 +28,9 @@ The location of the delay module within the pipeline limits the precision becaus
 ; Capture timestamp precision : 
 nanoseconds
 ; Capture timestamp accuracy : 
-<!--
-nominally ± 8ns (+ any added inaccuracy in the NetFPGA clock) 
+nominally &plusmn; 8ns (+ any added inaccuracy in the NetFPGA clock) 
 The NetFPGA's core clock is nominally 125MHz (8ns period). Uncertainty in introduced into the measurement due to a clock-domain crossing. (See the datasheets for the clock part/Virtex II Pro for accuracy of the original clock signal.)
--->
+
 == Revision history ==
 See [[Packet generator revision history|Packet generator revision history]] for the revision history and to download older versions.
 
