@@ -52,12 +52,13 @@ Download from here: http://netfpga.org/releases/netfpga_packet_generator_1_1_1.t
 
 ==== Stand-alone package ====
 
-%RED% '''WARNING:''' Standalone package not currently available for 1.1.1.%ENDCOLOR% %BR% Run the following command:
+<font color=red> '''WARNING:''' Standalone package not currently available for 1.1.1. </font>
+Run the following command:
 <pre> packet_generator_setup.pl
 </pre>
 
 ==== NetFPGA source package ====
-<!--
+
 # Ensure that the NetFPGA kernel driver is loaded and that the CPCI has been reprogrammed.
 # Download the packet generator bitfile:
 <pre> nf_download packet_generator.bit
@@ -223,5 +224,5 @@ See [[Packet generator regression tests|Packet generator regression tests]]
 == Additional Information ==
 
 A more in depth description of the architecture can be found in the following paper.
--->
+
 [http://netfpga.org/documents/NetFPGA-FCCM-2009-Packet_Generator.pdf FCCM 2009 Packet Generator Paper]
