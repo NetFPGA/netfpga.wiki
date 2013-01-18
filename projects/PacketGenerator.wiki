@@ -16,7 +16,8 @@ Released
 ; NetFPGA package requirement : 
 2.1.1
 ; Authors : 
-''Hardware:'' Glen Gibb ([[mailto:grg@stanford.edu|grg@stanford.edu]]) %BR% ''Software:'' Adam Covington, Glen Gibb
+''Hardware:'' Glen Gibb ([[mailto:grg@stanford.edu|grg@stanford.edu]]) 
+''Software:'' Adam Covington, Glen Gibb
 ; Release date : 
 June 18th, 2010
 
@@ -222,9 +223,10 @@ Many programs have the ability to generate pcap files. Two such programs are [ht
 == Regression Tests ==
 
 See [[Packet generator regression tests|Packet generator regression tests]]
-
+<!--
 == Additional Information ==
 
 A more in depth description of the architecture can be found in the following paper.
 
 [http://netfpga.org/documents/NetFPGA-FCCM-2009-Packet_Generator.pdf FCCM 2009 Packet Generator Paper]
+-->
