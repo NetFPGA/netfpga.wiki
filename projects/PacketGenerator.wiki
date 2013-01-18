@@ -21,14 +21,14 @@ Released
 June 18th, 2010
 
 == Specifications ==
-
+<!--
 ; Replay timing accuracy : 
 Typically within a few hundred ''microseconds''. %BR% The location of the delay module within the pipeline limits the precision because of buffers that follow. This is a known issue and will be addressed at some point in the future.
 ; Capture timestamp precision : 
 nanoseconds
 ; Capture timestamp accuracy : 
 nominally ± 8ns (+ any added inaccuracy in the NetFPGA clock) %BR% The NetFPGA's core clock is nominally 125MHz (8ns period). Uncertainty in introduced into the measurement due to a clock-domain crossing. (See the datasheets for the clock part/Virtex II Pro for accuracy of the original clock signal.)
-
+-->
 == Revision history ==
 See [[Packet generator revision history|Packet generator revision history]] for the revision history and to download older versions.
 
@@ -41,11 +41,11 @@ See [[Packet generator revision history|Packet generator revision history]] for 
 # Install the packet generator
 <pre> yum install netfpga-packet_generator
 </pre>
-<!--
+
 === Install from tarball ===
 
 Download from here: http://netfpga.org/releases/netfpga_packet_generator_1_1_1.tar.gz
--->
+
 == Usage ==
 
 === Preparation ===
