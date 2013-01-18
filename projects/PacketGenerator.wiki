@@ -6,7 +6,7 @@ The generation feature in the current implementation is a "playback" mechanism&m
 
 The packet generator also be used to report statistics on packets exiting the network and optionally to record the packets exiting the network. These feature are useful for analyzing throughput through a device and for analyzing whether the data exiting a network is correct.
 
-<!--
+
 == Project summary ==
 
 ; Status : 
@@ -57,7 +57,7 @@ Download from here: http://netfpga.org/releases/netfpga_packet_generator_1_1_1.t
 </pre>
 
 ==== NetFPGA source package ====
-
+<!--
 # Ensure that the NetFPGA kernel driver is loaded and that the CPCI has been reprogrammed.
 # Download the packet generator bitfile:
 <pre> nf_download packet_generator.bit
