@@ -1,12 +1,12 @@
 
 
-=!! Round-robin input arbiter configuration file =
+= Round-robin input arbiter configuration file =
 
 [[RegisterSystem|Register system reference]]
 
 (Current as of 5 Apr, 2010.)
 
-%CODE{lang="xml" el="textarea"}%
+<pre>
 <nf:module xmlns:nf="http://www.NetFPGA.org/NF2_register_system" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.NetFPGA.org/NF2_register_system NF2_register_system.xsd ">
 	<nf:name>in_arb</nf:name>
 	<nf:prefix>in_arb</nf:prefix>
@@ -49,4 +49,4 @@
 		</nf:register>
 	</nf:registers>
 </nf:module>
-%ENDCODE%
+</pre>

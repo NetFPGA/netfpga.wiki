@@ -1,12 +1,12 @@
 
 
-=!! SRAM output queues configuration file =
+= SRAM output queues configuration file =
 
 [[RegisterSystem|Register system reference]]
 
 (Current as of 5 Apr, 2010.)
 
-%CODE{lang="xml" el="textarea"}%
+<pre>
 <nf:module xmlns:nf="http://www.NetFPGA.org/NF2_register_system" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.NetFPGA.org/NF2_register_system NF2_register_system.xsd ">
 	<nf:name>output_queues</nf:name>
 	<nf:prefix>oq</nf:prefix>
@@ -169,4 +169,4 @@
 		</nf:type>
 	</nf:types>
 </nf:module>
-%ENDCODE%
+</pre>
