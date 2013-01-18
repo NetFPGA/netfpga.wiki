@@ -41,11 +41,11 @@ See [[Packet generator revision history|Packet generator revision history]] for 
 # Install the packet generator
 <pre> yum install netfpga-packet_generator
 </pre>
-
+<!--
 === Install from tarball ===
 
 Download from here: http://netfpga.org/releases/netfpga_packet_generator_1_1_1.tar.gz
-
+-->
 == Usage ==
 
 === Preparation ===
