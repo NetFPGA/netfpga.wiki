@@ -3,7 +3,7 @@
 = Packet generator regression tests =
 
 
-The regression tests verify the functionality of the packet generator.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [[Guide#wiki-Run_Regression_Tests|Run Regression Tests]] section of the Guide.
+The regression tests verify the functionality of the packet generator.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [[VerifyHardwareAndSoftware#wiki-Run_Regression_Tests|Run Regression Tests]] section of the Guide.
 
 After connecting the cables. Run the following command to run the regression tests.
 
