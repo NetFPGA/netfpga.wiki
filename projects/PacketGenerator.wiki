@@ -33,7 +33,7 @@ nominally &plusmn; 8ns (+ any added inaccuracy in the NetFPGA clock)
 The NetFPGA's core clock is nominally 125MHz (8ns period). Uncertainty in introduced into the measurement due to a clock-domain crossing. (See the datasheets for the clock part/Virtex II Pro for accuracy of the original clock signal.)
 
 == Revision history ==
-See [[Packet generator revision history|Packet generator revision history]] for the revision history and to download older versions.
+See [[PacketGeneratorRevisionHistory|Packet generator revision history]] for the revision history and to download older versions.
 
 == Download/Installation ==
 
@@ -222,7 +222,7 @@ Many programs have the ability to generate pcap files. Two such programs are [ht
 
 == Regression Tests ==
 
-See [[Packet generator regression tests|Packet generator regression tests]]
+See [[PacketGeneratorRegressionTests|Packet generator regression tests]]
 <!--
 == Additional Information ==
 
