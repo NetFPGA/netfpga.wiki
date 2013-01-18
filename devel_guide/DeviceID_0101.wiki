@@ -1,0 +1,17 @@
+
+
+= Device IDs (101-200) =
+
+{| border="1"
+|-
+%EDITTABLE{ header="|| '''Device ID''' || '''Project Name''' || '''Contact''' || '''Description''' ||" format="|| row, 99 || text, 30 || textarea, 2x40 || textarea, 5x50 ||" changerows="add" }%
+|-
+| '''Device ID''' || '''Project Name''' || '''Contact''' || '''Description''' 
+|-
+| 101 || Packet generator (packet_generator) || Glen Gibb<br />grg@stanford.edu || Packet generator/replay device.<br />See: [[PacketGenerator|Packet generator project page]] 
+
+|}
+
+Note: The table editing plugin can be a little finicky at times. If you edit the table and the table disappears, try pressing the browser's refresh/reload button.
+
+[[DeviceIDList|Return to main Device ID list]]

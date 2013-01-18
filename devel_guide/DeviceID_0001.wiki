@@ -1,0 +1,33 @@
+
+
+= Device IDs (1-100) =
+
+{| border="1"
+|-
+| '''Device ID''' || '''Project Name''' || '''Contact''' || '''Description''' 
+|-
+| 0 || Develop/Debug ID || | Use it for your own personal tests or unreleased projects only 
+|-
+| 1 || Reference NIC (reference_nic) || info@netfpga.org || Reference network interface card (NIC) 
+|-
+| 2 || Reference router (reference_router || info@netfpga.org || Reference router 
+|-
+| 3 || Reference switch (reference_switch || info@netfpga.org || Reference switch 
+|-
+| 4 || CPCI reprogrammer (cpci_reprogrammer) || info@netfpga.org || Virtex design to reprogram the CPCI (Spartan) 
+|-
+| 5 || Self test (selftest) || info@netfpga.org || NetFPGA self test -- exercises all major components of the board to check for errors 
+|-
+| 6 || Event capture router (router_buffer_sizing) || info@netfpga.org || Router with event capture -- tracks buffer occupancy within the output queues 
+|-
+| 7 || DRAM queue test (dram_queue_test) || info@netfpga.org || Tests the correct operation of the DRAM queues 
+|-
+| 8 || DRAM Router (dram_router) || info@netfpga.org || Router using DRAM queues (instead of the SRAM queues that are used in the reference) 
+|-
+| 9-99 || | || Reserved for NetFPGA reference designs 
+|-
+| 100 || Example || | Example project &mdash; do ''not'' use 
+
+|}
+
+[[DeviceIDList|Return to main Device ID list]]
