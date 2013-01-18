@@ -39,8 +39,8 @@ The project configuration file describes the project, listing the library module
 
 An example project configuration file is listed below. This file defines a project named "Project example", version 1.0.2, with the unique device ID 100. It uses two library modules ( <tt>cpu_dma_queue</tt> and <tt>ethernet_mac</tt>), and it uses the ''reference'' memory layout. (For more information on memory layouts see FIXME.)
 
-%CODE{lang="xml" el="textarea"}% Project example Example of a project.xml file 1 0 2 100 core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac 
-%ENDCODE%
+<pre> Project example Example of a project.xml file 1 0 2 100 core/io_queues/cpu_dma_queue core/io_queues/ethernet_mac 
+</pre>
 
 Valid elements that can be declared in a project configuration file are:
 
@@ -78,8 +78,8 @@ Module configuration files should be located in the <tt>xml</tt> directory insid
 
 An example configuration file is provided below. This file declares a simple input arbiter. The module should be instantied within the user datapath (UDP), it should be allocated 256 bytes of memory, and it provides one register.
 
-%CODE{lang="xml" el="textarea"}% in_arb in_arb udp Simple round-robin input arbiter 256 num_pkts_sent Number of packets sent counter32 
-%ENDCODE%
+<pre> in_arb in_arb udp Simple round-robin input arbiter 256 num_pkts_sent Number of packets sent counter32 
+</pre>
 
 Valid elements that can be declared in a module configuration file are:
 
@@ -117,8 +117,8 @@ Global configuration files specify constants and types that should be used by ''
 
 An example global configuration file is provided below. The file defines one constant and one type.
 
-%CODE{lang="xml" el="textarea"}% MAX_PHY_PORTS Maximum number of phy ports 4 ethernet_addr 48 
-%ENDCODE%
+<pre> MAX_PHY_PORTS Maximum number of phy ports 4 ethernet_addr 48 
+</pre>
 
 Valid elements that can be declared in a global configuration file are:
 
@@ -140,8 +140,8 @@ Note: Shared configuration files and global configurations are almost identical 
 
 An example shared configuration file is provided below. The file defines one constant.
 
-%CODE{lang="xml" el="textarea"}% Example shared constants ETHERTYPE Example ethertype 0xffab 16 
-%ENDCODE%
+<pre> Example shared constants ETHERTYPE Example ethertype 0xffab 16 
+</pre>
 
 Valid elements that can be declared in a shared configuration file are:
 
