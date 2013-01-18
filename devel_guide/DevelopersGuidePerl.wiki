@@ -347,7 +347,7 @@ Every function of a module or project must have a regression test associated wit
 ## Load two PCAP files for nf2c0 and nf2c1
 ## Set 10 iterations for nf2c0 and 100 iterations for nf2c1
 ## Run Packet Generator (send traffic)\ 1. Check counters to verify the number of packets sent
-Within the Reference Router project there are a total of 16 tests that vary from testing ARP misses to longest prefix match hits. All of the regression tests are documented on the Wiki page associated with each project. Examples of the Reference Router and Packet Generator regression tests can be found here: [[BetaReleaseRegressionTests#Test_2_Hardware_Tests|Reference Router Regression Tests]],[[Projects.PacketGenerator#Regression_Tests|Packet Generator Regression Tests]]
+Within the Reference Router project there are a total of 16 tests that vary from testing ARP misses to longest prefix match hits. All of the regression tests are documented on the Wiki page associated with each project. Examples of the Reference Router and Packet Generator regression tests can be found here: [[BetaReleaseRegressionTests#Test_2_Hardware_Tests|Reference Router Regression Tests]],[[PacketGenerator#Regression_Tests|Packet Generator Regression Tests]]
 
 === Writing regression tests ===
 
