@@ -39,14 +39,14 @@ See [[Packet generator revision history|Packet generator revision history]] for 
 === Install from NetFPGA Yum repository ===
 
 <font color=red> '''WARNING:''' The yum package is not yet available for 1.1.1. </font>
-# Install the [http://netfpga.org/netfpgawiki/index.php/Guide#Install_NetFPGA_Base_Package NetFPGA Base Package]
+# Install the [Guide#Install_NetFPGA_Base_Package NetFPGA Base Package]
 # Install the packet generator
 <pre> yum install netfpga-packet_generator
 </pre>
 
 === Install from tarball ===
 
-Download from here: http://netfpga.org/releases/netfpga_packet_generator_1_1_1.tar.gz
+Download from here: [[https://docs.google.com/file/d/0B4EuVzA5UdPRdmF2ZEI4QmtSSEU/edit | netfpga_packet_generator_1_1_1.tar.gz]] 
 
 == Usage ==
 
