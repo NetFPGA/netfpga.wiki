@@ -382,7 +382,7 @@ None
 Creation of a register group in the output queues. Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 In this example, NUM_OUTPUT_QUEUES (8) groups will be created. Each group will contain one register, named <tt>ctrl</tt>. The resultant registers as they appear in the C header file are:
-%CODE{lang="c"}%
+<pre>
 #define OQ_QUEUE_0_CTRL_REG                         0x2001000
 #define OQ_QUEUE_1_CTRL_REG                         0x2001200
 #define OQ_QUEUE_2_CTRL_REG                         0x2001400
@@ -391,7 +391,7 @@ In this example, NUM_OUTPUT_QUEUES (8) groups will be created. Each group will c
 #define OQ_QUEUE_5_CTRL_REG                         0x2001a00
 #define OQ_QUEUE_6_CTRL_REG                         0x2001c00
 #define OQ_QUEUE_7_CTRL_REG                         0x2001e00
-<pre>
+</pre>
 
 Note: In C and Perl, the register names are formed as <tt>&lt;module prefix&gt;_&lt;group name&gt;_&lt;instance number&gt;_&lt;register name&gt;_REG</tt>
 
