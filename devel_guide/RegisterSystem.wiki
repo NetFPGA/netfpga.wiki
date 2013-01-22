@@ -8,7 +8,7 @@ This page describes the register system that was introduced with the NetFPGA 2.0
 
 The register system assigns addresses to all registers in a project.
 
-Each project has a configuration file that specifies the modules that it uses [http://ca.bestessays.com/custom_research_paper.php research paper], and each module has a configuration file that specifies the registers that it provides. The register system reads a project's configuration file to identify the modules (and number of instances of each module); reads the individual module configuration files; allocates memory in the register address space to each module instance and it's registers; and finally outputs Verilog, C, and Perl files with the register allocation.
+Each project has a configuration file that specifies the modules that it uses, and each module has a configuration file that specifies the registers that it provides. The register system reads a project's configuration file to identify the modules (and number of instances of each module); reads the individual module configuration files; allocates memory in the register address space to each module instance and it's registers; and finally outputs Verilog, C, and Perl files with the register allocation.
 
 == Operation ==
 
