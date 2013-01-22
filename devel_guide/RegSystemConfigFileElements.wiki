@@ -122,7 +122,7 @@ None
    <nf:entry_type>arp_table_entry</nf:entry_type>
    <nf:width>3 * 32</nf:width>
 </nf:type>
-<pre>
+</pre>
 
 The depth of the table is specified as <tt>ARP_TABLE_DEPTH</tt> (a constant defined elsewhere). This example is taken from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
@@ -146,7 +146,7 @@ None
    <nf:description>Number of arp misses</nf:description>
    <nf:type>counter32</nf:type>
 </nf:register>
-<pre>
+</pre>
 
 == nf:dev_id ==
 '''Description:''' 
@@ -168,7 +168,7 @@ None
    <nf:description>Example of a project.xml file</nf:description>
    ...
    <nf:dev_id>100</nf:dev_id>
-<pre>
+</pre>
 
 Specifies a device ID of 100 for the project named "Project example".
 
@@ -198,7 +198,7 @@ None
    <nf:depth>ARP_TABLE_DEPTH</nf:depth>
    <nf:entry_type>arp_table_entry</nf:entry_type>
 </nf:type>
-<pre>
+</pre>
 
 The entry type for the ARP table is "arp_table_entry". This type is declared as well. Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
@@ -225,7 +225,7 @@ None
       <nf:description>ARP MAC</nf:description>
       <nf:type>ethernet_addr</nf:type>
    </nf:field>
-<pre>
+</pre>
 
 Definition of a field within the <tt>arp_table_entry</tt> type. Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
@@ -249,7 +249,7 @@ None
 	<nf:prefix>dev_id</nf:prefix>
 	...
 	<nf:force_base>0x0400000</nf:force_base>
-<pre>
+</pre>
 
 Force the device_id module to be located at address 0x0400000. Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
 
@@ -275,7 +275,7 @@ None [[RegSystemConfigFileElements#wiki-nfconstants|nf:constants]], [[RegSystemC
           <nf:description>Maximum number of phy ports</nf:description>
           <nf:value>4</nf:value>
       </nf:constant>
-<pre>
+</pre>
 
 Example from <tt>lib/verilog/core/common/xml/global.xml</tt>
 
@@ -319,7 +319,7 @@ Modules should be added to a group matching their location (see [[RegSystemConfi
       <nf:instance name="nf2_mac_grp" count="4" />
       <nf:instance name="cpu_dma_queue" count="4" />
    </nf:group>
-<pre>
+</pre>
 
 The "core1" group instantiates the following modules: device_id, dma, mdio, nf2_mac_grp (four instances), and cpu_dma_queue (four instances). Example from <tt>projects/reference_router/include/project.xml</tt>.
 
@@ -347,7 +347,7 @@ None
    <nf:instance name="nf2_mac_grp" count="4" />
    <nf:instance name="cpu_dma_queue" count="4" />
 </nf:group>
-<pre>
+</pre>
 
 Instantiation of the following modules: device_id, dma (base address 0x0500000 requested), mdio, nf2_mac_grp (four instances), and cpu_dma_queue (four instances). Example from <tt>projects/reference_router/include/project.xml</tt>.
 
@@ -377,7 +377,7 @@ None
          <nf:description>Control register</nf:description>
          <nf:type>oq_control</nf:type>
       </nf:register>
-<pre>
+</pre>
 
 Creation of a register group in the output queues. Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
@@ -415,7 +415,7 @@ None
    <nf:instances>:MAX_PHY_PORTS</nf:instances>
    <nf:instance_size>0x80</nf:instance_size>
    <nf:register>
-<pre>
+</pre>
 
 Each register group is 0x80 (128 bytes) in size. Example from <tt>lib/verilog/core/io/mdio/xml/mdio.xml</tt>
 
@@ -451,7 +451,7 @@ None
    <nf:name>output_queues</nf:name>
    <nf:prefix>oq</nf:prefix>
    <nf:location>udp</nf:location>
-<pre>
+</pre>
 The output queues module should be instantiated within the User Data Path (UDP). Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 == nf:memalloc ==
@@ -489,7 +489,7 @@ Memory allocation to use for the project.
       <nf:instance name="cpu_dma_queue" count="4" />
     </nf:group>
     ...
-<pre>
+</pre>
 
 Memory allocation using the ''reference'' layout. The "core1" group is shown, other groups have been omitted. Example from <tt>projects/reference_router/include/project.xml</tt>
 
@@ -516,7 +516,7 @@ None
    <nf:blocksize>4k</nf:blocksize>
    <nf:registers>
    ...
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>
 
 == nf:name ==
@@ -536,7 +536,7 @@ None
 <pre>
 <nf:module>
    <nf:name>output_queues</nf:name>
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>
 
 == nf:pos ==
@@ -562,7 +562,7 @@ None
       <nf:description>Disable the TX queue</nf:description>
       <nf:pos>0</nf:pos>
    </nf:bitmask>
-<pre>
+</pre>
 Define bit 0 of the mac_grp_control type to be the TX queue disable. Example from <tt>lib/verilog/core/io_queues/ethernet_mac/xml/ethernet_mac.xml</tt>
 
 == nf:pos_hi ==
@@ -597,7 +597,7 @@ None
       <nf:pos_hi>31</nf:pos_hi>
    </nf:bitmask>
 </nf:type>
-<pre>
+</pre>
 Definition of the version and revision fields within the cpci_id type. Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
 
 == nf:pos_lo ==
@@ -632,7 +632,7 @@ None
       <nf:pos_hi>31</nf:pos_hi>
    </nf:bitmask>
 </nf:type>
-<pre>
+</pre>
 Definition of the version and revision fields within the cpci_id type. Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
 
 == nf:preferred_base ==
@@ -659,7 +659,7 @@ None
    <nf:description>Ethernet MAC group</nf:description>
    <nf:blocksize>256k</nf:blocksize>
    <nf:preferred_base>0x0600000</nf:preferred_base>
-<pre>
+</pre>
 Request that the Ethernet MAC group be located at address 0x0600000. Example from <tt>lib/verilog/core/io_queues/ethernet_mac/xml/ethernet_mac.xml</tt>
 
 == nf:prefix ==
@@ -689,7 +689,7 @@ None
          <nf:description>Number of arp misses</nf:description>
          <nf:type>counter32</nf:type>
       </nf:register>
-<pre>
+</pre>
 The prefix for the module is <tt>router_op_lut</tt>. The register shown here will be named <tt>ROUTER_OP_LUT_ARP_NUM_MISSES</tt> (with _REG appended in C/Perl). Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
 == nf:project ==
@@ -720,7 +720,7 @@ None
       ...
    </nf:memalloc>
 </nf:project>
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>
 
 == nf:register ==
@@ -744,7 +744,7 @@ None
       <nf:description>Number of arp misses</nf:description>
       <nf:type>counter32</nf:type>
    </nf:register>
-<pre>
+</pre>
 
 == nf:register_group ==
 '''Description:''' 
@@ -776,7 +776,7 @@ None
          <nf:type>sram_byte_cnt</nf:type>
       </nf:register>
       ...
-<pre>
+</pre>
 Register group defined within the output queues. Each group has a control register (to enable/disable the particular queue), and a counter of the number of bytes stored. Other registers are defined but not shown here. Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 == nf:registers ==
@@ -804,7 +804,7 @@ None
          <nf:description>MD5 hash identifying the module</nf:description>
          <nf:type>md5sum</nf:type>
       </nf:register>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
 
 == nf:shared ==
@@ -830,7 +830,7 @@ None
          <nf:value>10</nf:value>
       </nf:constant>
       ...
-<pre>
+</pre>
 
 == nf:type (type ''declaration'') ==
 '''Description:''' 
@@ -855,7 +855,7 @@ Each of the types is documented below. To declare a particular type, the type mu
    <nf:name>sram_pkt_cnt</nf:name>
    <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
 </nf:type>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 === nf:SimpleType ===
@@ -875,7 +875,7 @@ None specific to nf:SimpleType
    <nf:name>sram_pkt_cnt</nf:name>
    <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
 </nf:type>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 === nf:CompoundType ===
@@ -905,7 +905,7 @@ None specific to nf:CompoundType
       <nf:type>ip_addr</nf:type>
    </nf:field>
 </nf:type>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
 === nf:TableType ===
@@ -931,7 +931,7 @@ Currently the only table type supported (see attributes) is an "indirect" table.
    <nf:entry_type>arp_table_entry</nf:entry_type>
    <nf:width>3 * 32</nf:width>
 </nf:type>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
 == nf:type (type ''usage'') ==
@@ -954,7 +954,7 @@ None
    <nf:description>Number of arp misses</nf:description>
    <nf:type>counter32</nf:type>
 </nf:register>
-<pre>
+</pre>
 Declare the <tt>arp_num_misses_ register to be a 32-bit counter. Example from =lib/verilog/core/output_port_lookup/cam_router/xml/cam_router.xml</tt>
 
 == nf:types ==
@@ -977,7 +977,7 @@ None
       <nf:name>sram_pkt_cnt</nf:name>
       <nf:width>SRAM_PKT_CNT_WIDTH</nf:width>
    </nf:type>
-<pre>
+</pre>
 Example from <tt>lib/verilog/core/output_queues/sram_rr_output_queues/xml/sram_rr_output_queues.xml</tt>
 
 == nf:use_modules ==
@@ -1004,7 +1004,7 @@ None
       core/io_queues/ethernet_mac
       ...
    </nf:use_modules>
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>
 
 == nf:use_shared ==
@@ -1029,7 +1029,7 @@ None
       contrib/stanford/example/xml/example.xml
    </nf:use_shared>
 </nf:module>
-<pre>
+</pre>
 
 == nf:value ==
 '''Description:''' 
@@ -1056,7 +1056,7 @@ None
    <nf:description>Number of non string registers</nf:description>
    <nf:value>(MD5SUM_LENGTH/32) + 3</nf:value>
 </nf:constant>
-<pre>
+</pre>
 The value of the NON_STR_REGS constant is an expression involving the MD5SUM_LENGTH constant. Example from <tt>lib/verilog/core/utils/xml/device_id_reg.xml</tt>
 
 == nf:version_major ==
@@ -1081,7 +1081,7 @@ None
   <nf:version_minor>0</nf:version_minor>
   <nf:version_revision>0</nf:version_revision>
   ...
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>.
 
 == nf:version_minor ==
@@ -1106,7 +1106,7 @@ None
   <nf:version_minor>0</nf:version_minor>
   <nf:version_revision>0</nf:version_revision>
   ...
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>.
 
 == nf:version_revision ==
@@ -1131,7 +1131,7 @@ None
   <nf:version_minor>0</nf:version_minor>
   <nf:version_revision>0</nf:version_revision>
   ...
-<pre>
+</pre>
 Example from <tt>projects/reference_router/include/project.xml</tt>.
 
 == nf:width ==
@@ -1153,7 +1153,7 @@ None
    <nf:name>cpci_id</nf:name>
    <nf:description>CPCI ID</nf:description>
    <nf:width>32</nf:width>
-<pre>Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
+</pre>Example from <tt>projects/cpci/include/cpci_regs.xml</tt>
 
 == See also ==
 Refer to the main [[RegisterSystem|Register System]] page for more information.
