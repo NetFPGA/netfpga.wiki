@@ -72,25 +72,25 @@ Valid elements that can be declared in a project configuration file are:
 |-
 | '''Element''' || '''Count''' || '''Comment''' 
 |-
-| [[RegSystemConfigFileElements#nf_name|nf:name]] || 1 || Short name of the project 
+| [[RegSystemConfigFileElements#wiki-nf_name|nf:name]] || 1 || Short name of the project 
 |-
-| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Textual description of the project 
+| [[RegSystemConfigFileElements#wiki-nf_description|nf:description]] || 0/1 || Textual description of the project 
 |-
-| [[RegSystemConfigFileElements#nf_version_major|nf:version_major]] || 0/1 || Version number (major) 
+| [[RegSystemConfigFileElements#wiki-nf_version_major|nf:version_major]] || 0/1 || Version number (major) 
 |-
-| [[RegSystemConfigFileElements#nf_version_minor|nf:version_minor]] || 0/1 || Version number (minor) 
+| [[RegSystemConfigFileElements#wiki-nf_version_minor|nf:version_minor]] || 0/1 || Version number (minor) 
 |-
-| [[RegSystemConfigFileElements#nf_version_revision|nf:version_revision]] || 0/1 || Version number (revision) 
+| [[RegSystemConfigFileElements#wiki-nf_version_revision|nf:version_revision]] || 0/1 || Version number (revision) 
 |-
-| [[RegSystemConfigFileElements#nf_dev_id|nf:dev_id]] || 0/1 || Unique numeric identifier for the project (refer to the [[DeviceIDList|Device ID List]]) 
+| [[RegSystemConfigFileElements#wiki-nf_dev_id|nf:dev_id]] || 0/1 || Unique numeric identifier for the project (refer to the [[DeviceIDList|Device ID List]]) 
 |-
-| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Constant definitions 
+| [[RegSystemConfigFileElements#wiki-nf_constants|nf:constants]] || 0/1 || Constant definitions 
 |-
-| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+| [[RegSystemConfigFileElements#wiki-nf_types|nf:types]] || 0/1 || Type definitions 
 |-
-| [[RegSystemConfigFileElements#nf_use_modules|nf:use_modules]] || 0/1 || Library modules used by the project 
+| [[RegSystemConfigFileElements#wiki-nf_use_modules|nf:use_modules]] || 0/1 || Library modules used by the project 
 |-
-| [[RegSystemConfigFileElements#nf_memalloc|nf:memalloc]] || 1 || Memory layout/allocation 
+| [[RegSystemConfigFileElements#wiki-nf_memalloc|nf:memalloc]] || 1 || Memory layout/allocation 
 
 |}
 
@@ -125,27 +125,27 @@ Valid elements that can be declared in a module configuration file are:
 |-
 | '''Element''' || '''Count''' || '''Comment''' 
 |-
-| [[RegSystemConfigFileElements#nf_name|nf:name]] || 1 || Short name of the module (used in the [[RegSystemConfigFileElements#nf_memalloc|nf:memalloc]] section of the project configuration) 
+| [[RegSystemConfigFileElements#wiki-nf_name|nf:name]] || 1 || Short name of the module (used in the [[RegSystemConfigFileElements#wiki-nf_memalloc|nf:memalloc]] section of the project configuration) 
 |-
-| [[RegSystemConfigFileElements#nf_prefix|nf:prefix]] || 1 || Prefix to prepend to all registers 
+| [[RegSystemConfigFileElements#wiki-nf_prefix|nf:prefix]] || 1 || Prefix to prepend to all registers 
 |-
-| [[RegSystemConfigFileElements#nf_location|nf:location]] || 1 || Location within the NetFPGA where the module can be instantiated 
+| [[RegSystemConfigFileElements#wiki-nf_location|nf:location]] || 1 || Location within the NetFPGA where the module can be instantiated 
 |-
-| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Longer description of the module 
+| [[RegSystemConfigFileElements#wiki-nf_description|nf:description]] || 0/1 || Longer description of the module 
 |-
-| [[RegSystemConfigFileElements#nf_blocksize|nf:blocksize]] || 1 || Memory to allocate to each instance (bytes) 
+| [[RegSystemConfigFileElements#wiki-nf_blocksize|nf:blocksize]] || 1 || Memory to allocate to each instance (bytes) 
 |-
-| [[RegSystemConfigFileElements#nf_preferred_base|nf:preferred_base]] || 0/1 || Preferred base address. Do ''not'' use with [[RegSystemConfigFileElements#nf_force_base|nf:force_base]]. 
+| [[RegSystemConfigFileElements#wiki-nf_preferred_base|nf:preferred_base]] || 0/1 || Preferred base address. Do ''not'' use with [[RegSystemConfigFileElements#wiki-nf_force_base|nf:force_base]]. 
 |-
-| [[RegSystemConfigFileElements#nf_force_base|nf:force_base]] || 0/1 || Force this base address. Do ''not'' use with [[RegSystemConfigFileElements#nf_preferred_base|nf:preferred_base]]. 
+| [[RegSystemConfigFileElements#wiki-nf_force_base|nf:force_base]] || 0/1 || Force this base address. Do ''not'' use with [[RegSystemConfigFileElements#wiki-nf_preferred_base|nf:preferred_base]]. 
 |-
-| [[RegSystemConfigFileElements#nf_registers|nf:registers]] || 0/1 || Registers definitions 
+| [[RegSystemConfigFileElements#wiki-nf_registers|nf:registers]] || 0/1 || Registers definitions 
 |-
-| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+| [[RegSystemConfigFileElements#wiki-nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
 |-
-| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+| [[RegSystemConfigFileElements#wiki-nf_types|nf:types]] || 0/1 || Type definitions 
 |-
-| [[RegSystemConfigFileElements#nf_use_shared|nf:use_shared]] || 0/1 || Shared configuration files to include 
+| [[RegSystemConfigFileElements#wiki-nf_use_shared|nf:use_shared]] || 0/1 || Shared configuration files to include 
 
 |}
 
@@ -179,9 +179,9 @@ Valid elements that can be declared in a global configuration file are:
 |-
 | '''Element''' || '''Count''' || '''Comment''' 
 |-
-| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+| [[RegSystemConfigFileElements#wiki-nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
 |-
-| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+| [[RegSystemConfigFileElements#wiki-nf_types|nf:types]] || 0/1 || Type definitions 
 
 |}
 
@@ -214,11 +214,11 @@ Valid elements that can be declared in a shared configuration file are:
 |-
 | '''Element''' || '''Count''' || '''Comment''' 
 |-
-| [[RegSystemConfigFileElements#nf_description|nf:description]] || 0/1 || Description of shared configuration 
+| [[RegSystemConfigFileElements#wiki-nf_description|nf:description]] || 0/1 || Description of shared configuration 
 |-
-| [[RegSystemConfigFileElements#nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
+| [[RegSystemConfigFileElements#wiki-nf_constants|nf:constants]] || 0/1 || Contstant defnitions 
 |-
-| [[RegSystemConfigFileElements#nf_types|nf:types]] || 0/1 || Type definitions 
+| [[RegSystemConfigFileElements#wiki-nf_types|nf:types]] || 0/1 || Type definitions 
 
 |}
 
@@ -235,7 +235,7 @@ Configuration file elements are listed in the [[RegSystemConfigFileElements|Conf
 
 Types were introduced for two reasons: to aid the understanding of the "kind" of data that particular registers hold, and to generate code to simplify register processing in C and Perl. Strictly speaking types are not needed. ''All'' registers could be defined by specifying the width of the register.
 
-There are three main categories of types: simple, compound, and table. (See [[RegSystemConfigFileElements#nf_type_type_declaration|nf:type]])
+There are three main categories of types: simple, compound, and table. (See [[RegSystemConfigFileElements#wiki-nf_type_type_declaration|nf:type]])
 
 Simple types represent a single "thing", such as a MAC or IP address, or a collection of "things" identified by their bit positions, such as an interrupt vector.
 
