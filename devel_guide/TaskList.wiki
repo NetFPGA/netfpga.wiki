@@ -6,7 +6,7 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Re-run selftest on new boards (batch 1) || High || || || || Glen
+| Re-run selftest on new boards (batch 1) || High || &nbsp || &nbsp || &nbsp || Glen
 |-
 | Perform Virtex reprogramming stress test to identify power supply issues || High || | || | Glen
 |-
