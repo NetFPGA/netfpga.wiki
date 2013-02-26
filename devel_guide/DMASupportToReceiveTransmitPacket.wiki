@@ -87,7 +87,7 @@ dma_op_code_req asserts 2'b 11 and dma_op_queue_id asserts which cpu RX queue to
 
 * DMA-TX mode
 In this mode the dedicated DMA interface operates as if it is in the CPU queue status mode, reporting the CPU TX queue full status in the NetFPGA chip to the CPCI chip, while the CPCI chip transfers the packet data to the NetFPGA chip by writing to the DMA TX queue registers in the NetFPGA chip. 
-[[images/DMA_TX_rev2.jpg|align=center]
+[[images/DMA_TX_rev2.jpg|align=center]]
 
 == Performance ==
 
