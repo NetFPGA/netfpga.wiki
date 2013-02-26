@@ -7,8 +7,10 @@ An unique ID should be associated with each project. This page (and it's childre
 
 If you are create a new project and contribute it to the community, please ''allocate it a new device ID'' using this list. Device IDs are allocated sequentially, please add your project to the end of the list and use the new device ID within your project.
 
-Device IDs for projects are recorded in the project's <tt>project.xml</tt> file{{Note: This applies to release 2.0.1 and above. Prior to this release the device ID was recorded in the <tt>dev_id.v</tt> file in the <tt>include</tt> directory}}:
-<pre>&lt;nf:dev_id&gt;0&lt;/nf:dev_id&gt;
+Device IDs for projects are recorded in the project's <tt>project.xml</tt> file
+(Note: This applies to release 2.0.1 and above. Prior to this release the device ID was recorded in the <tt>dev_id.v</tt> file in the <tt>include</tt> directory)
+<pre>
+<nf:dev_id>0</nf:dev_id>
 </pre>
 
 == List of Device IDs ==
