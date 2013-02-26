@@ -360,13 +360,9 @@ Contains descriptions of registers and how to use them.
 
 == CPU Register Queues ==
 
- '''WARNING''' : These are only used in non-reference designs. All reference designs use DMA queues. Read this section only if you are interested in adding more queues between the host CPU and the NetFPGA.
+'''WARNING''' : These are only used in non-reference designs. All reference designs use DMA queues. Read this section only if you are interested in adding more queues between the host CPU and the NetFPGA.
 
-{| border="1"
-|-
 All packet data sent and received from the CPU queues is in network byte order (only data read from CPU_REG_Q_i_(DATA || CTRL)_WORD_REG)
-|}
-
 All data is 64-bit aligned. To send a packet to a specific port, the CPU writes the data to the register
 cpu_port corresponding to that port.
 So to send data out through port 1, the software should write the packet
@@ -405,7 +401,7 @@ to see if a packet has been fully transferred.  '''Reads are also done in pairs'
 19 Read from CPU_REG_Q_i_RD_DATA_WORD_REG (read one more word to make the total even)
 20- Read from CPU_REG_Q_i_RD_CTRL_WORD_REG (Discard the last data read and ctrl read b/c they are padding)
 
- '''WARNING''' : The minimum packet size defined by Ethernet is 60 bytes. If you write anything smaller than that, the
+'''WARNING''' : The minimum packet size defined by Ethernet is 60 bytes. If you write anything smaller than that, the
 the hardware will mess up and will stop working correctly.
 
 == MDIO Bits ==
