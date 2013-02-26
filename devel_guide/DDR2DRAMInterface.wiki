@@ -30,7 +30,7 @@ Also, the interface is a bit harder to understand (i.e. not standard fifo).
 
 == Alternative Timing Diagram ==
 
-[[images/Ddr2_warpper_timing_diagram_alt.jpg|align=center]]
+[[images/Ddr2_wrapper_timing_diagram_alt.jpg|align=center]]
 
 In the alternative version, for writes, data and address are provided together and addresses do not have to be sequential. This complicates the wrapper since it will have to check whether the next address is sequential or not, it will also need to maintain an additional queue of addresses.
 
