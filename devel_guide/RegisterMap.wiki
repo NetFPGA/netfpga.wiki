@@ -1,17 +1,14 @@
 
-
-=!! [[%TOPIC%|Register Map]] =
+= Register Map =
 Contains descriptions of registers and how to use them.
 
 == Register Table ==
 
 {| border="1"
-|-
-  ||* Register name '''||''' Register description*|
-|-
-| |
-|-
-|* Device ID registers*|
+|- 
+| *Register name* || *Register description* |
+|- 
+|* Device ID registers* ||  |
 |-
 | DEVICE_ID_REG || If defined in a project contains an ID for the design currently running on the board.
 |-
@@ -21,7 +18,7 @@ Contains descriptions of registers and how to use them.
 |-
 | |
 |-
-|* MAC queues registers '''||''' registers for the MAC Rx and Tx queues.*|
+|* MAC queues registers* || *registers for the MAC Rx and Tx queues.*|
 |-
 | MAC_GRP_X_CONTROL_REG || Contains bits that can be used to change the state of the MAC queues. See [[#MAC_Control_Bits_|MAC Control Bits]].
 |-
