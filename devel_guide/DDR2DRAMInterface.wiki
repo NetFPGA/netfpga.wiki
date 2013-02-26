@@ -8,21 +8,21 @@
 * If there is not enough data in the fifo during a write to do a full burst write (except if the user pulls the wr_req signal low), the wrapper will terminate the burst and wait for more data.
 * All DRAM operation (including refresh) is hidden from the user. The only interface the user sees is the Fifo interface along with the request control signals
 * For writes: 
-## The user pulls the write signal high and provides the starting address
-## The user waits for the write_ready signal to go high.
-## The user writes the data into the fifo
-## The user continues to write data into the FIFO to be sent to the DRAM
-## If the wr_rdy signal goes low, the user will pull the write signal low and wait until it goes high again
-## The user pulls the write signal and the wr_req low when done
-## As long as the write signal is high, the controller will keep writing the data from the fifo to the next address.
+# The user pulls the write signal high and provides the starting address
+# The user waits for the write_ready signal to go high.
+# The user writes the data into the fifo
+# The user continues to write data into the FIFO to be sent to the DRAM
+# If the wr_rdy signal goes low, the user will pull the write signal low and wait until it goes high again
+# The user pulls the write signal and the wr_req low when done
+# As long as the write signal is high, the controller will keep writing the data from the fifo to the next address.
 * For reads: 
-## The user pulls the read_request signal high and provides the starting address
-## The user waits for the read_ready signal to go high.
-## The user reads the data from the fifo by asserting the rd signal
-## If the rd_rdy signal goes low, the user will pull the rd signal low and wait until it goes high again
+# The user pulls the read_request signal high and provides the starting address
+# The user waits for the read_ready signal to go high.
+# The user reads the data from the fifo by asserting the rd signal
+# If the rd_rdy signal goes low, the user will pull the rd signal low and wait until it goes high again
 == Timing Diagram ==
 
-%IMAGE{"Ddr2_wrapper_timing_diagram.jpg" align="center"}%
+[[images/Ddr2_wrapper_timing_diagram.jpg|align=center]]
 
 This forces sequential access into the DDR2 and simplifies the wrapper significantly. However, if an address is on the same row, this will lead to not using possible optimizations (no need to end transaction).
 
@@ -30,7 +30,7 @@ Also, the interface is a bit harder to understand (i.e. not standard fifo).
 
 == Alternative Timing Diagram ==
 
-%IMAGE{"Ddr2_wrapper_timing_diagram_alt.jpg" align="center"}%
+[[images/Ddr2_warpper_timing_diagram_alt.jpg|align=center]]
 
 In the alternative version, for writes, data and address are provided together and addresses do not have to be sequential. This complicates the wrapper since it will have to check whether the next address is sequential or not, it will also need to maintain an additional queue of addresses.
 
