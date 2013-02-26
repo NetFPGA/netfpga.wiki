@@ -20,7 +20,7 @@ Contains descriptions of registers and how to use them.
 |-
 | '''MAC queues registers''' || '''registers for the MAC Rx and Tx queues.'''
 |-
-| MAC_GRP_X_CONTROL_REG || Contains bits that can be used to change the state of the MAC queues. See [[#MAC_Control_Bits_|MAC Control Bits]].
+| MAC_GRP_X_CONTROL_REG || Contains bits that can be used to change the state of the MAC queues. See [[RegisterMap#wiki-MAC_Control_Bits|MAC Control Bits]].
 |-
 | RX_QUEUE_X_NUM_PKTS_STORED_REG || Counts the total number of pkts that have went into the Rx Queue.
 |-
@@ -48,7 +48,7 @@ Contains descriptions of registers and how to use them.
 |-
 | 
 |-
-| '''CPU register queue registers''' || '''These are only available if using the CPU register queues which are  '''not''' in  '''any''' the reference designs. They can be added by very advanced users who wish to add more CPU queues in addition to the available 4 regular CPU DMA queues. See [[#CPU_Register_Queues_|CPU Register Queues]] for information on using these queues.'''
+| '''CPU register queue registers''' || '''These are only available if using the CPU register queues which are  '''not''' in  '''any''' the reference designs. They can be added by very advanced users who wish to add more CPU queues in addition to the available 4 regular CPU DMA queues. See [[RegisterMap#wiki-CPU_Register_Queues|CPU Register Queues]] for information on using these queues.'''
 |-
 | CPU_REG_Q_X_WR_DATA_WORD_REG || Writing into this register writes a 32-bit word into the CPU Rx Queue.
 |-
@@ -96,37 +96,37 @@ Contains descriptions of registers and how to use them.
 |-
 | '''MDIO registers'''|| '''The MDIO registers map the PHY registers to memory so that they can be accessed as any other register. Note you need at least 10us between each access for correct functionality.'''
 |-
-| MDIO_X_CONTROL_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_CONTROL_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_STATUS_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_PHY_ID_0_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_PHY_ID_0_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_PHY_ID_1_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_PHY_ID_1_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_AUTONEGOTIATION_ADVERT_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_AUTONEGOTIATION_ADVERT_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_AUTONEG_LINK_PARTNER_BASE_PAGE_ABILITY_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_AUTONEG_LINK_PARTNER_BASE_PAGE_ABILITY_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_AUTONEG_EXPANSION_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_AUTONEG_EXPANSION_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_AUTONEG_NEXT_PAGE_TX_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_AUTONEG_NEXT_PAGE_TX_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_AUTONEG_LINK_PARTNER_RCVD_NEXT_PAGE_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_AUTONEG_LINK_PARTNER_RCVD_NEXT_PAGE_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_MASTER_SLAVE_CTRL_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_MASTER_SLAVE_CTRL_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_MASTER_SLAVE_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_MASTER_SLAVE_STATUS_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_PSE_CTRL_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_PSE_CTRL_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_PSE_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_PSE_STATUS_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_MMD_ACCESS_CTRL_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_MMD_ACCESS_CTRL_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_MMD_ACCESS_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_MMD_ACCESS_STATUS_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
-| MDIO_X_EXTENDED_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
+| MDIO_X_EXTENDED_STATUS_REG || See [[RegisterMap#wiki-MDIO_Bits|MDIO Bits]].
 |-
 | 
 |-
@@ -150,7 +150,7 @@ Contains descriptions of registers and how to use them.
 |-
 | 
 |-
-| '''Switch Output Port Lookup module registers''' || '''These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
+| '''Switch Output Port Lookup module registers''' || '''These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[RegisterMap#wiki-Reading_Writing_Tables|Reading/Writing Tables]].'''
 |-
 | SWITCH_OP_LUT_PORTS_MAC_HI_REG || If the most significant bit is cleared, then this entry can be updated by the learning mechanism in the switch. If it is set then the switch will not update this entry. bits 30-16 are the one-hot-encoded ports corresponding to the output ports of a packet with the destination MAC address specified in the entry. bits 15-0 are the 16 most significant bits of the MAC.
 |-
@@ -166,7 +166,7 @@ Contains descriptions of registers and how to use them.
 |-
 | 
 |-
-| '''Router Output Port Lookup Registers''' || '''These define registers for accessing the hardware ARP cache, the Routing Table, setting IP and MAC addresses, statistics,... See [[#Tables_in_the_Router_|Tables in the Router]].'''
+| '''Router Output Port Lookup Registers''' || '''These define registers for accessing the hardware ARP cache, the Routing Table, setting IP and MAC addresses, statistics,... See [[RegisterMap#wiki-Tables_in_the_Router|Tables in the Router]].'''
 |-
 | ROUTER_RT_SIZE || This is not a register but a constant specifying the size of the routing table.
 |-
@@ -174,7 +174,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_DST_IP_FILTER_TABLE_DEPTH || This is not a register but a constant specifying the size of the IP destination filter table.
 |-
-| '''Router ARP cache registers''' || '''See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
+| '''Router ARP cache registers''' || '''See [[RegisterMap#wiki-Reading_Writing_Tables|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_ARP_MAC_HI_REG || High 16 bits of the next hop MAC address in the ARP table
 |-
@@ -186,7 +186,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG || Write the index of the entry to write to in the ARP table
 |-
-| '''Routing table registers''' || '''See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
+| '''Routing table registers''' || '''See [[RegisterMap#wiki-Reading_Writing_Tables|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_RT_IP_REG || Subnet IP address to match in the Routing table
 |-
@@ -218,7 +218,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_MAC_3_LO_REG || low 32 bits of port 3's MAC address
 |-
-| '''Router IP destination filter table''' || '''See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
+| '''Router IP destination filter table''' || '''See [[RegisterMap#wiki-Reading_Writing_Tables|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_DST_IP_FILTER_IP_REG || Destination IP address to filter out and send to the CPU in the Destination IP Filter table
 |-
@@ -268,7 +268,7 @@ Contains descriptions of registers and how to use them.
 |-
 | OQ_NUM_PKTS_REMOVED_REG_X ||Gives the total number of packets sent from the queue
 |-
-| OQ_ADDRESS_HI_REG_X ||Gives/sets the high address of the circular buffer in memory. After changing this register or the OQ_ADDRESS_LO_REG_X you need to reinitialize the queue. See [[#Output_Queue_Control_Bits_|Output Queue Control Bits]].
+| OQ_ADDRESS_HI_REG_X ||Gives/sets the high address of the circular buffer in memory. After changing this register or the OQ_ADDRESS_LO_REG_X you need to reinitialize the queue. See [[RegisterMap#wiki-Output_Queue_Control_Bits|Output Queue Control Bits]].
 |-
 | OQ_ADDRESS_LO_REG_X ||Gives/sets the low address of the circular buffer in memory
 |-
@@ -284,7 +284,7 @@ Contains descriptions of registers and how to use them.
 |-
 | OQ_NUM_WORDS_IN_Q_REG_X ||Gives the number of words currently waiting in the queue.
 |-
-| OQ_CONTROL_REG_X ||Control register for the output queue. See [[#Output_Queue_Control_Bits_|Output Queue Control Bits]].
+| OQ_CONTROL_REG_X ||Control register for the output queue. See [[RegisterMap#wiki-Output_Queue_Control_Bits|Output Queue Control Bits]].
 |-
 | 
 |-
@@ -437,8 +437,6 @@ These are bits in MDIO_X_CONTROL_REG.
 | PHY_UNIDIR_ENABLE_BIT_POS
 |}
 
- 
-
 These are bits in MDIO_X_STATUS_REG.
 {| border="1"
 |-
@@ -477,8 +475,6 @@ These are bits in MDIO_X_STATUS_REG.
 | PHY_EXTENDED_CAPABILITY_BIT_POS
 |}
 
- 
-
 Please note that those offsets can be useful only for NetFPGA utilities needing to access the PHY's state in a portable manner. However, if you plan to couple NetFPGA with other publicly accessible software, consider using macros for MII operations that already may exist on your chosen platform. Most of the open-source operating systems already have MII layer implemented. Notable implementations include:
 
 FreeBSD miibus(4) driver: [http://fxr.watson.org/fxr/source/dev/mii/mii.h http://fxr.watson.org/fxr/source/dev/mii/mii.h]
@@ -502,11 +498,7 @@ The data can span multiple registers. The registers used to read and write data 
 the registers used to write the indices for reads and writes are different. 
 
 For example: to write an entry into the switch MAC table: index 3, MAC address aa:bb:cc:dd:ee:ff -> MAC port 2
-{| border="1"
-|-
 # Write ((0x10<<16) || 0xaabb) into SWITCH_OP_LUT_PORTS_MAC_HI_REG (see below for details)
-|}
-
 # Write 0xccddeeff into SWITCH_OP_LUT_MAC_LO_REG
 # Write 3 into SWITCH_OP_LUT_MAC_LUT_WR_ADDR_REG
 
