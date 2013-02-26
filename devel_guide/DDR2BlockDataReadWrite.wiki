@@ -88,13 +88,36 @@ The simulation tests verify the functionality of the DDR2 Block Data Read/Write 
 
 ==== Test 1: Self test ====
 
-; Name : test_dram_simple
-; Description : Write all blocks of DRAM and read back the first 50 blocks and verify the counters <br /># Initialize netfpga hardware <br /># Start writing ascending pattern of data to DRAM <br /># Read first 50 blocks of data <br /># Check the read data pattern. $ Location projects/ddr2_blk_rdwr/verif/test_dram_simple $ Command nf21_run_test.pl --major dram --minor simple $ Output <pre> SUCCESS! </pre>
+; Name : 
+test_dram_simple
+; Description : 
+Write all blocks of DRAM and read back the first 50 blocks and verify the counters 
+# Initialize netfpga hardware 
+# Start writing ascending pattern of data to DRAM 
+# Read first 50 blocks of data 
+# Check the read data pattern. 
+$ Location 
+projects/ddr2_blk_rdwr/verif/test_dram_simple 
+$ Command 
+nf21_run_test.pl --major dram --minor simple 
+$ Output 
+<pre> SUCCESS! </pre>
 
 ==== Test 2: Sending Packets ====
 
-; Name : test_dram_sendpkt
-; Description : Send two files - one big and one small - to DRAM and verify the counters <br /># Initialize netfpga hardware <br /># Send two files to DRAM (big file followed by small file) <br /># Check counters to verify number of packets sent. $ Location projects/ddr2_blk_rdwr/verif/test_dram_sendpkt $ Command nf21_run_test.pl --major dram --minor sendpkt $ Output <pre> FAILURE! </pre>
+; Name : 
+test_dram_sendpkt
+; Description : 
+Send two files - one big and one small - to DRAM and verify the counters 
+# Initialize netfpga hardware 
+# Send two files to DRAM (big file followed by small file) 
+# Check counters to verify number of packets sent. 
+$ Location 
+projects/ddr2_blk_rdwr/verif/test_dram_sendpkt 
+$ Command 
+nf21_run_test.pl --major dram --minor sendpkt 
+$ Output 
+<pre> FAILURE! </pre>
 
 == Synthesis ==
 
