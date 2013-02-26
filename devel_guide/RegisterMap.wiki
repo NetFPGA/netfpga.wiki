@@ -6,9 +6,9 @@ Contains descriptions of registers and how to use them.
 
 {| border="1"
 |- 
-| *Register name* || *Register description* |
+| '''Register name''' || '''Register description''' 
 |- 
-|* Device ID registers* ||  |
+| '''Device ID registers''' ||  
 |-
 | DEVICE_ID_REG || If defined in a project contains an ID for the design currently running on the board.
 |-
@@ -16,9 +16,9 @@ Contains descriptions of registers and how to use them.
 |-
 | DEVICE_STR_REG || Can be read continuosuly to give a string identifying the running project
 |-
-| |
+| 
 |-
-|* MAC queues registers* || *registers for the MAC Rx and Tx queues.*|
+| '''MAC queues registers''' || '''registers for the MAC Rx and Tx queues.'''
 |-
 | MAC_GRP_X_CONTROL_REG || Contains bits that can be used to change the state of the MAC queues. See [[#MAC_Control_Bits_|MAC Control Bits]].
 |-
@@ -46,9 +46,9 @@ Contains descriptions of registers and how to use them.
 |-
 | TX_QUEUE_X_NUM_PKTS_ENQUEUED_REG || Gives the number of packets that have ever went into the Tx queue to be sent out to the Ethernet.
 |-
-| |
+| 
 |-
-|* CPU register queue registers '''||''' These are only available if using the CPU register queues which are  '''not''' in  '''any''' the reference designs. They can be added by very advanced users who wish to add more CPU queues in addition to the available 4 regular CPU DMA queues. See [[#CPU_Register_Queues_|CPU Register Queues]] for information on using these queues.*|
+| '''CPU register queue registers'''|| '''These are only available if using the CPU register queues which are  '''not''' in  '''any''' the reference designs. They can be added by very advanced users who wish to add more CPU queues in addition to the available 4 regular CPU DMA queues. See [[#CPU_Register_Queues_|CPU Register Queues]] for information on using these queues.'''
 |-
 | CPU_REG_Q_X_WR_DATA_WORD_REG || Writing into this register writes a 32-bit word into the CPU Rx Queue.
 |-
@@ -78,9 +78,9 @@ Contains descriptions of registers and how to use them.
 |-
 | CPU_REG_Q_X_TX_NUM_BYTES_SENT_REG || Counts the number of bytes sent out of the user data path and read by the CPU
 |-
-| |
+| 
 |-
-|* DMA registers '''||''' Used internally*|
+|''' DMA registers '''||''' Used internally'''
 |-
 | DMA_TX_QUE_X_REG || Used for DMA
 |-
@@ -92,9 +92,9 @@ Contains descriptions of registers and how to use them.
 |-
 | DMA_TX_QUE_X_LAST_4_BYTE_REG || Used for DMA
 |-
-| |
+| 
 |-
-|* MDIO registers '''||''' The MDIO registers map the PHY registers to memory so that they can be accessed as any other register. Note you need at least 10us between each access for correct functionality.*|
+| ''' MDIO registers '''||''' The MDIO registers map the PHY registers to memory so that they can be accessed as any other register. Note you need at least 10us between each access for correct functionality.'''|
 |-
 | MDIO_X_CONTROL_REG || See [[#MDIO_Bits_|MDIO Bits]].
 |-
@@ -128,9 +128,9 @@ Contains descriptions of registers and how to use them.
 |-
 | MDIO_X_EXTENDED_STATUS_REG || See [[#MDIO_Bits_|MDIO Bits]].
 |-
-| |
+| 
 |-
-|* Input Arbiter Registers '''||''' These can be very useful for debugging.*|
+| ''' Input Arbiter Registers '''||''' These can be very useful for debugging. '''
 |-
 | IN_ARB_NUM_PKTS_SENT_REG || Gives the number of packets that have been serviced by the input arbiter
 |-
@@ -148,9 +148,9 @@ Contains descriptions of registers and how to use them.
 |-
 | IN_ARB_STATE_REG || Gives the current state of the input arbiter in the state machine.
 |-
-| |
+| 
 |-
-|* Switch Output Port Lookup module registers '''||''' These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[#Reading_Writing_Tables_|Reading/Writing Tables]].*|
+|''' Switch Output Port Lookup module registers '''||''' These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[#Reading_Writing_Tables_|Reading/Writing Tables]]. '''
 |-
 | SWITCH_OP_LUT_PORTS_MAC_HI_REG || If the most significant bit is cleared, then this entry can be updated by the learning mechanism in the switch. If it is set then the switch will not update this entry. bits 30-16 are the one-hot-encoded ports corresponding to the output ports of a packet with the destination MAC address specified in the entry. bits 15-0 are the 16 most significant bits of the MAC.
 |-
@@ -164,9 +164,9 @@ Contains descriptions of registers and how to use them.
 |-
 | SWITCH_OP_LUT_NUM_MISSES_REG || Gives the number of misses when looking up in the MAC table
 |-
-| |
+| 
 |-
-|* Router Output Port Lookup Registers '''||''' These define registers for accessing the hardware ARP cache, the Routing Table, setting IP and MAC addresses, statistics,... See [[#Tables_in_the_Router_|Tables in the Router]].*|
+|''' Router Output Port Lookup Registers '''||''' These define registers for accessing the hardware ARP cache, the Routing Table, setting IP and MAC addresses, statistics,... See [[#Tables_in_the_Router_|Tables in the Router]]. '''
 |-
 | ROUTER_RT_SIZE || This is not a register but a constant specifying the size of the routing table.
 |-
@@ -174,7 +174,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_DST_IP_FILTER_TABLE_DEPTH || This is not a register but a constant specifying the size of the IP destination filter table.
 |-
-|* Router ARP cache registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].*|
+|''' Router ARP cache registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''|
 |-
 | ROUTER_OP_LUT_ARP_MAC_HI_REG || High 16 bits of the next hop MAC address in the ARP table
 |-
@@ -186,7 +186,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG || Write the index of the entry to write to in the ARP table
 |-
-|* Routing table registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].*|
+|''' Routing table registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''|
 |-
 | ROUTER_OP_LUT_RT_IP_REG || Subnet IP address to match in the Routing table
 |-
@@ -200,7 +200,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_RT_LUT_WR_ADDR_REG || Write the index of the entry to write to in the Routing table
 |-
-|* Router MAC addresses '''||''' NOT a table*|
+|''' Router MAC addresses '''||''' NOT a table'''|
 |-
 | ROUTER_OP_LUT_MAC_0_HI_REG || high 16 bits of port 0's MAC address
 |-
@@ -218,7 +218,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_MAC_3_LO_REG || low 32 bits of port 3's MAC address
 |-
-|* Router IP destination filter table '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].*|
+|''' Router IP destination filter table '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_DST_IP_FILTER_IP_REG || Destination IP address to filter out and send to the CPU in the Destination IP Filter table
 |-
@@ -226,7 +226,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_DST_IP_FILTER_WR_ADDR_REG || Index for writing into the destination IP filter table
 |-
-|* Router Statistics *||**|
+|''' Router Statistics '''
 |-
 | ROUTER_OP_LUT_ARP_NUM_MISSES_REG || Total number of misses in the LPM table
 |-
@@ -248,9 +248,9 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_NUM_FILTERED_PKTS_REG ||Total number of packets sent to the CPU because the destination IP matched an IP in the Destination IP filter table
 |-
-| |
+| 
 |-
-|* Output Queues registers *||**|
+|''' Output Queues registers '''
 |-
 | OQ_NUM_WORDS_LEFT_REG_X ||Gives the space left in the queue in 64-bit words
 |-
@@ -286,9 +286,9 @@ Contains descriptions of registers and how to use them.
 |-
 | OQ_CONTROL_REG_X ||Control register for the output queue. See [[#Output_Queue_Control_Bits_|Output Queue Control Bits]].
 |-
-| |
+| 
 |-
-|* Event capture registers '''||''' Only enabled if the event capture module is being used (in the router_buffer_sizing project for example).*|
+|''' Event capture registers '''||''' Only enabled if the event capture module is being used (in the router_buffer_sizing project for example).'''
 |-
 | EVT_CAP_ENABLE_CAPTURE_REG || Write 1 to the register to enable monitoring events.
 |-
@@ -335,7 +335,7 @@ Contains descriptions of registers and how to use them.
 
 {| border="1"
 |-
-  ||* Bit '''||''' Bit description*|
+|''' Bit '''||''' Bit description'''
 |-
 | TX_QUEUE_DISABLE_BIT_NUM || Setting this bit to one disables sending any packets to the MAC.
 |-
@@ -416,7 +416,7 @@ These are bits in MDIO_X_CONTROL_REG.
 
 {| border="1"
 |-
-  ||* Bit*|
+|''' Bit '''
 |-
 | PHY_RST_BIT_POS
 |-
@@ -446,7 +446,7 @@ These are bits in MDIO_X_CONTROL_REG.
 These are bits in MDIO_X_STATUS_REG.
 {| border="1"
 |-
-  ||* Bit*|
+|''' Bit '''
 |-
 | PHY_100BASE_T4_BIT_POS
 |-
@@ -540,7 +540,7 @@ such as the PWOSPF multicast IP address.
 
 {| border="1"
 |-
-  ||* Bit '''||''' Bit description*|
+|''' Bit '''||''' Bit description'''
 |-
 | OQ_ENABLE_SEND_BIT_NUM || Bit position in the OQ_CONTROL_REG_i to enable sending packets out of the output queues
 |-
