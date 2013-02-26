@@ -29,22 +29,21 @@ Note: parameter PKT_MEM_PTR_WIDTH = 22 (DDR2 data bus width is 8 bytes. Only bur
 
 {| border="1"
 |-
-| '''Signal Group''' || '''Signal Name''' || '''Direction''' || '''Bits''' || '''Description''' |
+| '''Signal Group''' || '''Signal Name''' || '''Direction''' || '''Bits''' || '''Description''' 
 |-
-| '''Request Negotiation''' || p_wr_req  || from user logic to block-of-data rd/wr module  || 1  || 1=request for write transfer (data are from user logic to DRAM), 0=otherwise |
+| '''Request Negotiation''' || p_wr_req  || from user logic to block-of-data rd/wr module  || 1  || 1=request for write transfer (data are from user logic to DRAM), 0=otherwise 
 |-
-| '''Request Negotiation''' || p_wr_ptr  || from user logic to block-of-data rd/wr module  || PKT_MEM_PTR_WIDTH  || the start address of DRAM for transfer. Each unit is 16-byte piece |
+| '''Request Negotiation''' || p_wr_ptr  || from user logic to block-of-data rd/wr module  || PKT_MEM_PTR_WIDTH  || the start address of DRAM for transfer. Each unit is 16-byte piece 
 |-
-| '''Request Negotiation''' || p_wr_ack  || from block-of-data rd/wr module to user logic  || 1  || 1=the arbiter acknowledges that the write requester can proceed, 0=otherwise |
+| '''Request Negotiation''' || p_wr_ack  || from block-of-data rd/wr module to user logic  || 1  || 1=the arbiter acknowledges that the write requester can proceed, 0=otherwise 
 |-
-| '''Data Transfer''' || p_wr_data_vld  || from user logic to block-of-data rd/wr module  || 1  || 1=the write data is valid, 0=otherwise |
+| '''Data Transfer''' || p_wr_data_vld  || from user logic to block-of-data rd/wr module  || 1  || 1=the write data is valid, 0=otherwise 
 |-
-| '''Data Transfer''' || p_wr_data  || from user logic to block-of-data rd/wr module  || PKT_DATA_WIDTH  || the data transferred from user logic to DRAM |
+| '''Data Transfer''' || p_wr_data  || from user logic to block-of-data rd/wr module  || PKT_DATA_WIDTH  || the data transferred from user logic to DRAM 
 |-
-| '''Data Transfer''' || p_wr_full  || from block-of-data rd/wr module to user logic  || 1  || 1=notify the user logic to pause transfer the next clock cycle until this signal is deasserted, 0=otherwise |
+| '''Data Transfer''' || p_wr_full  || from block-of-data rd/wr module to user logic  || 1  || 1=notify the user logic to pause transfer the next clock cycle until this signal is deasserted, 0=otherwise 
 |-
-| '''Data Transfer''' || p_wr_done  || from block-of-data rd/wr module to user logic  || 1  || 1=this is the last write and no more write will be accepted for this block-of-data, 0=otherwise |
-
+| '''Data Transfer''' || p_wr_done  || from block-of-data rd/wr module to user logic  || 1  || 1=this is the last write and no more write will be accepted for this block-of-data, 0=otherwise 
 |}
 
 * The user logic interfaces the following read signals with the DDR2 block of data read/write module.
@@ -52,22 +51,21 @@ Note: parameter PKT_MEM_PTR_WIDTH = 22 (DDR2 data bus width is 8 bytes. Only bur
 
 {| border="1"
 |-
-| '''Signal Group''' || '''Signal Name''' || '''Direction''' || '''Bits''' || '''Description''' |
+| '''Signal Group''' || '''Signal Name''' || '''Direction''' || '''Bits''' || '''Description''' 
 |-
-| '''Request Negotiation''' || p_rd_req  || from user logic to block-of-data rd/wr module  || 1  || 1=request for read transfer (data are from DRAM to user logic), 0=otherwise |
+| '''Request Negotiation''' || p_rd_req  || from user logic to block-of-data rd/wr module  || 1  || 1=request for read transfer (data are from DRAM to user logic), 0=otherwise 
 |-
-| '''Request Negotiation''' || p_rd_ptr  || from user logic to block-of-data rd/wr module  || PKT_MEM_PTR_WIDTH  || the start address of DRAM for transfer. Each unit is 16-byte piece |
+| '''Request Negotiation''' || p_rd_ptr  || from user logic to block-of-data rd/wr module  || PKT_MEM_PTR_WIDTH  || the start address of DRAM for transfer. Each unit is 16-byte piece 
 |-
-| '''Request Negotiation''' || p_rd_ack  || from block-of-data rd/wr module to user logic  || 1  || 1=the arbiter acknowledges that the read requester can proceed, 0=otherwise |
+| '''Request Negotiation''' || p_rd_ack  || from block-of-data rd/wr module to user logic  || 1  || 1=the arbiter acknowledges that the read requester can proceed, 0=otherwise 
 |-
-| '''Data Transfer''' || p_rd_rdy  || from block-of-data rd/wr module to user logic  || 1  || 1=block-of-data rd/wr module has data for user logic to read, 0=otherwise |
+| '''Data Transfer''' || p_rd_rdy  || from block-of-data rd/wr module to user logic  || 1  || 1=block-of-data rd/wr module has data for user logic to read, 0=otherwise 
 |-
-| '''Data Transfer''' || p_rd_en || from user logic to block-of-data rd/wr module || 1 || 1=user logic reads out one word of data from the block-of-data rd/wr module, 0=otherwise |
+| '''Data Transfer''' || p_rd_en || from user logic to block-of-data rd/wr module || 1 || 1=user logic reads out one word of data from the block-of-data rd/wr module, 0=otherwise 
 |-
-| '''Data Transfer''' || p_rd_data || from block-of-data rd/wr module to user logic || PKT_DATA_WIDTH || data transferred from block-of-data rd/wr module to user logic |
+| '''Data Transfer''' || p_rd_data || from block-of-data rd/wr module to user logic || PKT_DATA_WIDTH || data transferred from block-of-data rd/wr module to user logic 
 |-
-| '''Data Transfer''' || p_rd_done || from block-of-data rd/wr module to user logic || 1 || 1=this is the last read data and no more data will be read for this block-of-data, 0=otherwise |
-
+| '''Data Transfer''' || p_rd_done || from block-of-data rd/wr module to user logic || 1 || 1=this is the last read data and no more data will be read for this block-of-data, 0=otherwise 
 |}
 
 == Waveform ==
@@ -112,14 +110,13 @@ You must log on as "root" to load the bit file to NetFPGA card and run the test.
 
 {| border="1"
 |-
-| '''system clk frequency select''' || '''pkt_data_width_bits''' |
+| '''system clk frequency select''' || '''pkt_data_width_bits''' 
 |-
-| 0 || 288  |
+| 0 || 288  
 |-
-| 1  || 144  |
+| 1  || 144 
 |-
-| 1  || 288  |
-
+| 1  || 288  
 |}
 
 == Throughput Analysis ==
