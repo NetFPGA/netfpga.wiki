@@ -24,10 +24,9 @@
 |-
 | 8 || DRAM Router (dram_router) || info@netfpga.org || Router using DRAM queues (instead of the SRAM queues that are used in the reference) 
 |-
-| 9-99 || | || Reserved for NetFPGA reference designs 
+| 9-99 || Reserved for NetFPGA reference designs 
 |-
-| 100 || Example || | Example project &mdash; do ''not'' use 
-
+| 100 || Example || Example project &mdash; do ''not'' use 
 |}
 
 [[DeviceIDList|Return to main Device ID list]]
