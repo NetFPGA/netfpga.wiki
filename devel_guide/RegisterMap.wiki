@@ -150,7 +150,7 @@ Contains descriptions of registers and how to use them.
 |-
 | 
 |-
-|''' Switch Output Port Lookup module registers '''||'''These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
+|''' Switch Output Port Lookup module registers'''||'''These registers (except for the num hits/misses) are accessed in the same way a table is accessed. See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
 |-
 | SWITCH_OP_LUT_PORTS_MAC_HI_REG || If the most significant bit is cleared, then this entry can be updated by the learning mechanism in the switch. If it is set then the switch will not update this entry. bits 30-16 are the one-hot-encoded ports corresponding to the output ports of a packet with the destination MAC address specified in the entry. bits 15-0 are the 16 most significant bits of the MAC.
 |-
