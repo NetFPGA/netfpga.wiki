@@ -8,11 +8,11 @@
 |-
 | Re-run selftest on new boards (batch 1) || High || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Perform Virtex reprogramming stress test to identify power supply issues || High || | || | Glen
+| Perform Virtex reprogramming stress test to identify power supply issues || High || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Spartan reprogram from Virtex test || Done || | 6/22/07 || Glen || Glen
+| Spartan reprogram from Virtex test || Done || &nbsp; || 6/22/07 || Glen || Glen
 |-
-| Run selftest on new boards (batch 2) || Done || | || | Glen
+| Run selftest on new boards (batch 2) || Done || &nbsp; || &nbsp; || &nbsp; || Glen
 |}
 
 == Self test ==
@@ -21,11 +21,11 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || ''' Proposer'''
 |-
-| DMA interface test || Normal || | || Jianying || Glen
+| DMA interface test || Normal || &nbsp; || &nbsp; || Jianying || Glen
 |-
-| Produce new self test for Digilent || Normal || | || | Glen
+| Produce new self test for Digilent || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Clock select test || Done || | 6/19/07 || Glen || Glen
+| Clock select test || Done || &nbsp; || 6/19/07 || Glen || Glen
 |}
 
  
@@ -36,11 +36,11 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Minimal Spartan design to support reprogramming || Normal || | || | Glen
+| Minimal Spartan design to support reprogramming || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Clean up Virtex -> Spartan reprogramming design || Done || | || Glen || Glen
+| Clean up Virtex -> Spartan reprogramming design || Done || &nbsp; || &nbsp; || Glen || Glen
 |-
-| Virtex design to reprogram Spartan || Done || | 6/22/07 || Glen || Glen
+| Virtex design to reprogram Spartan || Done || &nbsp; || 6/22/07 || Glen || Glen
 |}
 
  
@@ -51,25 +51,25 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Fix negative queue occupancies and negative numbers in statistics || High || | || | Jad
+| Fix negative queue occupancies and negative numbers in statistics || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Fix Event capture GUI to be updated from hardware || High || | || | Jad
+| Fix Event capture GUI to be updated from hardware || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Fix details panel to disallow multiple instances of the same window || Normal || | || | Jad
+| Fix details panel to disallow multiple instances of the same window || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Integrate with management interface || Normal || | || | Jad
+| Integrate with management interface || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Enhance details panel to provide quick feedback about current state of all modules (eg. enabled/disabled/rate) || Normal || | || | Glen
+| Enhance details panel to provide quick feedback about current state of all modules (eg. enabled/disabled/rate) || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Add read-only mode to GUI to prevent changes during demonstrations || Normal || | || | Glen
+| Add read-only mode to GUI to prevent changes during demonstrations || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Add save/load state to more modules (not just IP/routing/ARP tables) || Normal || | || | Glen
+| Add save/load state to more modules (not just IP/routing/ARP tables) || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Improve error handling when loading a config file with erroneous entries || Normal || | || | Glen
+| Improve error handling when loading a config file with erroneous entries || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Add support to read configuration from the hardware and dynamically setup available modules || Low || | || | Jad
+| Add support to read configuration from the hardware and dynamically setup available modules || Low || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Fix the event capture to use sockets instead of jpcap || Low || | || | Jad
+| Fix the event capture to use sockets instead of jpcap || Low || &nbsp; || &nbsp; || &nbsp; || Jad
 |}
 
  
@@ -80,45 +80,45 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Add hit counter for ARP entries so that the software knows not to time them out || High || | || | Jad
+| Add hit counter for ARP entries so that the software knows not to time them out || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Change all counters to saturating and self-clearing after a read || High || | || | Jad
+| Change all counters to saturating and self-clearing after a read || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Rewrite small async fifo -- currently uses third part code || High || | || | Glen
+| Rewrite small async fifo -- currently uses third part code || High || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Work out the set of registers we want for the CPU queues (they currently have NONE!) || Normal || | || | Glen
+| Work out the set of registers we want for the CPU queues (they currently have NONE!) || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Add packet length header to packets coming in from Rx queues || Normal || | || Glen || Jad
+| Add packet length header to packets coming in from Rx queues || Normal || &nbsp; || &nbsp; || Glen || Jad
 |-
-| Simplify output queues registers/counters and modules by using the length header || Normal || | || | Jad
+| Simplify output queues registers/counters and modules by using the length header || Normal || &nbsp; ||  &nbsp; || &nbsp; || Jad
 |-
-| Implement larger Routing table and ARP cache not using cams || Normal || | || | Jad
+| Implement larger Routing table and ARP cache not using cams || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Add a Host queue so that it looks like an additional port - depends on DMA implementation || Normal || | || | Jad
+| Add a Host queue so that it looks like an additional port - depends on DMA implementation || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Restructure/rewrite the modules to optimize area || Normal || | || | Jad
+| Restructure/rewrite the modules to optimize area || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Remove unnecessary registers || Normal || | || | Jad
+| Remove unnecessary registers || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Make sure to register all outputs (inputs can be registered as needed) || Normal || | || | Jad
+| Make sure to register all outputs (inputs can be registered as needed) || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Remove unnecessary pipeline registers || Normal || | || | Jad
+| Remove unnecessary pipeline registers || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Solve race conditions for reads and writes to tables || Normal || | || | Jad
+| Solve race conditions for reads and writes to tables || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Add per module registers to indicate which modules are available/version info || Normal || | || | Jad
+| Add per module registers to indicate which modules are available/version info || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Modify the SRAM arbiter to use a more efficient protocol (no wasted cycles) || Normal || | || | Jad
+| Modify the SRAM arbiter to use a more efficient protocol (no wasted cycles) || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Add code to store_pkt/remove_pkt to verify lengths in simulation || Normal || | || | Glen
+| Add code to store_pkt/remove_pkt to verify lengths in simulation || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Check if the Rx/Tx queues can be modified to use a simpler/more efficient time-domain crossing || Low || | || | Jad
+| Check if the Rx/Tx queues can be modified to use a simpler/more efficient time-domain crossing || Low || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Fix the CPU register queue interface to make it easier (maybe two data words instead of one, and a length) || Low || | || | Jad
+| Fix the CPU register queue interface to make it easier (maybe two data words instead of one, and a length) || Low || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Move as many registers into BRAM as possible/maybe centralized counters || Low || | || | Jad
+| Move as many registers into BRAM as possible/maybe centralized counters || Low || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Auto-generate reg_defines.h and NF21RouterLib.pm constants from NF_2.1_defines || Low || | || | Glen
+| Auto-generate reg_defines.h and NF21RouterLib.pm constants from NF_2.1_defines || Low || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
 | Look at the way broadcast addresses are handled in input packets <br/>
 |}
@@ -129,13 +129,13 @@
 |-
 | Low || | || | Glen
 |-
-| Add general registers: version, project id, ... || Done || | || Glen || Jad
+| Add general registers: version, project id, ... || Done || &nbsp; || &nbsp; || Glen || Jad
 |-
-| Put SRAM flops back in SRAM module while maintaining IOB flops || Done || | || Glen || Glen
+| Put SRAM flops back in SRAM module while maintaining IOB flops || Done || &nbsp; || &nbsp; || Glen || Glen
 |-
-| Make register access in the user datapath modular, maybe as a packet. Need flush/clear ability || Done || | || Glen || Jad
+| Make register access in the user datapath modular, maybe as a packet. Need flush/clear ability || Done || &nbsp; || &nbsp; || Glen || Jad
 |-
-| Only write one module header into SRAM in the output queues instead of all module headers || Done || | || Glen || Jad
+| Only write one module header into SRAM in the output queues instead of all module headers || Done || &nbsp; || &nbsp; || Glen || Jad
 |}
 
  
@@ -146,21 +146,21 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Using DMA for event capture || High || | || | Jad
+| Using DMA for event capture || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Tweaks to the GUI: add read-only mode, fix negative queue occupancies and negative numbers || High || | || | Jad
+| Tweaks to the GUI: add read-only mode, fix negative queue occupancies and negative numbers || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| SR implementation to support multiple hosts on the same link || High || | || | Jad
+| SR implementation to support multiple hosts on the same link || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Tweaks to Event capture: allow pkt queue occupancy correction to fix negative numbers || High || | || | Jad
+| Tweaks to Event capture: allow pkt queue occupancy correction to fix negative numbers || High || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Simple centralized management interface for all machines to detect misconfigurations/change topologies.... || Normal || | || | Jad
+| Simple centralized management interface for all machines to detect misconfigurations/change topologies.... || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Figure out a topology for testing event capture where all hosts can participate || Normal || | || | Jad
+| Figure out a topology for testing event capture where all hosts can participate || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| HW tweaks: change incrementing statistics registers to saturating and self-resetting after reads || Normal || | || | Jad
+| HW tweaks: change incrementing statistics registers to saturating and self-resetting after reads || Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |-
-| Add virtual interface to eliminate need for additional NIC || Low || | || | Nick
+| Add virtual interface to eliminate need for additional NIC || Low || &nbsp; || &nbsp; || &nbsp; || Nick
 |}
 
  
@@ -171,11 +171,11 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Add ability to create/destroy network interfaces on the fly from driver with ioctl || Normal || | || | Glen
+| Add ability to create/destroy network interfaces on the fly from driver with ioctl || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Provide batch read/write operations in a single ioctl || Normal || | || | Glen
+| Provide batch read/write operations in a single ioctl || Normal || &nbsp; || &nbsp; || &nbsp; || Glen
 |-
-| Add character mode interface in driver with ability to dynamically create/destroy with ioctl || Low || | || | Glen
+| Add character mode interface in driver with ability to dynamically create/destroy with ioctl || Low || &nbsp; || &nbsp; || &nbsp; || Glen
 |}
 
  
@@ -186,7 +186,7 @@
 |-
 | '''Task''' || '''Priority''' || '''Deadline''' || '''ETA''' || '''Assigned To''' || '''Proposer'''
 |-
-| Modify the Simulation Environment to support DMA easily|| Normal || | || | Jad
+| Modify the Simulation Environment to support DMA easily|| Normal || &nbsp; || &nbsp; || &nbsp; || Jad
 |}
 
  
