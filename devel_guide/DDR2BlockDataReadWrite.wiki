@@ -76,7 +76,7 @@ Note: parameter PKT_MEM_PTR_WIDTH = 22 (DDR2 data bus width is 8 bytes. Only bur
 This diagram shows the case of packet data width ''144'' bits and in total 113 words of 144-bit data are transferred. In case of packet data width ''288'' bits, in total 56 words of 288-bit data are transferred instead.
 
 * Block-of-data Read Transaction Timing Diagram
-[[images/Ddr2_blk_rd.png|align=center]
+[[images/Ddr2_blk_rd.png|align=center]]
 
 This diagram shows the case of packet data width ''144'' bits and in total 113 words of 144-bit data are transferred. In case of packet data width ''288'' bits, in total 56 words of 288-bit data are transferred instead.
 
