@@ -96,11 +96,11 @@ Write all blocks of DRAM and read back the first 50 blocks and verify the counte
 # Start writing ascending pattern of data to DRAM 
 # Read first 50 blocks of data 
 # Check the read data pattern. 
-$ Location 
+; Location 
 projects/ddr2_blk_rdwr/verif/test_dram_simple 
-$ Command 
+; Command 
 nf21_run_test.pl --major dram --minor simple 
-$ Output 
+; Output 
 <pre> SUCCESS! </pre>
 
 ==== Test 2: Sending Packets ====
@@ -112,11 +112,11 @@ Send two files - one big and one small - to DRAM and verify the counters
 # Initialize netfpga hardware 
 # Send two files to DRAM (big file followed by small file) 
 # Check counters to verify number of packets sent. 
-$ Location 
+; Location 
 projects/ddr2_blk_rdwr/verif/test_dram_sendpkt 
-$ Command 
+; Command 
 nf21_run_test.pl --major dram --minor sendpkt 
-$ Output 
+; Output 
 <pre> FAILURE! </pre>
 
 == Synthesis ==
