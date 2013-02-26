@@ -174,7 +174,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_DST_IP_FILTER_TABLE_DEPTH || This is not a register but a constant specifying the size of the IP destination filter table.
 |-
-|''' Router ARP cache registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''|
+|''' Router ARP cache registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_ARP_MAC_HI_REG || High 16 bits of the next hop MAC address in the ARP table
 |-
@@ -186,7 +186,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_ARP_LUT_WR_ADDR_REG || Write the index of the entry to write to in the ARP table
 |-
-|''' Routing table registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''|
+|''' Routing table registers '''||''' See [[#Reading_Writing_Tables_|Reading/Writing Tables]].'''
 |-
 | ROUTER_OP_LUT_RT_IP_REG || Subnet IP address to match in the Routing table
 |-
@@ -200,7 +200,7 @@ Contains descriptions of registers and how to use them.
 |-
 | ROUTER_OP_LUT_RT_LUT_WR_ADDR_REG || Write the index of the entry to write to in the Routing table
 |-
-|''' Router MAC addresses '''||''' NOT a table'''|
+|''' Router MAC addresses '''||''' NOT a table'''
 |-
 | ROUTER_OP_LUT_MAC_0_HI_REG || high 16 bits of port 0's MAC address
 |-
