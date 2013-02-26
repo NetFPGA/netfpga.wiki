@@ -7,25 +7,10 @@
 * [[DevelopersGuide|Developer's Guide]]
 ** Information regarding Makefiles, Register System, and how to develop project on the platform
 
-= Design Documents =
-
-* [[SimplifyingModuleInterfaces|Simplifying Module interfaces]]
-* [[DDR2DRAMInterface|DDR2 DRAM Interface]]
-* [[DDR2BlockDataReadWrite|DDR2 Block Data Read Write]]
-* [[DMASupportToReceiveTransmitPacket|DMA Support to Receive/Transmit Packet]]
-* [[VerilogCodingGuidelines|Coding guidelines]]
-* [[Registers|Registers]]
-* [[TaskList|Task list]]
-* Selftest: [[HardwareTesting|Hardware Testing]]
-* [[Dell2950SupportBracket|Dell 2950 Support Bracket]]
-
-= NetFPGA Links =
-* Wishlist for additional features: [[SuggestedImprovements|Suggested Improvements]]
-
-= NetFPGA mailing List =
-Announce (Everyone with a wiki account is automatically added) 
-* netfpga-announce@lists.stanford.edu
-
 = Releases =
 
 Download a [[Releases|Releases full release package]].
+
+= NetFPGA Mailing List =
+Announce (Everyone with a wiki account is automatically added) 
+* netfpga-announce@lists.stanford.edu
