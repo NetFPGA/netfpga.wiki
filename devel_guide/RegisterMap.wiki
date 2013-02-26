@@ -534,5 +534,3 @@ such as the PWOSPF multicast IP address.
 |-
 | OQ_INITIALIZE_OQ_BIT_NUM || Bit position in the OQ_CONTROL_REG_i to reset the output queues pointers
 |}
-
- 
