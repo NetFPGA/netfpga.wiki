@@ -296,12 +296,18 @@ The register system tool to perform register memory allocation is invoked automa
 == Backend utilities ==
 
 Common backend utilities that a developer is likely to invoke include:
-; <tt>nf_register_gen.pl</tt> : Performs register memory allocation for a particular project. See [[DevelopersGuide#Performing_register_memory_alloc|Performing register memory allocation]].
-; <tt>nf_run_tests.pl</tt> : Run the simulation tests for the project. See [[DevelopersGuide#Running_simulations|Running simulations]].
-; <tt>nf_regress_tests.pl</tt> : Run the regression tests for a project. See [[DevelopersGuide#Running_regression_tests|Running regression tests]].
-; <tt>nf_download</tt> : Download a bitfile to the NetFPGA
-; <tt>nf_info</tt> : Read the device ID info from the active design in the Virtex. Note: This is not installed by default prior to the 2.0.1 release. The source is located in <tt>netfpga/lib/C/tools/nf_info</tt>
-; <tt>cpci_reprogram.pl</tt> : Download the latest CPCI design to the Spartan
+; <tt>nf_register_gen.pl</tt> : 
+Performs register memory allocation for a particular project. See [[DevelopersGuide#Performing_register_memory_alloc|Performing register memory allocation]].
+; <tt>nf_run_tests.pl</tt> : 
+Run the simulation tests for the project. See [[DevelopersGuide#Running_simulations|Running simulations]].
+; <tt>nf_regress_tests.pl</tt> : 
+Run the regression tests for a project. See [[DevelopersGuide#Running_regression_tests|Running regression tests]].
+; <tt>nf_download</tt> : 
+Download a bitfile to the NetFPGA
+; <tt>nf_info</tt> : 
+Read the device ID info from the active design in the Virtex. Note: This is not installed by default prior to the 2.0.1 release. The source is located in <tt>netfpga/lib/C/tools/nf_info</tt>
+; <tt>cpci_reprogram.pl</tt> : 
+Download the latest CPCI design to the Spartan
 
 == DDR2 DRAM Interface ==
 
