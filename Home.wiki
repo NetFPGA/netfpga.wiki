@@ -12,5 +12,5 @@
 Download a [[Releases|Releases full release package]].
 
 = NetFPGA Mailing List =
-Announce (Everyone with a wiki account is automatically added) 
-* netfpga-announce@lists.stanford.edu
+Announce  
+* netfpga-announce@lists.stanford.edu [https://mailman.stanford.edu/mailman/suoptions/netfpga-announce/gcoving%40stanford.edu|Subscribe/Edit settings]
