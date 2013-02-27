@@ -31,7 +31,7 @@ As mentioned above, with this process the project will be installed in /usr/loca
 
 === Alternative way: Obtain Tarball from NetFPGA Distributions ===
 
-Download from NetFPGA beta distributions website: [[Releases#wiki-OpenFlow_switch|OpenFlow Switch]
+Download from NetFPGA beta distributions website: [[Releases#wiki-OpenFlow_switch|OpenFlow Switch]]
 
 == Description ==
 
