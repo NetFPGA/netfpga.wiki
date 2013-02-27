@@ -1,0 +1,135 @@
+
+= Fast Reroute and Multipath Router =
+In this project, we present two feature extensions to the NetFPGA reference router: Fast Reroute and Multipath.
+
+This work was originally intended as an advanced feature project for CS344 "Building an Internet Router" class, in the year 2009 at Stanford University.
+
+== Project summary ==
+
+; Status : 
+Released
+; Version : 
+1.0
+; Authors : 
+''Hardware:'' James Hongyi Zeng ([[mailto:hyzeng@stanford.edu|hyzeng@stanford.edu]])
+''Software:'' Mario Flajslik([[mailto:mariof@stanford.edu|mariof@stanford.edu]]), Nikhil Handigol([[mailto:nikhilh@stanford.edu|nikhilh@stanford.edu]])
+; NetFPGA source  : 
+2.0
+
+== Introduction ==
+
+=== Fast reroute ===
+
+Detection of link failure or topology change in the reference router is generally based on the OSPF messages timing out. However, this causes packets to be dropped in the interval between the actual failure and failure detection. These intervals are as large as 90 seconds in PW-OSPF.
+
+Fast reroute~\cite{rfc4090} is a technique that detects link failures at the hardware level and routes packets over alternative routes to minimize packet drops. These alternative routes are pre-computed by the router software.
+
+=== Multipath routing ===
+
+Multipath routing is a routing strategy where next-hop packet forwarding to a single destination can occur over multiple "best paths". This enables load-balancing and better utilization of available network capacity. 
+
+Our implementation of multipath routing is similar to ECMP; packets are forwarded over only those paths that tie for top place in routing metric calculations. This has the two-fold advantage of keeping the routing protocol simple and
+robust as well as minimizing packet reordering.
+
+== Download ==
+
+=== NetFPGA source file and bitfile ===
+
+<pre> git clone git://github.com/eastzone/frmp_router.git
+</pre>
+
+=== Router Software ===
+
+<pre> git clone git://github.com/mariof/cs344_spring09.git
+</pre>
+
+=== GUI Source Code ===
+
+<pre> git clone git://github.com/nikhilh/cs344_spring09_gui.git
+</pre>
+
+== Regression Tests ==
+
+The regression tests verify the functionality of the fast reroute and multipath router.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [[Guide#RunRegressionTests|Run Regression Tests]] section of the Guide.
+
+After connecting the cables. Run the following command to run the regression tests.
+
+<pre> nf2_regress_test.pl --project frmp_router
+</pre>
+
+Most of the regression tests of these two projects are the same to the reference router. Follow the [[BetaReleaseRegressionTests|Beta Release Regression Tests]] for details of those tests.
+
+Moreover, 2 extra tests are created to test advanced features (fast reroute and multipath routing). 
+
+=== Test 1: Fast reroute ===
+
+; Project : 
+frmp_router
+; Name : 
+test_advanced_fastreroute
+; Description
+# Set duplicate entries in the routing table
+# Pull down some links via registers
+# Send a number of packets
+# Verify the packets and counters
+; Location
+<pre> projects/frmp_router/verif/test_advanced_fastreroute
+</pre>
+; Output
+<pre> SUCCESS!
+</pre>
+
+=== Test 2: Multipath ===
+
+; Project : 
+frmp_router
+; Name : 
+test_advanced_multipath
+; Description
+# Set multipath entries in the routing table
+# Send a number of packets
+# Verify the packets and counters
+; Location
+<pre> projects/frmp_router/verif/test_advanced_multipath
+</pre>
+; Output
+<pre> SUCCESS!
+</pre>
+
+== Usage ==
+
+=== Software Router ===
+
+Get software router from:
+<pre> git clone git://github.com/mariof/cs344_spring09.git
+</pre>
+
+Modify  ''cpuhw'' file to match your topology configuration, e.g.
+
+<pre> interface   IP              netmask           MAC
+ nf2c0       192.168.14.1    255.255.255.0     00:01:46:32:44:00
+ nf2c1       192.168.4.1     255.255.255.0     00:01:46:32:44:01
+ ...
+</pre>
+
+Compile and run the router (must run it with sudo because it opens a raw socket)
+
+<pre> make
+ sudo ./sr
+</pre>
+
+Access the CLI by telnetting into the machine on port 2300. Type help for info on available CLI commands
+<pre> 
+ telnet localhost 2300
+ ~>help
+</pre>
+
+=== GUI ===
+
+Run python backend server
+
+Run Java GUI
+
+== How does it work? ==
+
+Please refer to our [http://www.stanford.edu/~hyzeng/paper/frmp_router_NetFPGA_Workshop_2009.pdf NetFPGA Developers Workshop 2009 paper].
