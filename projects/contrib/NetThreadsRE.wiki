@@ -1,5 +1,4 @@
 
-
 = NetThreads-RE (v2.0) =
 NetThreads allows you to run threaded software on the NetFPGA with very little effort. Researchers interested to prototype ideas and test new theories/algorithms/applications, will find that it is much easier to write a few lines of C code than to write, synthesize and debug Verilog. The programs are cross-compiled (tools included in the release) and executed by custom soft-processors instantiated in the FPGA. By using NetThreads you can create applications for the NetFPGA without having to write a single line of Verilog.
 
@@ -111,7 +110,7 @@ Get ready to monitor the two wires that you connected above. In two separate ter
 
 === Compile the pipe application ===
 
-This program takes packets from one port and sends them to port XOR 2 (e.g. packets received on the MAC port 0 will be sent on the MAC port 1, because destination ports are one-hot encoded and the DMA and MAC ports are interleaved [[Guide#wiki-ReferenceRouterWalkthrough|Wiki]).
+This program takes packets from one port and sends them to port XOR 2 (e.g. packets received on the MAC port 0 will be sent on the MAC port 1, because destination ports are one-hot encoded and the DMA and MAC ports are interleaved [[Guide#wiki-ReferenceRouterWalkthrough|Wiki]]).
 
 <pre> cd netthreads/src/bench/pipe
  make exec
