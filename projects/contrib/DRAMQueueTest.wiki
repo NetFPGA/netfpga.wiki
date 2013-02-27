@@ -21,14 +21,14 @@ The DRAM queue test is released with NetFPGA 2.0 Beta Base package.
 
 = Regression Tests =
 
-The regression tests verify the functionality of the dram_queue_test.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [[Guide#Run_Regression_Tests|Run Regression Tests]] section of the Guide.
+The regression tests verify the functionality of the dram_queue_test.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [[Guide#RunRegressionTests|Run Regression Tests]] section of the Guide.
 
 After connecting the cables. Run the following command to run the regression tests.
 
 <pre> nf2_regress_test.pl --project dram_queue_test
 </pre>
 
-Most of the regression tests of the project are the same to the reference router. This is by design because we want to demonstrate that the DDR2 DRAM has the same (actually even higher) ability of packet buffering. Follow the [[Beta_Release_Regression_Tests|Beta Release Regression Tests]] for details of those tests.
+Most of the regression tests of the project are the same to the reference router. This is by design because we want to demonstrate that the DDR2 DRAM has the same (actually even higher) ability of packet buffering. Follow the [[BetaReleaseRegressionTests|Beta Release Regression Tests]] for details of those tests.
 
 Moreover, each project has some extra tests that verifies the counters of DDR2 DRAM counters. They are described as follows. 
 
@@ -52,7 +52,7 @@ test_dram_queue
 
 = How does it work? =
 
-Both projects are based on [[DDR2_Block_Data_Read_Write|DDR2 Block Data Read Write]] module. This module provides a block read/write interface to user datapath pipeline.
+Both projects are based on [[DDR2BlockDataReadWrite|DDR2 Block Data Read Write]] module. This module provides a block read/write interface to user datapath pipeline.
 
 The block read/write module takes 2034 bytes in each read/write. That requires the user datapath side to buffer the packets until the data exceeds this threshold. We implemented the buffer with Block RAM (BRAM).
 
