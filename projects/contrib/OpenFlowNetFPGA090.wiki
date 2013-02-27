@@ -1,0 +1,209 @@
+
+= OpenFlow-NetFPGA-090 =
+This project provides a hardware table implementation of an [http://OpenFlowSwitch.org/ OpenFlow] reference switch. 
+
+== Project summary ==
+
+; Status: 
+Released 
+; Version: 
+OpenFlow spec0.9.0 v1.0
+Based on: NetFPGA Base Package 2.0.0: 
+; Authors
+Jad Naous, David Erickson, Tatsuya Yabe
+
+== Download ==
+
+=== Install from NetFPGA Yum repository ===
+
+# Install the [[Guide#Install_NetFPGA_Base_Package NetFPGA Base Package]]
+# Install NetFPGA OpenFlow switch 
+<pre> yum install netfpga-openflow_switch
+</pre>
+
+=== Obtain Tarball from NetFPGA Distributions ===
+
+Download from NetFPGA beta distributions website: [[Releases#wiki-OpenFlow_switch|OpenFlow Switch]]
+
+== Description ==
+
+This release is used as a hardware assist for OpenFlow reference switch. It consists of following functions:
+* Off-chip SRAM-based 32768 exact match tables and their lookup function
+* On-chip TCAM-based 32 wildcard match tables and their lookup function
+* Associated counters (per-table counters and per-port counters)
+The verilog modules to accomplish the function reside in output_port_lookup module.
+
+Assuming that OpenFlow entry keys and the actions (e.g. which port(s) the packets should be sent to) has already been set in exact/wildcard tables on NetFPGA by the software, the process of packet forwarding is summarized below:
+
+# Pulls an incoming packet, parses a header and concatenates them on header_parser module, and then sends it to wildcard_match module and exact_match module.
+# Checks if the parsed header matches exact flow entry and wildcard entry in wildcard_match module and exact_match module, then both of them report the result to match_arbiter module.
+# Decides which result to choose from, and reports it to related modules including opl_processor module. At this stage, wildcard_match module and exact_match module update their associated counters.
+# Updates the DST_PORT field in NetFPGA module header of the packet in opl_processor module and sends it out to the specified port via output_queues module. Also, when software sets so, it updates SRC/DST MAC Address fields on the packets before transmitted.
+When you use this release as OpenFlow switch you will also need other Linux kernel modules. See Usage section for details.
+
+== Regression Tests ==
+
+The regression tests verify the functionality of the packet forwarding using both exact and wildcard match results.  In order to run the tests, you need to have the machine connected for the regression tests as stated in the [http://netfpga.org/netfpgawiki/index.php/Guide#Run_Regression_Tests Run Regression Tests] section of the Guide.
+
+After connecting the cables, perform the following command to run the regression tests.
+
+<pre> nf2_regress_test.pl --project openflow_switch
+</pre>
+
+=== Regression Tests ===
+
+==== Test 1: Exact table matching test ====
+
+Test 1-1
+
+; Name : 
+test_exact_simple1
+; Description : 
+Tests the functionality of the exact table matching by sending and receiving packets and verifying the registers.
+# Initialize NetFPGA hardware
+# Populate an exact table
+# Send packets from eth2
+# Receive packets on eth1
+# Check exact/wildcard table counters and per-port counters, and verify the values are correct.
+# Verify the packets
+; Location : 
+projects/openflow_switch/regress/test_exact_simple1
+; Output 
+<pre> SUCCESS!
+</pre>
+
+Test 1-2
+
+; Name : 
+test_exact_simple2
+; Description : Tests the functionality of the exact table matching by sending and receiving packets and verifying the registers.  It has the same functionality as test_exact_simple1, except that in this test packets are sent from eth1 and received on eth2.
+; Location : 
+projects/openflow_switch/regress/test_exact_simple2
+; Output 
+<pre> SUCCESS!
+</pre>
+
+==== Test 2: Wildcard table matching test ====
+
+Test 2-1
+
+; Name : 
+test_wildcard_simple1
+; Description : 
+Tests the functionality of the wildcard table matching by sending and receiving packets and verifying the registers.
+# Initialize netfpga hardware
+# Populate an wildcard table and its mask field.
+# Send packets from eth2
+# Receive packets on eth1
+# Check exact/wildcard table counters, per-port counters and verify the values are correct. 
+# Verify the packets
+; Location : 
+projects/openflow_switch/regress/test_wildcard_simple1
+; Output 
+<pre> SUCCESS!
+</pre>
+
+Test 2-2
+
+; Name : 
+test_wildcard_simple2
+; Description : 
+Tests the functionality of the wildcard table matching by sending and receiving packets and verifying the registers.  It has the same functionality as test_exact_simple1, except that in this test packets are sent from eth1 and received on eth2.
+; Location : 
+projects/openflow_switch/regress/test_wildcard_simple2
+; Output 
+<pre> SUCCESS!
+</pre>
+
+== Usage ==
+
+Please consult [http://www.openflowswitch.org/ The OpenFlow Switch Consortium] web site to learn about it including how you can use the switch.
+
+=== Preparation ===
+
+In order to have an OpenFlow switch functionality, you need to download the archive from [http://www.openflowswitch.org/wp/downloads/ The OpenFlow Switch Consortium] web site and install it. To make it easier we've prepared shell scripts. Find four ".sh" files in projects/openflow_switch/sw/ directory.
+
+* We assume you are using NetFPGA on CentOS 5.2 and on the environment mentioned in [[Guide#Obtain_Hardware_and_Software|chapters 2 to 4 of NetFPGA Guide]]. Also, if you want to run OpenFlow regression tests you need to mount a four-port GbE NIC (eth1-4) on your NetFPGA machine before running the tests.
+
+* Copy following four shell script files on your home directory; install.sh, regress.sh, of_start.sh, of_stop.sh
+
+<pre> cp (your NF2 directory)/projects/openflow_switch/sw/*.sh ~/.
+</pre>
+
+* Cd to your home directory and become Super user.
+
+<pre> cd
+ su
+ (input password)
+</pre>
+
+=== OpenFlow Reference Switch Installation ===
+
+* Run install.sh.
+<pre> ./install.sh
+</pre>
+
+The script does the following:
+# Check if NetFPGA is properly mounted and NetFPGA kernel module is running on your machine
+# Obtain required packages and install them.
+# Stop avahi-daemon and IPv6 service.
+# Obtain OpenFlow archives via git and install it, also install a wireshark utility tool.
+# Modify OpenFlow environment files.
+
+* Once the script has finished running, perform a following command and check you have two kernel modules.
+
+<pre> ls openflow-git(your OpenFlow directory) /datapath/linux2.6 || grep ofdatapath
+</pre>
+
+Expected result
+
+<pre> ofdatapath_netfpga.ko
+ ofdatapath.ko
+</pre>
+
+Alternatively, you can install it manually by following [http://www.openflowswitch.org/wk/index.php/CentOS_NetFPGA_Install CentOS NetFPGA Install page on The OpenFlow Switch Consortium].
+
+=== Regression Test ===
+
+Connect a four-port NIC and NetFPGA as follows:
+* nf2c0 - eth1
+* nf2c1 - eth2
+* nf2c2 - eth3
+* nf2c3 - eth4
+Make sure you are on your home directory and you are still Super user.
+
+Run regress.sh.
+<pre> ./regress.sh
+</pre>
+
+The script does the following:
+
+# Initialize required variables.
+# Run regression tests
+(Downloading OpenFlow bitfile will be done during the test.)
+
+After running the script above, all the tests should pass.
+
+For more information up until this point, please consult [http://www.openflowswitch.org/wk/index.php/CentOS_NetFPGA_Install CentOS NetFPGA Install page] on The OpenFlow Switch Consortium.
+
+=== Start OpenFlow Switch ===
+
+To start the switch, you will need to prepare a OpenFlow Switch controller such as [http://noxrepo.org/wp/ NOX].
+Please consult INSTALL file in your openflow-git directory.
+Once you have IP address or hostname of your controller, run of_start.sh as follows:
+
+<pre> ./of_start.sh xxx.xxx.xxx.xxx:yyyy
+    (xxx.xxx.xxx.xxx : IP address or hostname of your controller
+     yyyy : Port number which your controller uses (by default it is 6633))
+</pre>
+
+It sets up a datapath and associated interfaces, then connects Secure Channel of the switch to the controller.
+
+=== Stop OpenFlow Switch ===
+
+To stop the switch, first kill the switch process pressing "CTRL" key and "C" at the same time, then run of_stop.sh as follows:
+
+<pre> ./of_stop.sh
+</pre>
+
+It tears down a datapath and associated interfaces.
