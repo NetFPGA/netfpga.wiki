@@ -2,7 +2,7 @@
 = NetThreads =
 NetThreads allows you to run threaded software on the NetFPGA with very little effort. Researchers interested to prototype ideas and test new theories/algorithms/applications, will find that it is much easier to write a few lines of C code than to write, synthesize and debug Verilog.
 
-NetThreads is part of a larger project studying soft processor architectures, with the goal of allowing software programmers to easily take advantage of the FPGA fabric. The bitfile released corresponds to a 4-way multithreaded, 5-pipeline-stage, two-processor system described in the paper. This version of the processor functions with the default round-robin thread interleaving, which should give you a better performance than a comparable single-threaded 2-processor system, when all the threads compute in parallel. This design may not be ideal when threads spend a significant amount of time waiting for synchronization (as explained in the [http://www.eecg.utoronto.ca/~martinl/papers/netfpga09.pdf paper]), in which case, [[#Getting_more_performance|other flavors of NetThreads]] may be more suitable. In particular, [[NetThreadsRE|NetThreads-RE]] or [[NetTM|NetTM]] might be of particular interest to you.
+NetThreads is part of a larger project studying soft processor architectures, with the goal of allowing software programmers to easily take advantage of the FPGA fabric. The bitfile released corresponds to a 4-way multithreaded, 5-pipeline-stage, two-processor system described in the paper. This version of the processor functions with the default round-robin thread interleaving, which should give you a better performance than a comparable single-threaded 2-processor system, when all the threads compute in parallel. This design may not be ideal when threads spend a significant amount of time waiting for synchronization (as explained in the [http://www.eecg.utoronto.ca/~martinl/papers/netfpga09.pdf paper]), in which case, [[NetThreads#wiki-Getting_more_performance|other flavors of NetThreads]] may be more suitable. In particular, [[NetThreadsRE|NetThreads-RE]] or [[NetTM|NetTM]] might be of particular interest to you.
 
 == Project summary ==
 
@@ -190,10 +190,9 @@ NOTE 2: Refer to the documentation in the NetThreads package and below for the m
 To run this program on all threads (i.e. to get all threads to print an hello world message), we only need to ensure that the initialization is performed by thread 0. For this purpose, Make the following code substitution:
 {| border="1"
 |-
-| '''*Lines to change*''' || '''*New code*''' |
+| '''*Lines to change*''' || '''*New code*''' 
 |-
 | <pre>// only run this program on thread 0
-|}
 
 if (nf_tid() != 0) { 
    while (1) {} 
@@ -201,10 +200,7 @@ if (nf_tid() != 0) {
  // initialize
 nf_pktout_init(); 
 nf_pktin_init();
-{| border="1"
-|-
 </pre> || <pre> // standard initilization 
-|}
 
 int mytid = nf_tid(); 
 if(mytid != 0) 
@@ -218,10 +214,8 @@ else
   nf_pktout_init(); 
   nf_pktin_init(); 
 } 
-{| border="1"
-|-
-nf_unlock(LOCK_INIT); </pre> |
 
+nf_unlock(LOCK_INIT); </pre> 
 |}
 
 == Creating your own programs ==
@@ -247,11 +241,9 @@ There exists a cycle-accurate simulator/debugger for the processor that models t
 
 Other versions of the processors exist (for example, single threaded, multithreaded with thread scheduling and other new and more exciting features). There also exists an interface to trace processors as they run in hardware. If you have a serious interest in utilizing these other processors, or using the additional packages, please contact the authors. The source code can be made available.
 
-* 
-** 
-*** After discussions at the NetFPGA'09 workshop, we realized that the processor system could be improved if your main goal is to perform packet forwarding. For this reason, we developed [[NetThreadsRE|NetThreads-RE]].
-*** [[NetTM|NetTM]] provides some improvements in terms of speeding-up and making easier synchronization across threads. Note that NetTM doesn't have the merged packet buffer that NetThreads-RE has.
-*** Please let us know what features you are interested in and we will include them, if possible, in the next release.
+* After discussions at the NetFPGA'09 workshop, we realized that the processor system could be improved if your main goal is to perform packet forwarding. For this reason, we developed [[NetThreadsRE|NetThreads-RE]].
+* [[NetTM|NetTM]] provides some improvements in terms of speeding-up and making easier synchronization across threads. Note that NetTM doesn't have the merged packet buffer that NetThreads-RE has.
+* Please let us know what features you are interested in and we will include them, if possible, in the next release.
 
 == Contributing Applications ==
 
