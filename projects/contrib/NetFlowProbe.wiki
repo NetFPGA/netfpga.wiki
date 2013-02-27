@@ -253,7 +253,7 @@ Print out statistics about collecting of NetFlow data:
 
 NetFlow metering process emits NetFlow packets on one or more of its output interfaces (if enabled and configured correctly, see parameter '''-p''' ). These packets could be sent to distant collector or dumped by tcpdump on local NetFPGA network port (nf2c0-nf2c3), for example:
 <pre> 
-tcpdump -i nf2c0 -w \<file.dump\>
+tcpdump -i nf2c0 -w file.dump
 </pre>
 
 ===== Wireshark =====
