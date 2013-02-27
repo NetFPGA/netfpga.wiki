@@ -111,7 +111,7 @@ This implementation should be used with zFilter packets. Format shown in followi
    Packet header format
 {| border="1"
 |-
-| * MAC header * || * zFilter type * || * TTL * || * LIT  * || * Unused * || * zFilter * 
+| *MAC header* || *zFilter type* || *TTL* || *LIT* || *Unused* || *zFilter* 
 |-
 | Byte no.|| 0-14|| 15-16 || 17|| 18 || 19-24|| 25 - 57 
 |}
