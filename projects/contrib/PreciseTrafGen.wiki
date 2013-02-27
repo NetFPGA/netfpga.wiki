@@ -1,0 +1,388 @@
+= Precise and Closed-loop Traffic Generation with Caliper =
+
+Caliper is a precise and responsive traffic generator based on the <span style="text-decoration: underline;"> [http://netfpga.org/ NetFPGA]</span> platform with highly-accurate packet injection times that can be easily integrated with various software-based traffic generation tools. Caliper has the same accuracy level as the [http://netfpga.org/ NetFPGA]-based [[PacketGenerator|packet generator]], but provides a key additional feature that makes it useful in a larger range of network experiments: Caliper injects dynamically created packets, and thus, it can react to feedback and model the closed-loop behavior of TCP and other protocols. The ability to produce live traffic makes Caliper useful to explore a variety of what-if scenarios by tuning user, application, and network parameters.
+
+Caliper is built on <span style="text-decoration: underline;"> [[NetThreads|NetThreads]]</span>, a platform we have created for developing packet processing applications on FPGA-based devices and the NetFPGA in particular. Caliper's main objective is to precisely control the transmission times of packets which are created in the host computer, continually streamed to the NetFPGA, and transmitted on the wire. The generated packets are sent out of a single Ethernet port of the NetFPGA, according to any given sequence of requested inter-transmission times. Unlike previous works that replay packets with prerecorded transmission times from a trace file, Caliper generates live packets and supports closed-loop traffic. Therefore, Caliper is easily coupled with existing traffic generators (such as [http://sourceforge.net/projects/iperf/ Iperf]) to improve their accuracy at small time scales. Some knowledge of <span style="text-decoration: underline;"> [[NetThreads|NetThreads]]</span> is necessary to build and run Caliper.
+
+[http://www.cs.toronto.edu/~monia/caliper-contest.pdf One page project description], [http://www.cs.toronto.edu/~monia/pktgen.pdf 12 page paper] submitted to ANCS 2010, [http://www.cs.toronto.edu/~monia/pktgen_doc.pdf 20 page project documentation], [http://www.cs.toronto.edu/~monia/caliper_demo.pdf 3 page demo abstract] at SIGCOMM 2010.
+
+; Status : 
+[http://www.cs.toronto.edu/~monia/caliper_1.1.tar.gz  Released ]
+; Version : 
+1.1
+; Authors : 
+<A href="mailto:monia@cs.toronto.edu">Monia Ghobadi</A>, Geoffrey Salmon, Yashar Ganjali, Martin Labrecque, J. Gregory Steffan
+; Base source : 
+<span style="text-decoration: underline;"> [[NetFPGA.OneGig.NetThreads|NetThreads 1.0]]</span>
+
+== Download ==
+
+=== Get Dependencies ===
+
+# Download the [[Guide#InstallNetFPGABasePackage|NetFPGA Base Package]]
+# Download [[NetThreads|NetThreads]]
+
+=== Download Caliper ===
+
+* Download Caliper, the Precise and Closed-loop Traffic Generator tarball <span style="text-decoration: underline;"> [http://www.cs.toronto.edu/~monia/caliper_1.1.tar.gz caliper_1.1.tar.gz]</span>.
+
+== Install ==
+
+=== Preparation ===
+
+* Ensure [[NetThreads|NetThreads]] is correctly installed. Before proceeding, you should be able to build and run the example programs that come with [[NetThreads|NetThreads]] on the the NetFPGA.
+
+==== Installation ====
+
+Extract the file caliper_1.1.tar.gz in the same directory that you extracted the [[NetThreads|NetThreads]] package in.
+
+The file caliper_1.1.tar.gz contains two directories. One will be extracted in the current directory and the other will be extracted within the NetThreads directory. After the command
+<pre> tar xzvf caliper_1.1.tar.gz</pre>
+
+the directory structure should be
+
+<pre>  caliper/  <-- New directory
+     bitfiles/
+     common/
+     doc/
+     driver/
+         common/
+         kernel/
+     pktgen/
+     lib/
+     regress/
+     netthreads/
+       compiler/
+       src/ 
+         bench/
+             ping/
+             pipe/
+             template/
+             common/
+             precisegen/  <-- New directory
+     loader/</pre>
+
+==== Project Contents ====
+
+Caliper is actually three separate components
+# The NetThreads program 
+** The C program that runs on the NetThreads platform
+** Located in the <tt>netthreads/src/bench/precisegen</tt> directory
+# The modified NetFPGA driver 
+** A modified version of the driver distributed with NetFPGA
+** Located in the <tt>caliper/driver</tt> directory
+# pktgen 
+** A userspace C++ program that tells the driver when to send packets
+** Located in the <tt>caliper/pktgen</tt> directory
+All three components are required to generate packets. However, the pktgen program is just one example of a program to that instructs the driver to send a packet. It could be replaced by a network simulator that decides when packets should be sent, for example.
+
+==== Compilation ====
+
+Each component has it's own Makefile and is compiled separately. Either go to each individual directory and type <tt>make</tt> , or compile them all from the directory you extracted the tarball in with the following commands
+
+<pre> make -C caliper/pktgen
+ make -C caliper/driver/kernel
+ make -C netthreads/src/bench/precisegen</pre>
+
+The NetFPGA port that the packet generator sends packets out is a compile time option of the precisegen NetFPGA program. The default is to send packets on port 0, although this can be changed by recompiling it:
+
+<pre> make -C netthreads/src/bench/precisegen clean
+ # build with OUTPUT_PORT=4, which sends packets out the MAC 2
+ make -C netthreads/src/bench/precisegen OUTPUT_PORT=4</pre>
+
+Valid values of OUTPUT_PORT are 0,2,4,6 for the four NetFPGA MACs.
+
+=== Install Driver ===
+
+Install the modified nf2 driver using modprobe. The includes Makefile has a modprobe target that will remove the existing driver and install the new one.
+
+<pre> make -C caliper/driver/kernel modprobe</pre>
+
+<span style="color: red;">Note: Remember to reinstall the original nf2 driver from the NF2 package whenever you want to use NetFPGA for other purposes. The modified version is '''not''' compatible with most uses of the NetFPGA.</span>
+
+=== Load NetFPGA ===
+
+As with using any NetThreads program the first steps are to run <tt>cpci_reprogrammer.pl</tt> and <tt>nf2download</tt> to start the NetThreads platform. The normal NetThreads bitfile will work with the packet generator, but see the next section for a description of another version of NetThreads that is packaged with the precise packet generator.
+
+Once NetThreads is ready, load the precisegen program using the standard NetThreads loader program.
+
+<pre> # netthreads/loader/loader -i netthreads/src/bench/precisegen/precisegen.instr.mif
+ # netthreads/loader/loader -d netthreads/src/bench/precisegen/precisegen.data.mif -nodebug</pre>
+
+'''Alternate Bitfiles'''
+
+The <tt>caliper/bitfiles</tt> directory contains two NetFPGA bitfiles.
+
+; netthreads_nooutqueues.bit : This is a modified version of netthreads.bit, which is distributed with NetThreads itself. In this bitfile, the output queues of the standard NetFPGA pipeline are not used. Without the extra buffering of the output queues, the software running in NetThreads receives improved feedback of when packets are actually transmitted and can control the times between packet transmissions more accurately. This is useful in the precise traffic generator's use case, but it hasn't been tested with more general NetThreads applications. You should think twice about using it with anything but the packet generator.
+
+; measurement_router.bit : This is a modified version of router_buffer_sizing.bit which is a part of the standard NF2 distribution. This version's purpose is to measure the arrival time of packets more accurately. In addition to routing packets, router_buffer_sizing.bit instruments the output queues and generates events recording when packets arrive at the output queues. To better use these events to measure when packets arrive at the router itself, we have removed most of the logic between the input ports and output ports in the normal NetFPGA router pipeline and synthesized measurement_router.bit. Specifically, we removed the input arbiter and output port lookup modules and hardcoded that packets from port 0 (MAC 0) will always be sent to output port 2 (MAC 1). Packets that arrive at any port beside 0 are ignored. Obviously, this bitfile is useless as a router, but it provides more accurate measurements for packets arriving at port 0 because there is a smaller, more deterministic delay between when packets arrive from the wire and when they are enqueued in the output queue.
+
+== Usage ==
+
+Before using the traffic generator always bring the nf2c0 interface up.
+<pre> ifconfig nf2c0 up</pre> This prepares the generator to send packets.
+
+The generator can be reset by bringing the interface down and up
+<pre> ifconfig nf2c0 down
+ ifconfig nf2c0 up</pre>
+
+This is useful if you want it to stop generating packets immediately, ie. you have accidentally set an inter-transmission time of minutes and don't want to wait for all of the packets to be sent.
+
+=== Userspace Packet Generator (aka pktgen) ===
+
+This is a normal userspace process that tells Caliper what packets to send and when to send them. It communicates with the NetFPGA driver using [http://www.linuxjournal.com/article/7356 NetLink]. It is written in C++ and is located in the directory <tt>precisegen/pktgen</tt> . The Makefile in the directory produces the <tt>pktgen</tt> executable, which has the following command-line options:
+
+; -n NUM : Controls how many packets will be sent in total.
+; -t TIME : Controls how long long packets will be sent for.
+; -d DELAY : Sets the delay between sending each packet. Units is nanoseconds.
+; -D FILE : Sets a file to read delays from. FILE is a text file with delay amounts in nanoseconds separated by white space. The delays are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
+; -l PAYLOAD : Sets the size of the UDP payloads in the packets sent. Units is bytes.
+; -L FILE : Sets a file to read payload sizes from. FILE is a text file with UDP payload sizes in bytes separated by white space. The sizes are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
+; -i DST_IP : Chooses the destination IP to send packets to.
+; -I SRC_IP : Chooses the source IP to set in packets.
+; -m DST_MAC : Sets the destination MAC address to send packets to.
+; -N : Decides whether packets will be sent through the NetFPGA. If this option is not present then pktgen will send packets through the normal network stack and use busy-waiting to time the delays between packets. Some options, such as -m and -I do not work unless this option is present.
+; -h : Prints help message.
+
+Some of the above options conflict with each other. Both -n and -t cannot be present. The inter-transmission delay must be set with either -d or -D, but not both. Similarly, -l and -L cannot both be used to set the payload length.
+
+=== Example ===
+
+Here's a simple example of running <tt>pktgen</tt> on one host and running <tt>tcpdump</tt> on another host to see the generated packets.
+
+<pre> host1:~/# ifconfig nf2c0 up
+ host1:~/# ./pktgen -N -I 10.0.0.1 -i 10.0.0.2 -m 00:1c:23:dc:a5:ba -n 7 -d 250000000 -l 500
+
+ host2:~/# ifconfig eth1 10.0.0.2 netmask 255.255.255.0
+ host2:~/# tcpdump -i eth1 -n
+ 21:41:38.827986 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:39.077988 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:39.327997 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:39.578005 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:39.828009 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:40.078018 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500
+ 21:41:40.328022 IP 10.0.0.1.2000 > 10.0.0.2.2001: UDP, length 500</pre>
+
+=== Regression Test ===
+
+In this section we explain a simple regression test, directory regress contains more examples. Create the following topology as illustrated in Figure 1 below.
+
+<center> <img width="30%" alt="" src="http://www.cs.toronto.edu/~monia/topology.jpg" height="auto" />
+
+Figure 1: Regression test topology </center>
+
+host_A (nf2c0) ------- (nf2c0) host_B (nf2c1) ------- (eth1) host_C
+
+(Note: host_B and host_C can be the same host)
+
+host_A is the sender, host_B is a router to measure the packet inter-arrival times, and host_C is the receiver.
+
+== Step 1: Host setup ==
+
+on host_B run:
+<pre>
+cd pathtocaliper/regress/UDP_caliperAPI
+./host_B.sh</pre>
+
+on host_A run:
+<pre>
+cd pathtocaliper/regress/UDP_caliperAPI
+./host_A.sh</pre>
+
+on host_C run:
+<pre>
+cd pathtocaliper/regress/UDP_caliperAPI
+./host_C.sh</pre>
+
+== Step 2: Generate traffic ==
+
+To capture the event packets, on host_B (the router), run:
+
+<pre>
+pathtocaliper/lib/gulp -i nf2c0 > 1.pcap</pre>
+
+To generate traffic using Caliper API on host_A run:
+
+<pre>
+pathtocaliper/pktgen/pktgen -N -i 10.0.0.2 -I 10.0.0.4 -m MAC_ADDRESS -d 13560 -t 10 -l 1470</pre>
+
+Where: 10.0.0.2 is the IP address of eth1 of host_C (receiver), 10.0.0.4 is the IP address of nf2c0 of host_A (sender), MAC_ADDRESS is the MAC address of eth1 of host_C, 13560 is the requested packet inter-transmission time in nano seconds, 10 is the duration of traffic generation, 1470 is the packet payload size in bytes.
+
+This corresponds to roughly 860 Mbps traffic between host_A and host_C.
+
+== Step 3: Verify packet inter-arrival times ==
+
+After the transmission is finished, exit the gulp program on host_C. Then on host_B run:
+<pre>
+pathtocaliper/lib/fixed_interval_error.sh 1.pcap 13560</pre> Where: 1.pcap is the name of the capture file in Step 2. 13560 is the requested packet inter-transmission time in nano seconds in Step 2.
+
+The output should be a line like:
+<pre>
+mean 13560.00 var 32.59 avgerr 0.36</pre> Where: mean is the measured mean packet inter-transmission times in ns. var is the variance of measured packet inter-transmission times compared to the requested packet inter-transmission, avgerr is the absolute average error between requested inter-transmission time and the measured packet inter-transmissions.
+
+To observe the absolute packet inter-transmissions on host_B run:
+
+<pre>
+pathtocaliper/lib/rcv_evts2 -o 1.pcap | egrep '^S ' | pathtocaliper/lib/delta.py -f 1 -q | awk '{print $1*8}'</pre> to see the exact packet inter-arrival times and verify that they are all within 8ns of the requested inter-transmission time.
+
+The details on how to transmit TCP traffic is provided in regress folder.
+
+== Evaluation ==
+
+=== Sending UDP Packets at Fixed Intervals ===
+
+The simplest test case for Caliper is to generate UDP packets with a fixed inter-transmission time. Comparing the requested inter-transmission time with the observed inter-arrival times demonstrates Caliper&rsquo;s degree of precision. As explained above, Caliper leverages software running on what has previously been a hardware-only network device, the NetFPGA. Even executing software, NetThreads should provide sufficient performance and control for precise packet generation. To evaluate the above criteria we compare Caliper&rsquo;s transmission times against those of [[NetFPGA.OneGig.PacketGenerator|Stanford Packet Generator]] (hereafter called SPG), which is implemented on the NetFPGA solely in hardware. Moreover, we demonstrate the lack of precision when using a commodity NIC transmitting Iperf traffic. Figure 2 shows the 95th percentile of absolute error between the measured inter-arrival times (D_M) and the requested inter-transmission times (D_R) corresponding to various packet transmission rates (T_R). It is important to note that the 95th percentile error is a more conservative metric than the average error as it captures the 5% largest errors.
+
+For each transmission rate, we send 1,500,000 UDP packets of size 1518 bytes (including Ethernet headers) using Caliper, SPG, or an Intel commodity Ethernet NIC. To generate constant bit rate traffic over the commodity NIC we use the Iperf traffic generator with rate T_R . We then capture a portion of traffic in a trace file and replay it with SPG while configuring SPG with the exact same packet inter-arrival time that we used with Caliper, D_R .
+
+<center>
+{| border="1"
+|-
+| <img width="auto" alt="" src="http://www.cs.toronto.edu/~monia/udp_color.jpg" height="60%" /> || <img width="auto" alt="" src="http://www.cs.toronto.edu/~monia/tcp_2_color.jpg" height="60%" /> 
+|-
+| Figure 2: The 9th percentile error when injecting UDP packets. || Figure 3: The 9th percentile error when injecting TCP packets. 
+|}
+
+</center>
+
+As Figure 2 illustrates, for all range of transmission times up to 1 Gbps, the 95th percentile absolute error is around 8 ns for both Caliper and SPG. The clock period of the sending and measuring NetFPGA systems is 8 ns, and hence an error of 8 ns implies that most of the inter-transmission times are within one clock cycle (the measurement resolution). This shows that even though NetThreads is executing software, it still allows precise control on when packets are transmitted. On the other hand, note that the commodity NIC&rsquo;s error is almost three orders of magnitude higher than both Caliper and SPG. At 1 Gbps rate, we notice that the error is minimum for Caliper, SPG as well as the commodity NIC case because the network is operating at its maximum utilization and packets are sent and received back-to-back.
+
+Although both Caliper and STG packet generators are of similar accuracy, SPG has a limitation that makes it unsuitable for the role we intend for Caliper. The packets sent by SPG must first be loaded onto the NetFPGA as a pcap file before they can be transmitted. This two-stage process means that SPG can only replay relatively short traces that have been previously captured.4 Although SPG can optionally replay the same short trace multiple times, it can not dynamically be instructed to send packets by a software packet generator or network emulator using a series of departure times that are not known a priori. Caliper, on the other hand, can be used to improve the precision of packet transmissions streamed by any existing packet generation software.
+
+=== Sending TCP Packets at Fixed Intervals ===
+
+As explained above, Caliper has the ability to receive packets from the Linux network stack and hence it can be used to produce live TCP connections and closed-loop sessions. In this section, we evaluate the performance of Caliper to inject smoothed TCP packets (paced TCP) at precise time intervals and compare the precision of using TCP Iperf traffic with Caliper and a commodity NIC. Note that in this set of experiments we are unable to include SPG due to its open-loop limitation. We use the Precise Software Pacer (PSPacer) package as a loadable kernel module to enforce pacing while using the commodity NIC.
+
+Similar to UDP experiments above, we calculate the absolute error (|{D_R - D_M}|) between the measured inter-arrival times (D_M) and the requested inter-transmission times (D_R) corresponding to the requested packet transmission rate (T_R) of Iperf. As illustrated in Figure 3, Caliper improves the 95th percentile of absolute error by almost three orders of magnitude compared to the commodity NIC. Hence, Caliper's accuracy enables researchers to perform live and time-sensitive network experiments with confidence on the accuracy of packet injection times. As in Figure 3, at 1 Gbps rate, the error of both Caliper and the commodity NIC is minimal because packets are sent and received back-to-back.
+
+For more results regarding variable packet sizes and inter-transmission times, we refer the interested reader to our [http://www.cs.toronto.edu/~monia/pktgen.pdf paper].
+
+== Implementation Details ==
+
+This sections describes the implementation of theCaliper driver and NetThreads program in greater detail. This information is useful if you intent to modify Caliper.
+
+=== NetFPGA Driver ===
+
+The driver used by the packet generator is a modified version of the original NetFPGA driver. It is located in the directory <tt>caliper/driver/kernel</tt> . The Makefile in that directory will build the kernel module nf2.ko. It also contains the target <tt>modprobe</tt> which will build, install and replace the currently inserted kernel module with the new one.
+
+The main task of Caliper's NetFPGA driver is to receive packet descriptions over [http://www.linuxjournal.com/article/7356 NetLink], assemble real packet headers, combine them together and copy them to the NetFPGA card using DMA over the PCI bus. It avoids overflowing buffers within the NetFPGA by waiting for explicit feedback before sending the packet headers.
+
+Getting familiar with the driver code takes some time. Here are the three most important source files (all are in the <tt>caliper/driver/kernel</tt> directory):
+; nf2kernel.h : 
+Defines important structs that hold the driver's state.
+; nf2main.c : 
+Has the modules entrance and exit functions, sets up hooks for the PCI bus, and handles receiving NetLink messages.
+; nf2_control.c : 
+Initializes and communicates with the NetFPGA card. This is where most of the real work is done.
+
+All communication between the driver and the NetThreads packet generator goes over the PCI bus. Both the driver and the NetFPGA can DMA transfer messages to each other. The types of messages are defined in drivercomm.h. Note there is an identical drivercomm.h file in the source code of the NetThreads packet generator (see the <tt>netthreads/src/bench/precisegen</tt> directory). If one is changed, the other must be updated.
+
+Here are the main concepts and execution paths present in the driver.
+
+==== Transmit Buffers: txbuff ====
+
+At initialization, the driver allocates a fixed number of txbuff structs. Each one stores multiple packet headers that are waiting to be sent to the NetFPGA. As soon as a DMA transfer of a txbuff to the NetFPGA has completed, the txbuff is added back to the free list.
+
+Headers for multiple packets are combined together because each DMA transfers incurs some overhead. It is not possible to send each packet header individually fast enough. For example, when using the NetFPGA as a normal NIC, the total throughput is only 260Mb/s when transferring individually 1518 byte packets.
+
+Each of the allocated txbuffs is always in one of three states: (i) it is unused and is in the <tt>free_txbuffs</tt> list, (ii) it contains some packet headers but still has room for more then it is pointed to by the <tt>txbuff_building</tt> pointer, or (iii) it is waiting to be copy to the NetFPGA card and is in the <tt>transmit_txbuffs</tt> list. The txbuff at the head of the <tt>transmit_txbuffs</tt> list is either currently being copied or will be copied at the first opportunity.
+
+==== Receiving Packets to Send Via NetLink ====
+
+Each arriving NetLink message is sent to the function <tt>nl_remakeceive_msg</tt> in nf2main.c. If it contains packet descriptions it is passed to <tt>nf2c_inject_pkt</tt> in nf2_control.c, which builds the actual packet header and calls <tt>nf2c_tx_pkt</tt> . This function adds the packet header to a txbuff struct. If there is a partially filled txbuff with room for the packet header, it will be used. Otherwise, the function gets a new txbuff from the <tt>free_txbuffs</tt> list. Next, <tt>nf2c_attempt_send</tt> is called which will start a DMA transfer to the NetFPGA if none is currently in progress. At most one DMA transfer can be occurring at any one time.
+
+==== Handling Interrupts ====
+
+To communicate with the driver the NetFPGA card can raise an interrupt, which causes <tt>nf2c_intr</tt> to be called. This function reads a status register of the NetFPGA to determine why the interrupt was raised and handles it appropriately. Here are the most interesting interrupts:
+
+; INT_DMA_TX_COMPLETE : 
+Tells the driver that a DMA to the NetFPGA has completed. The driver will call <tt>nf2c_attempt_send</tt> to start sending the next waiting txbuff, if appropriate
+; INT_PKT_AVAIL : 
+Tells the driver that the NetFPGA has a packet ready to DMA to the driver.
+; INT_DMA_RX_COMPLETE : 
+Occurs when the NetFPGA has finished sending a packet to the driver. This then calls <tt>nf2c_rx</tt> with the actual packet.
+
+==== Transmit Quota ====
+
+NetThreads and the NetFPGA have a limited amount of buffering available. If the driver sends too many packets to the NetFPGA, then they will be dropped at the input queues in the NetFPGA. To avoid this, the driver maintains a quota of the number of packets it can send to the NetFPGA. The <tt>allowed_send</tt> variable stores the number of packets that the driver can send. If it reaches zero, then the driver will stop doing DMA transfers. When the driver receives a quota message from the NetFPGA, it increases <tt>allowed_send</tt> . The logic for this is in the function <tt>nf2c_rx</tt> .
+
+==== Marking Packets ====
+
+Marking is a feature added to avoid using all of the available txbuffs in the driver and dropping packets. It provides explicit acknowledgement back to a process that is sending packets to the driver.
+
+A process can send a NetLink message to the driver to set a mark. When the driver receives the message, the function <tt>nf2c_mark</tt> is called which sets some fields of the txbuff containing the last packet that the driver received over NetLink. When that txbuff is eventually copied to the NetFPGA, the driver will send a NetLink message to the process that originally set the mark (see the <tt>notify_of_mark</tt> function).
+
+==== Starting and Resetting ====
+
+When nf2 module is first inserted, either when Linux boots or when you run modprobe explicitly, the network interface it creates will be down and the driver will not send packets to the NetFPGA and will ignore interrupts.
+
+Bring the interface up by running <tt>ifconfig nf2c0 up</tt> , which causes the driver function <tt>nf2c_open</tt> to be called. The function initializes the NetFPGA card and sends a reset command message to the NetFPGA. In response, the NetThreads packet generator will respond with another reset message. Before this reply is received from the NetFPGA, no packets will be sent to or from the NetFPGA.
+
+Bring down the interface with <tt>ifconfig nf2c0 down</tt> . This clears all packets that are waiting in the driver to be sent and ignores any future interrupts from the NetFPGA.
+
+==== Multiple Network Interfaces and NetFPGA Cards ====
+
+The original NetFPGA driver creates four network interfaces in Linux and supports multiple NetFPGA cards in a single computer. For the first card, it would create interfaces nf2c0, nf2c1, nf2c2, and nf2c3. For the second card, it would create nf2c4, nf2c5, and so on. The modified driver for packet generation creates only a single network interface. Also the modified driver only supports a single NetFPGA card in the machine. This is partly because it simplified the API for sending packets (you don't need to pick an interface when sending a packet, there is only one), and partly because I did not test with multiple NetFPGA cards in a single computer.
+
+Sending packets received over NetLink requires the driver get access to the state for the NetFPGA. Currently this is simply stored in the global variable <tt>inject_dev</tt> . To support multiple NetFPGA cards, the driver must select and use the state for the correct NetFPGA instead.
+
+=== NetThreads Packet Generator ===
+
+This section describes Caliper NetThreads application, called the precisegen hereafter. The precisegen receives packets sent from the NetFPGA driver containing multiple packet headers and builds and sends packets out of one Ethernet port at the appropriate times. The precisegen code is in the directory <tt>netthreads/src/bench/precisegen</tt> .
+
+==== Thread Roles ====
+
+There are eight threads in NetThreads. To easily send packets in the correct order and at the correct time, only one thread ever sends packets in the precisegen. This thread has thread id 0 and is called the ''sending thread'' . Near the end of the <tt>main</tt> function the sending thread calls <tt>manage_sending</tt> , which never returns, while the other seven threads serve jobs from a work queue.
+
+<pre> if (nf_tid() == 0) {
+   manage_sending();
+ } else {
+   workq_serve(&jobs_queue, -1);
+ }</pre>
+
+There are only two types of jobs in the work queue:
+* Receive a packet by calling the <tt>pop_work</tt> function;
+* Prepare a packet in the output memory by calling the <tt>prepare_work</tt> function.
+Each packet that the NetFPGA driver sends to the NetFPGA contains the descriptions of multiple packets to send. Eventually a NetThreads thread will pop the packet and call <tt>process_pkt_pkts</tt> , which examines the packet descriptions and adds a job for each description to the <tt>jobs_queue</tt> . Next threads will pop the jobs from the queue and begin copying the packet headers from the descriptions in the input memory to free slots in the output memory. Once the packets to send are prepared, they are given to the sending thread in the order they should be sent. The time it takes to prepare each packet may vary so only the thread that has finished preparing the packet that is scheduled to be sent first will notify the sending thread. See the variable <tt>next_pkt_tosend</tt> and the circular array <tt>prepared_pkts</tt> for how this is done.
+
+The sending thread spends all its time looping in the <tt>manage_sending</tt> function. It continually checks for newly prepared packets to send. Once it has a packet ready, it continually calculates how much time is left before the packet's scheduled departure. When the departure is imminent (currently that means it's within 5000 clock-cycles) it calls <tt>tight_send_loop</tt> to actually send the packet. As its name suggests, originally this function would continually loop checking the time. However, it now uses a hardware-triggered send by calling <tt>nf_pktout_send_schedule</tt> . This tells the hardware when to send the packet and is more accurate than the previous method. If the time has already passed then the packet will be sent immediately. Otherwise, the hardware waits until the clock reaches the schedules time before passing the packet to the rest of the NetFPGA pipeline.
+
+==== Work Queues and Multi-threaded Deques ====
+
+The precisegen uses two handy data structures: the <tt>mtdeque</tt> and the <tt>work_queue</tt> . Both are in the the bench/common directory. In brief, the mtdeque is a singly linked-list that multiple threads can push or pop from at the same time. The work_queue uses an mtdeque to store function pointers and data which represent a piece of work for a thread to do. Different threads serve the queue by popping off work and passing the data to the specified function. See the header files <tt>mtdeque.h</tt> and <tt>workqueue.h</tt> for documentation of each relevant function.
+
+==== Managing Input and Output Memory ====
+
+The input and output memories in NetThreads are 16KB each. In the precisegen, as in most NetThreads applications, both memories are divided into ten 1600 byte slots. The precisegen must carefully manage slots in both.
+
+As described in the driver section above, the NetFPGA driver avoids filling all of the input memory slots by waiting for explicit feedback from the precisegen. The feedback is a quota packet sent by the sending thread from the function <tt>send_special</tt> .
+
+Once an packet is popped the input memory slot cannot be freed until the packet is no longer needed. Multiple threads can be reading different packet descriptions from the same packet at the same time. To avoid freeing the packet too early, or multiple times, there is a reference count in the struct associated with each input memory slot. See the end of the function <tt>prepare_work</tt> where it decrements the count and optionally calls <tt>free_input_pkt</tt> .
+
+Each slot in the output memory used to send packets is represented by a <tt>pkt_out</tt> struct which holds information about the slot and is used to schedule the <tt>prepare_work</tt> jobs in the work queue. Empty slots are stored in the <tt>free_pkts</tt> queue. Only 8 slots are used to send packets to the Ethernet ports. The remaining 2 are used to send feedback quota packets back the the NetFPGA driver. The following code in the <tt>main</tt> function allocates the output memory slots for these two purposes:
+
+<pre> quota_pkt = nf_pktout_alloc(1520);
+ /* Add all pkt_out structs to the free list */
+ mtdeque_lock(&free_pkts);
+ for (i = 0; i < NUM_PKT_OUTS; i++) {
+   struct pkt_out *po = pkt_outs + i;
+   po->output_mem = nf_pktout_alloc(1520);
+   mtdeque_push_nolock(&free_pkts, &po->item);
+ }
+ mtdeque_unlock(&free_pkts);</pre>
+
+One slot is assigned to the <tt>quota_pkt</tt> and 8 are added to <tt>pkt_out</tt> structs and added to the <tt>free_pkts</tt> queue. The number 1520 passed to <tt>nf_pktout_alloc</tt> is meaningless and ignored. Note that this is the only time that the <tt>nf_pktout_alloc</tt> function is called in precisegen. Unlike most NetThreads applications, precisegen explicitly collects the previously sent packet when sending a new packet. Compare the <tt>nf_pktout_send_finish_nocollect()</tt> in precisegen.c with <tt>nf_pktout_send_finish()</tt> in support.c. Collecting the free packet directly is more efficient that going through the normal <tt>nf_pktout_alloc</tt> mechanism, and if the packets are scheduled to depart close together then the sending thread cannot afford to waste clock cycles.
+
+==== Time ====
+
+The sending thread maintains the current time in two global variables: <tt>time_hi</tt> and <tt>time_lo</tt> . It stores the last value returned by <tt>nf_time()</tt> in <tt>time_lo</tt> and counts the number of times that the 32-bit time value wraps in <tt>time_hi</tt> . Together these variables store a 64-bit time value with a granularity of 8ns which moves ahead to the current time whenever <tt>update_time()</tt> is called. The <tt>time_until</tt> function returns the time between the current time and a given time.
+
+Their are two ways to specify a packet's departure time. Either the time can be the absolute time or a relative time from the last packet transmission. Currently, the userspace packet generator (pktgen) sends the first packet with an absolute time and all subsequent packets with relative times delays, but there is nothing in the driver or precisegen that requires this.
+
+==== Receiving Packets ====
+
+The precisegen does not handle receiving packets. If packets do arrive at the NetFPGA's Ethernet ports they will fill slots in the input memory and could cause packets sent by the driver to be dropped. To support receiving packets and avoid dropping packets, a thread must continually call <tt>nf_pktin_pop()</tt> to learn of incoming packets. Each incoming packet must be quickly dealt with and freed to make room for packets that may arrive later.
+
+There are several different options for processing incoming packets. The precisegen could copy the entire packet to output memory and send it over the PCI bus to the driver. The bandwidth and overhead of the PCI bus limits how many packets can be received though. To mitigate the bandwidth problem, instead of sending the entire packet to the driver, the precisegen could send only the packet headers, either individually or by combining headers from multiple packets together. Another option is avoiding the PCI bus entirely and sending incoming packets out another Ethernet port which could be connected to another NIC.
+
+Regardless of which method is chosen, some slots in both the input and output memories need to be reserved for incoming packets. Currently at most 8 slots in the incoming memory can be used by packets sent to the NetFPGA from the driver (this is controlled by the <tt>RCV_QUOTA_START</tt> definition). This leaves only 2 slots of incoming packets, which may not be enough depending on how quickly incoming packets are processed. Also, currently 8 slots in output memory are used for packets that are being transmitted (controlled by <tt>NUM_PKT_OUTS</tt> ). One output slot is used to send feedback quota messages to the driver. Instead, some slots would be needed to process and send received packets. How many depends on where the packets are to be sent and whether the entire packets are kept or only the packet headers. Choosing the best numbers requires some experimentation. It may be necessary to dynamically change the allocation of packet slots to adapt different traffic conditions.
