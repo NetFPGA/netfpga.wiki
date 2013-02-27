@@ -111,9 +111,9 @@ This implementation should be used with zFilter packets. Format shown in followi
 Packet header format
 {| border="1"
 |-
-| '''MAC header''' || '''zFilter type''' || '''TTL''' || '''LIT''' || '''Unused''' || '''zFilter''' 
+| &nbsp; || '''MAC header''' || '''zFilter type''' || '''TTL''' || '''LIT''' || '''Unused''' || '''zFilter''' 
 |-
-| Byte no.|| 0-14|| 15-16 || 17 || 18 || 19-24|| 25 - 57 
+| Byte no.|| 0-14 || 15-16 || 17 || 18 || 19-24 || 25 - 57 
 |}
 
 === Forwarding ===
@@ -129,11 +129,11 @@ LinkID:s of the node can be modified from user space. This is done by accessing 
 Register addresses for LinkID:s
 {| border="1"
 |-
-|  Desc * || * UDP base * || * TAG addr * || * Index * || * Table idx * || * Dep idx * || * Hi/Lo * || * Unused * 
+|  '''Desc''' || '''UDP base''' || '''TAG addr''' || '''Index''' || '''Table idx''' || '''Dep idx''' || '''Hi/Lo''' || '''Unused''' 
 |-
-| Bit no.|| 26-23|| 22-10|| 9-7|| 6-5|| 4-3|| 2|| 1-0
+| Bit no. || 26-23 || 22-10 || 9-7 || 6-5 || 4-3 || 2 || 1-0
 |-
-| Value|| 4'b0001||12'h102|| XXX|| XX|| XX|| X|| 00
+| Value || 4'b0001 || 12'h102 || XXX || XX || XX || X || 00
 |}
 
 Another memory area is used for status and settings. Address definitions are located in /sw/common/zf_defines.h
@@ -141,9 +141,9 @@ Another memory area is used for status and settings. Address definitions are loc
 Register addresses settings and status
 {| border="1"
 |-
-| * Name * || * Address * || * Description * 
+| '''Name''' || '''Address''' || '''Description''' 
 |-
-| ZF_CONFIGURATION|| 0x02103000|| Configuration of current implementation (each value is two bytes)
+| ZF_CONFIGURATION || 0x02103000 || Configuration of current implementation (each value is two bytes)
 |-
 | &nbsp; || &nbsp; || [FILTER_DEP,MAX_LITS,MAX_IDS,LINKS]
 |-
