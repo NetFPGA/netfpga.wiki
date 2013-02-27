@@ -31,12 +31,12 @@ Download from [http://www.eecg.utoronto.ca/cgi-bin/cgiwrap/martinl/dl/dl?netthre
 
 Decompress the tarball,
 
-<pre> tar xzvf netthreads_2.0.tar.gz
-</pre>
+<code> tar xzvf netthreads_2.0.tar.gz
+</code>
 
 you should obtain the following result:
 
-<pre>  netthreads-re/
+<code>  netthreads-re/
      bit/
      compiler/
      loader/
@@ -48,24 +48,24 @@ you should obtain the following result:
              reference_router
              template/
              common/
-</pre>
+</code>
 
 Reprogram the CPCI.
 
-<pre> cpci_reprogram.pl --all
-</pre>
+<code> cpci_reprogram.pl --all
+</code>
 
 This needs to be done once every time the computer is booted (doing it more often doesn't hurt though). The NetThreads system was built against the Verilog files from an older version of the NetFPGA distribution (1.2.5), and it is recommended to use a matching CPCI bit-file (there are however unverified reports of it working with version 2.0).
 
 Load the bitfile onto the FPGA:
-<pre>
+<code>
  nf2_download netthreads-re/bit/netthreads-re.bit
-</pre>
+</code>
 
 ''UPDATE'':
 
 If you get a message similar to this:
-<pre>
+<code>
 Error Registers: 0
 Good, after resetting programming interface the FIFO is empty
 Download completed - 2377668 bytes. (expected 2377668).
@@ -80,7 +80,7 @@ Device info not found
 
 WARNING: NetFPGA device info not found. Cannot verify that the CPCI version matches.
 ######################################################################
-</pre> do not be alarmed, all is well. While the host software has new checks to determine if the code is loaded properly (that I didn't take into consideration when I built the bitfile), the FPGA was nonetheless programmed successfully and NetThreads-RE should be operational.
+</code> do not be alarmed, all is well. While the host software has new checks to determine if the code is loaded properly (that I didn't take into consideration when I built the bitfile), the FPGA was nonetheless programmed successfully and NetThreads-RE should be operational.
 
 == Regression Test ==
 
@@ -90,31 +90,31 @@ This test consists of a executing a simple application where packets are echoed 
 
 Wire your computers:
 
-<pre>  Wire eth1 to nf2c0 and eth2 to nf2c1
-</pre>
+<code>  Wire eth1 to nf2c0 and eth2 to nf2c1
+</code>
 
 Obtain a program such as [http://tcpreplay.synfin.net/trac/ tcpreplay] to send packets directly through a network interface. Obtain also a packet trace to replay (you can record one easily with tcpdump -w -s0 -i <dev> ) or you can just take the trace called pcap0.trace in src/bench/pipe
 
 Compile the loader, i.e. the program used to upload the program to the NetFPGA. Note that NF2_ROOT must be defined in the environment (the root folder of the NetFPGA distribution): this should be setup already if you followed the NetFPGA installation instructions.
 
-<pre> cd netthreads/loader
+<code> cd netthreads/loader
  make
  cd ../../
-</pre>
+</code>
 
 Get ready to monitor the two wires that you connected above. In two separate terminals, run:
 
-<pre> tcpdump -i eth1 -n -vv -XX -s 0
+<code> tcpdump -i eth1 -n -vv -XX -s 0
  tcpdump -i eth2 -n -vv -XX -s 0
-</pre>
+</code>
 
 === Compile the pipe application ===
 
 This program takes packets from one port and sends them to port XOR 2 (e.g. packets received on the MAC port 0 will be sent on the MAC port 1, because destination ports are one-hot encoded and the DMA and MAC ports are interleaved [[Guide#wiki-ReferenceRouterWalkthrough|Wiki]]).
 
-<pre> cd netthreads/src/bench/pipe
+<code> cd netthreads/src/bench/pipe
  make exec
-</pre>
+</code>
 
 your program is compiled and ready to run.
 
@@ -122,15 +122,15 @@ your program is compiled and ready to run.
 
 The program is loaded in three stages. To make things easier we provide a script to load your program. Once loaded, it will start working almost instantly. Assuming you run the script from the compiled benchmark folder (the benchmark name is grabbed by the script from the Makefile):
 
-<pre> ../../../loader/run.sh
-</pre>
+<code> ../../../loader/run.sh
+</code>
 
 Note that you will have to issue this command as the root user or by preceding the command by 'sudo '.
 
 Send packets through eth1, they will be received by nf2c0 and sent to nf2c1
 
-<pre> tcpreplay -i eth1 some_packet_trace.trace
-</pre>
+<code> tcpreplay -i eth1 some_packet_trace.trace
+</code>
 
 In your two terminals, you will see packets being copied from one port to the other: keep in mind that packet ordering is not enforced in this application.
 
@@ -145,34 +145,34 @@ TIP:
 
 When compiling with
 
-<pre>make clean
+<code>make clean
 make CONTEXT=sw
-</pre>
+</code>
 
 an executable for the machine you are using will be produced. It will be single threaded and has the option of reading packets either from a packet trace or from the network (by default using tap devices, see the sw_* files in the netthreads/compiler/src/bench/common/ folder). Using this mechanism, you can run the exact same code on the host machine (no changes necessary) to verify that the functionality is correct. Note that the execution will be single-threaded on the PC.
 
 For example, to debug using a pre-recorded packet trace:
-<pre>make sure the line in src/bench/bench.mk after the one that says "# this is with a packet trace" is uncommented.
+<code>make sure the line in src/bench/bench.mk after the one that says "# this is with a packet trace" is uncommented.
 cd src/bench/pipe
 make CONTEXT=sw
 setenv PACKET_TRACE some_packet_trace.trace
 ./pipe
-</pre>
+</code>
 
 == Debugging programs with the simulator ==
 
 There exists a cycle-accurate simulator/debugger for the processor that models the parallelism but it is not released as of yet.
 
-<pre>cd netthreads/src/bench/pipe
+<code>cd netthreads/src/bench/pipe
 make clean
 make exec
 ../../../sim/trace -limit 20 -pcapmac0 pcap0.trace -prio backoff -sched static pipe
-</pre>
+</code>
 
 To enable the printing of debug information, you must compile in the sim CONTEXT. To do so, uncomment the first line and comment the second line in
-<pre>#FLAG="CONTEXT=sim"
+<code>#FLAG="CONTEXT=sim"
 FLAG=
-</pre> in compiler/bin/embed.sh before doing "make exec". Don't forget to revert that flag to its original value before compiling to run on the NetFPGA.
+</code> in compiler/bin/embed.sh before doing "make exec". Don't forget to revert that flag to its original value before compiling to run on the NetFPGA.
 
 The simulator is extremely powerful and has too many features to describe here. Please refer to the HOWTO in the sim folder for its usage. The simulator can be very effective at debugging parallel bugs such as race conditions.
 
@@ -191,16 +191,16 @@ Developing NetThreads programs requires a cross-compiler and software library. T
 === Software ===
 
 Here is an overview of the important parts of the source code:
-<pre>  src/ the root of the source repository
+<code>  src/ the root of the source repository
        bench/ Contains software that runs in NetFPGA
             common/ library used by all NetThreads applications
             pipe/ simple application that resends all received packets
             template/ example skeleton of a typical application
-</pre>
+</code>
 
 NetThreads applications have multiple threads with a single entry point. Threads are not dynamically created or destroyed. Instead, they all begin executing the same function at the same time. To change the behaviour of a specific thread, call nf_tid() to get the current thread's unique thread id and branch based on the result.
 
-<pre> #include "support.h"
+<code> #include "support.h"
  int main (void) {
    if ( nf_tid() == 2 ) {
        log (" Hello world. I am the wonderful thread 2\n");
@@ -209,16 +209,16 @@ NetThreads applications have multiple threads with a single entry point. Threads
    }
    return 0;
  }
-</pre>
+</code>
 
 === Build System ===
 
 Behind the scenes, the build system for NetThreads applications is a bit complicated. Fortunately, the complexities are mostly hidden and the individual Makefiles in the application directories are relatively simple. Here is pipe's Makefile:
 
-<pre> TARGETS=bounce
+<code> TARGETS=bounce
  include ../bench.mk
  pipe : process.o pktbuff.o memcpy.o
-</pre>
+</code>
 
 The TARGETS variable should contain the names of the one or more resulting binaries, and the variable must be set before including bench.mk. For each target in TARGETS, the makefile must explicitly say what object files the application depends on. These objects files, plus one or two other default ones, are linked together to build the binary. Note that although pipe depends on process.o, pktbuff.o, and memcpy.o, only process.c is in the pipe directory. The other source files, pktbuff.c and memcpy.c, are in bench/common. Any object file that builds from a source file in the common directory can be used in this way. Also, the headers in the common directory can be included in source files as if they were local. It's not necessary to add "../common/" to the paths.
 
@@ -283,7 +283,7 @@ With this version of NetThreads, the packet in the input memory is ready to be s
 | '''void do_send(char''' start addr, char* end addr, uint ctrl)* || Sends a packet. The argument start addr points to the start of the packet and end addr points to the last byte of the packet, as follows. 
 |}
 
-<pre> 
+<code> 
       char* next_packet = nf_pktin_pop(); 
 
       if (nf_pktin_is_valid(next_packet)) 
@@ -300,7 +300,7 @@ With this version of NetThreads, the packet in the input memory is ready to be s
           else
                 nf_pktin_free(next_packet);  // recycle the packet slot
        }
-</pre>
+</code>
 
 Note that the functions nf_pktout_init()/nf_pktout_alloc() of NetThreads v1.0 are no longer useful but they may be used as an example for someone wanting to manage the allocation of a portion of the merged input/output buffer.
 
