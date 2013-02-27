@@ -1,4 +1,5 @@
 == Project summary ==
+
 ; Status : 
 Released
 ; Version : 
@@ -50,7 +51,7 @@ Pop Virtual Ports have these action:
 
 * Not doing any Pop action!!! this is useful when we just want to decrement MPLS TTL value. Packet can be forwarded to a Pop virtual port and the virtual port can do nothing, but decrementing the TTL.
 
-Want to know more about this project? see [[%ATTACHURL%/OpenFlow-MPLS.ppt|these slides]].
+Want to know more about this project? see [https://docs.google.com/file/d/0B4EuVzA5UdPROUJkVUJxeTZBSUk/edit?usp=sharing these slides].
 
 == Limitations: ==
 
