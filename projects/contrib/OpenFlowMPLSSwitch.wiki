@@ -1,0 +1,70 @@
+== Project summary ==
+; Status : 
+Released
+; Version : 
+0.890
+; Author : 
+Peyman Kazemian
+== Download ==
+
+[https://docs.google.com/file/d/0B4EuVzA5UdPReTFydVV1OFB6YVk/edit?usp=sharing Verilog Code] (08/02/10)
+
+[https://docs.google.com/file/d/0B4EuVzA5UdPRVGJCelZBajBCcVk/edit?usp=sharing Just Bit File]. (08/02/2010)
+
+== Kernel Module ==
+
+For more information about the kernel module that can be used along with this NetFPGA bitfile, visit [http://openflowswitch.org/wk/index.php/OpenFlowMPLS_NetFPGA_Switch  OpenFlow Wiki]
+== Description ==
+=== Background ===
+Learn about OpenFlow [http://openflowswitch.org/ here].
+=== Our Work ===
+we extended OpenFlow to support MPLS. In the NetFPGA version of this work, we added flow table matching and rewrite action for up to two MPLS headers, so instead of standard 10 tupels, now we have 12 tupels.
+
+[[images/Tuples.png]]
+
+We also added two actions for rewriting exp bits for each of these MPLS headers.
+
+Because Push and Pop are not native OpenFlow actions, we added support for push and pop via Virtual Ports: instead of forwarding packets to a physical port, we can send them to a virtual port that can perform push or pop operation. We can cascade up to two virtual ports of the same type together. The last virtual port should be cascade to a physical port for sending the packet out.
+
+[[images/cascade.png]]
+
+Push virtual port can take care of the following:
+
+* Making an MPLS header and pushing it to the stack.
+
+* Copying TTL from previous MPLS header or IP header.
+
+* Copying EXP bits from previous MPLS header or from IP ToS bits.
+
+* Decrementing TTL value of the last MPLS header.
+
+Pop Virtual Ports have these action:
+
+* Popping off the Top of The Stack MPLS header.
+
+* Copying TTL from the currently popping MPLS header to previous MPLS header or to IP header.
+
+* Copying EXP bits from the currently popping MPLS header to previous MPLS header or to IP ToS bits.
+
+* Decrementing TTL value of the last MPLS header.
+
+* Not doing any Pop action!!! this is useful when we just want to decrement MPLS TTL value. Packet can be forwarded to a Pop virtual port and the virtual port can do nothing, but decrementing the TTL.
+
+Want to know more about this project? see [[%ATTACHURL%/OpenFlow-MPLS.ppt|these slides]].
+
+== Limitations: ==
+
+Other than the limitation that comes from design (e.g. two layers of cascading of virtual ports, ...) there are these limitations in the OpenFlow-MPLS NetFPGA design that some of which will be resolved in the next release:
+
+- Virtual Port Counters. [Adding counters per virtual port may not be possible due to the resource limitation]
+
+- Supporting Virtual Ports both at software and hardware at the same time: Unlike flow table entries, that have a chain of tables (hardware and software), virtual ports don't have a chain table and are only supported at hardware (or only in software when running kernel space software switch).
+
+== Regression Tests ==
+To run regression tests, we need a two port nic (say eth1 and eth2) where eth1 is connected to nf2c0 and eth2 is connected to nf2c1. Packet are being sent out from one port and received on the other port. Change the regression tests scripts to reflect your port's namings, then run them.
+
+
+
+
+
+
