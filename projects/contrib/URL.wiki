@@ -22,7 +22,7 @@ Michael Ciesla (m.ciesla@student.unsw.edu.au), Vijay Sivaraman, Aruna Seneviratn
 
 The URL extraction system consists of two main components: hardware and software. The hardware component is an extended NetFPGA IPv4 reference router that identifies packets containing a HTTP GET request in hardware and sends a copy to the host. The software component is composed of three parts: URL Extractor, database, and graphical user interface. The URL Extractor parses HTTP GET packets, extracts the contained URLs and search terms, and then stores them into a database. The GUI queries the database for top occurring URLs and search terms, and displays them on-screen. A system diagram is shown in below.
 
-<img src="Netfpga-urlx.png" align="center" />
+[[images/Netfpga-urlx.png|align=center]]
 
 Image adapted from [1]
 
@@ -41,13 +41,13 @@ The packet life cycle of the URL extraction system can be explained in the follo
 
 Below is a screenshot of the output produced by the URL Extractor.
 
-<img src="Urlx.png" align="center" />
+[[images/Urlx.png|align=center]]
 
 === GUI ===
 
 Below is a screenshot of the GUI. The left pane displays the top occurring URLs in the the database. The right pane displays the top occurring Google search terms (some asian characters distort the search term count alignment).
 
-<img src="Urlx-gui.png" align="center" />
+[[images/Urlx-gui.png|align=center]]
 
 == Regression Tests ==
 
@@ -190,7 +190,7 @@ The GUI is started by running the <tt>gui</tt> binary:
 
 The URL Extraction system can be tested using the below topology. The NetFPGA interfaces use IP addresses 192.168.x.1, where 'x' is the interface number (starting at 1). Connect the PC to the 2nd NetFPGA port. Connect the NAT router to the 3rd NetFPGA port.
 
-<img src="Testbed.png" align="center" />
+[[images/Testbed.png|align=center]]
 
 On the '''host system''' :
 * Run SCONE. The cpuhw and rtable files have been provided for this topology (projects/url_extraction/sw/scone). The NetFPGA has a default route through the NAT router.
