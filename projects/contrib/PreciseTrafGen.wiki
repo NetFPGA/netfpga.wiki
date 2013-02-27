@@ -13,7 +13,7 @@ Caliper is built on <span style="text-decoration: underline;"> [[NetThreads|NetT
 ; Authors : 
 <A href="mailto:monia@cs.toronto.edu">Monia Ghobadi</A>, Geoffrey Salmon, Yashar Ganjali, Martin Labrecque, J. Gregory Steffan
 ; Base source : 
-<span style="text-decoration: underline;"> [[NetFPGA.OneGig.NetThreads|NetThreads 1.0]]</span>
+[[NetThreads|NetThreads 1.0]]
 
 == Download ==
 
@@ -113,9 +113,11 @@ Once NetThreads is ready, load the precisegen program using the standard NetThre
 
 The <tt>caliper/bitfiles</tt> directory contains two NetFPGA bitfiles.
 
-; netthreads_nooutqueues.bit : This is a modified version of netthreads.bit, which is distributed with NetThreads itself. In this bitfile, the output queues of the standard NetFPGA pipeline are not used. Without the extra buffering of the output queues, the software running in NetThreads receives improved feedback of when packets are actually transmitted and can control the times between packet transmissions more accurately. This is useful in the precise traffic generator's use case, but it hasn't been tested with more general NetThreads applications. You should think twice about using it with anything but the packet generator.
+; netthreads_nooutqueues.bit : 
+This is a modified version of netthreads.bit, which is distributed with NetThreads itself. In this bitfile, the output queues of the standard NetFPGA pipeline are not used. Without the extra buffering of the output queues, the software running in NetThreads receives improved feedback of when packets are actually transmitted and can control the times between packet transmissions more accurately. This is useful in the precise traffic generator's use case, but it hasn't been tested with more general NetThreads applications. You should think twice about using it with anything but the packet generator.
 
-; measurement_router.bit : This is a modified version of router_buffer_sizing.bit which is a part of the standard NF2 distribution. This version's purpose is to measure the arrival time of packets more accurately. In addition to routing packets, router_buffer_sizing.bit instruments the output queues and generates events recording when packets arrive at the output queues. To better use these events to measure when packets arrive at the router itself, we have removed most of the logic between the input ports and output ports in the normal NetFPGA router pipeline and synthesized measurement_router.bit. Specifically, we removed the input arbiter and output port lookup modules and hardcoded that packets from port 0 (MAC 0) will always be sent to output port 2 (MAC 1). Packets that arrive at any port beside 0 are ignored. Obviously, this bitfile is useless as a router, but it provides more accurate measurements for packets arriving at port 0 because there is a smaller, more deterministic delay between when packets arrive from the wire and when they are enqueued in the output queue.
+; measurement_router.bit : 
+This is a modified version of router_buffer_sizing.bit which is a part of the standard NF2 distribution. This version's purpose is to measure the arrival time of packets more accurately. In addition to routing packets, router_buffer_sizing.bit instruments the output queues and generates events recording when packets arrive at the output queues. To better use these events to measure when packets arrive at the router itself, we have removed most of the logic between the input ports and output ports in the normal NetFPGA router pipeline and synthesized measurement_router.bit. Specifically, we removed the input arbiter and output port lookup modules and hardcoded that packets from port 0 (MAC 0) will always be sent to output port 2 (MAC 1). Packets that arrive at any port beside 0 are ignored. Obviously, this bitfile is useless as a router, but it provides more accurate measurements for packets arriving at port 0 because there is a smaller, more deterministic delay between when packets arrive from the wire and when they are enqueued in the output queue.
 
 == Usage ==
 
@@ -132,17 +134,28 @@ This is useful if you want it to stop generating packets immediately, ie. you ha
 
 This is a normal userspace process that tells Caliper what packets to send and when to send them. It communicates with the NetFPGA driver using [http://www.linuxjournal.com/article/7356 NetLink]. It is written in C++ and is located in the directory <tt>precisegen/pktgen</tt> . The Makefile in the directory produces the <tt>pktgen</tt> executable, which has the following command-line options:
 
-; -n NUM : Controls how many packets will be sent in total.
-; -t TIME : Controls how long long packets will be sent for.
-; -d DELAY : Sets the delay between sending each packet. Units is nanoseconds.
-; -D FILE : Sets a file to read delays from. FILE is a text file with delay amounts in nanoseconds separated by white space. The delays are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
-; -l PAYLOAD : Sets the size of the UDP payloads in the packets sent. Units is bytes.
-; -L FILE : Sets a file to read payload sizes from. FILE is a text file with UDP payload sizes in bytes separated by white space. The sizes are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
-; -i DST_IP : Chooses the destination IP to send packets to.
-; -I SRC_IP : Chooses the source IP to set in packets.
-; -m DST_MAC : Sets the destination MAC address to send packets to.
-; -N : Decides whether packets will be sent through the NetFPGA. If this option is not present then pktgen will send packets through the normal network stack and use busy-waiting to time the delays between packets. Some options, such as -m and -I do not work unless this option is present.
-; -h : Prints help message.
+; -n NUM : 
+Controls how many packets will be sent in total.
+; -t TIME : 
+Controls how long long packets will be sent for.
+; -d DELAY : 
+Sets the delay between sending each packet. Units is nanoseconds.
+; -D FILE : 
+Sets a file to read delays from. FILE is a text file with delay amounts in nanoseconds separated by white space. The delays are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
+; -l PAYLOAD : 
+Sets the size of the UDP payloads in the packets sent. Units is bytes.
+; -L FILE : 
+Sets a file to read payload sizes from. FILE is a text file with UDP payload sizes in bytes separated by white space. The sizes are used sequentially, and once the last delay is used pktgen will continue from beginning of the file.
+; -i DST_IP : 
+Chooses the destination IP to send packets to.
+; -I SRC_IP : 
+Chooses the source IP to set in packets.
+; -m DST_MAC : 
+Sets the destination MAC address to send packets to.
+; -N : 
+Decides whether packets will be sent through the NetFPGA. If this option is not present then pktgen will send packets through the normal network stack and use busy-waiting to time the delays between packets. Some options, such as -m and -I do not work unless this option is present.
+; -h : 
+Prints help message.
 
 Some of the above options conflict with each other. Both -n and -t cannot be present. The inter-transmission delay must be set with either -d or -D, but not both. Similarly, -l and -L cannot both be used to set the payload length.
 
@@ -167,7 +180,7 @@ Here's a simple example of running <tt>pktgen</tt> on one host and running <tt>t
 
 In this section we explain a simple regression test, directory regress contains more examples. Create the following topology as illustrated in Figure 1 below.
 
-<center> <img width="30%" alt="" src="http://www.cs.toronto.edu/~monia/topology.jpg" height="auto" />
+<img width="30%" alt="" src="http://www.cs.toronto.edu/~monia/topology.jpg" height="auto" />
 
 Figure 1: Regression test topology </center>
 
@@ -231,7 +244,7 @@ The details on how to transmit TCP traffic is provided in regress folder.
 
 === Sending UDP Packets at Fixed Intervals ===
 
-The simplest test case for Caliper is to generate UDP packets with a fixed inter-transmission time. Comparing the requested inter-transmission time with the observed inter-arrival times demonstrates Caliper&rsquo;s degree of precision. As explained above, Caliper leverages software running on what has previously been a hardware-only network device, the NetFPGA. Even executing software, NetThreads should provide sufficient performance and control for precise packet generation. To evaluate the above criteria we compare Caliper&rsquo;s transmission times against those of [[NetFPGA.OneGig.PacketGenerator|Stanford Packet Generator]] (hereafter called SPG), which is implemented on the NetFPGA solely in hardware. Moreover, we demonstrate the lack of precision when using a commodity NIC transmitting Iperf traffic. Figure 2 shows the 95th percentile of absolute error between the measured inter-arrival times (D_M) and the requested inter-transmission times (D_R) corresponding to various packet transmission rates (T_R). It is important to note that the 95th percentile error is a more conservative metric than the average error as it captures the 5% largest errors.
+The simplest test case for Caliper is to generate UDP packets with a fixed inter-transmission time. Comparing the requested inter-transmission time with the observed inter-arrival times demonstrates Caliper&rsquo;s degree of precision. As explained above, Caliper leverages software running on what has previously been a hardware-only network device, the NetFPGA. Even executing software, NetThreads should provide sufficient performance and control for precise packet generation. To evaluate the above criteria we compare Caliper&rsquo;s transmission times against those of [[PacketGenerator|Stanford Packet Generator]] (hereafter called SPG), which is implemented on the NetFPGA solely in hardware. Moreover, we demonstrate the lack of precision when using a commodity NIC transmitting Iperf traffic. Figure 2 shows the 95th percentile of absolute error between the measured inter-arrival times (D_M) and the requested inter-transmission times (D_R) corresponding to various packet transmission rates (T_R). It is important to note that the 95th percentile error is a more conservative metric than the average error as it captures the 5% largest errors.
 
 For each transmission rate, we send 1,500,000 UDP packets of size 1518 bytes (including Ethernet headers) using Caliper, SPG, or an Intel commodity Ethernet NIC. To generate constant bit rate traffic over the commodity NIC we use the Iperf traffic generator with rate T_R . We then capture a portion of traffic in a trace file and replay it with SPG while configuring SPG with the exact same packet inter-arrival time that we used with Caliper, D_R .
 
