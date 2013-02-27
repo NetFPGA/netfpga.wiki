@@ -252,7 +252,9 @@ Print out statistics about collecting of NetFlow data:
 ==== Output ====
 
 NetFlow metering process emits NetFlow packets on one or more of its output interfaces (if enabled and configured correctly, see parameter '''-p''' ). These packets could be sent to distant collector or dumped by tcpdump on local NetFPGA network port (nf2c0-nf2c3), for example:
-<pre> tcpdump -i nf2c0 -w <file.dump></pre>
+<pre> 
+tcpdump -i nf2c0 -w <file.dump>
+</pre>
 
 ===== Wireshark =====
 
@@ -266,21 +268,22 @@ There are plenty of NetFlow v5 free collectors available: [http://www.switch.ch/
 
 Command netflow.pl -stat allows to dump important data about NetFlow monitoring process.
 
-; Packets total : All packets that have been seen by the NetFlow metering process.
-
-; Packets accepted : Packets that have been selected as valid for NetFlow monitoring. These packets are IPv4/TCP/UDP/ICMP.
-
-; Packets discarded : Packets that have been dropped as non-valid for NetFlow monitoring. E.g., IPv6, ARP, VLAN, ...
-
-; Packets rejected because of no space available : The NetFlow metering process has limited capacity of its flow cache due to the limited resources on NetFPGA a the indexing hierarchy. The index memory is based on bucket structure which means that certain bucket might overflow earlier than the whole flow cache and therefore some flows might not make it in the flow cache despite there is still space available. All such packets are also accumulated in this counter.
-
-; Number of active flows : Current occupation of the flow cache.
-
-; Total number of flows seen : Accumulator of created flows since last upload of firmware.
-
-; Total number of updates : Accumulator of updated flows since last upload of firmware.
-
-; Total number of released flows : Accumulator of release flows since last upload of firmware.
+; Packets total : 
+All packets that have been seen by the NetFlow metering process.
+; Packets accepted : 
+Packets that have been selected as valid for NetFlow monitoring. These packets are IPv4/TCP/UDP/ICMP.
+; Packets discarded : 
+Packets that have been dropped as non-valid for NetFlow monitoring. E.g., IPv6, ARP, VLAN, ...
+; Packets rejected because of no space available : 
+The NetFlow metering process has limited capacity of its flow cache due to the limited resources on NetFPGA a the indexing hierarchy. The index memory is based on bucket structure which means that certain bucket might overflow earlier than the whole flow cache and therefore some flows might not make it in the flow cache despite there is still space available. All such packets are also accumulated in this counter.
+; Number of active flows : 
+Current occupation of the flow cache.
+; Total number of flows seen : 
+Accumulator of created flows since last upload of firmware.
+; Total number of updates : 
+Accumulator of updated flows since last upload of firmware.
+; Total number of released flows : 
+Accumulator of release flows since last upload of firmware.
 
 === Timestamping ===
 
