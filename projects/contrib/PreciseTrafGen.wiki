@@ -180,7 +180,7 @@ Here's a simple example of running <tt>pktgen</tt> on one host and running <tt>t
 
 In this section we explain a simple regression test, directory regress contains more examples. Create the following topology as illustrated in Figure 1 below.
 
-<img width="30%" alt="" src="http://www.cs.toronto.edu/~monia/topology.jpg" height="auto" />
+[http://www.cs.toronto.edu/~monia/topology.jpg]
 
 Figure 1: Regression test topology </center>
 
@@ -251,7 +251,7 @@ For each transmission rate, we send 1,500,000 UDP packets of size 1518 bytes (in
 <center>
 {| border="1"
 |-
-| <img width="auto" alt="" src="http://www.cs.toronto.edu/~monia/udp_color.jpg" height="60%" /> || <img width="auto" alt="" src="http://www.cs.toronto.edu/~monia/tcp_2_color.jpg" height="60%" /> 
+| [http://www.cs.toronto.edu/~monia/udp_color.jpg] || [http://www.cs.toronto.edu/~monia/tcp_2_color.jpg] 
 |-
 | Figure 2: The 9th percentile error when injecting UDP packets. || Figure 3: The 9th percentile error when injecting TCP packets. 
 |}
