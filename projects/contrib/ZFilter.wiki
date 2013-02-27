@@ -108,12 +108,12 @@ Actual demonstration is located in /demo/pubsubdemo/. The demonstration requires
 
 This implementation should be used with zFilter packets. Format shown in following table.
 
-   Packet header format
+Packet header format
 {| border="1"
 |-
-| *MAC header* || *zFilter type* || *TTL* || *LIT* || *Unused* || *zFilter* 
+| '''MAC header''' || '''zFilter type''' || '''TTL''' || '''LIT''' || '''Unused''' || '''zFilter''' 
 |-
-| Byte no.|| 0-14|| 15-16 || 17|| 18 || 19-24|| 25 - 57 
+| Byte no.|| 0-14|| 15-16 || 17 || 18 || 19-24|| 25 - 57 
 |}
 
 === Forwarding ===
@@ -129,7 +129,7 @@ LinkID:s of the node can be modified from user space. This is done by accessing 
 Register addresses for LinkID:s
 {| border="1"
 |-
-| * Desc * || * UDP base * || * TAG addr * || * Index * || * Table idx * || * Dep idx * || * Hi/Lo * || * Unused * 
+|  Desc * || * UDP base * || * TAG addr * || * Index * || * Table idx * || * Dep idx * || * Hi/Lo * || * Unused * 
 |-
 | Bit no.|| 26-23|| 22-10|| 9-7|| 6-5|| 4-3|| 2|| 1-0
 |-
