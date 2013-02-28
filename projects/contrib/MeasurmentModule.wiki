@@ -1,0 +1,33 @@
+= Latency Measurement Module =
+This package provides a module to measure the latency between two network links carrying the same traffic. It identifies the same message on both the links and records the relative latencies between such messages. The software component of the project then retrieves this information from the hardware and plots a graph showing these measurements.
+
+== Project summary ==
+
+; Status : 
+Released
+; Current version : 
+1.0.0.
+; NetFPGA package requirement : 
+2.0.0 - beta
+; Authors : 
+Hardware: Adwait Gupte ([[mailto:adwait@algo-logic.com|mailto:adwait@algo-logic.com]])
+; Release date : 
+July 28, 2010
+
+== Specifications ==
+
+Accuracy : Adjustable from 8 ns up to 34 seconds.
+
+== Download/Installation ==
+
+Download [http://www.algo-logic.com/latency/download.htm Here]
+
+== Regression Tests ==
+
+See regress folder in the distribution
+
+== Additional Information ==
+
+A more in depth description of the architecture can be found in the following paper.
+
+[http://www.algo-logic.com/latency/Measurement.pdf Stanford Workshop Paper, 2010]
