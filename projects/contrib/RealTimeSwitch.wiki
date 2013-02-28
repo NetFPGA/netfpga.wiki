@@ -13,7 +13,7 @@ Released
 [[mailto:gcarvaja@udec.cl|Gonzalo Carvajal]], [[mailto:sfischme@uwaterloo.ca|Sebastian Fischmeister]] and Robert Trasumuth.
 == Download ==
 
-Download the Network Code Switch implementation tarball [[%ATTACHURL%/NCS_project.tar.gz|NCS_project.tar.gz]]
+Download the Network Code Switch implementation tarball [https://docs.google.com/file/d/0B4EuVzA5UdPRd1BRQ0VmbDNPYmM/edit?usp=sharing NCS_project.tar.gz]
 == Installation ==
 
 There are two videos summarizing the setup procedure from unpacking the board to the driver and utilities installation on a desktop machine running Ubuntu.
@@ -23,7 +23,7 @@ There are two videos summarizing the setup procedure from unpacking the board to
 * Installing the framework: http://www.youtube.com/watch?v=Ilyr4tIxPdQ&feature=related
 The following guide presents a more detailed description in case you find any problem following the videos.
 
-Copy the tarball [[%ATTACHURL%/NCS_project.tar.gz|NCS_project.tar.gz]] in the folder of your preference and extract it using the command:
+Copy the tarball [https://docs.google.com/file/d/0B4EuVzA5UdPRd1BRQ0VmbDNPYmM/edit?usp=sharing NCS_project.tar.gz] in the folder of your preference and extract it using the command:
 <nowiki> tar xzvf NCS_project.tar.gz 
 </nowiki>
 
