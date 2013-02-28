@@ -21,9 +21,9 @@ Initial release (beta version)
 
 There are multiple options for obtaining BORPH, choose one which is most suitable for you:
 
-* [[BORPH#wiki-|Ubuntu 10.04 LiveCD (included BORPH kernel and NetFPGA package)]]
-* [[|Precompiled Ubuntu packages]]
-* [[|Kernel Source Code]]
+* [[BORPH#wiki-Ubuntu_1004_BORPH_LiveCD|Ubuntu 10.04 LiveCD (included BORPH kernel and NetFPGA package)]]
+* [[BORPH#wiki-Installing_Precompiled_packages_in_Ubuntu|Precompiled Ubuntu packages]]
+* [[BORPH#wiki-Compiling_from_Kernel_source_code|Kernel Source Code]]
 
 === Ubuntu 10.04 BORPH LiveCD ===
 
