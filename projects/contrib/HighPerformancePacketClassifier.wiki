@@ -1,0 +1,175 @@
+
+-- Main.GianniAntichi - 22 Mar 2011
+
+= HighPerformancePacketClassifier =
+
+This Classifier is a 5-tuple deterministic classifier delta-FA based, a compressed version of DFAs. It could process packets at wire speed and it is on-the-fly reconfigurable.
+
+
+== Project summary ==
+; Status : 
+Released on March 22, 2011.
+; Version : 
+2.1
+; Authors : 
+Hardware: Gianni Antichi (antichi.gianni&lt;at&gt;gmail.com) <br /> Software: Gianni Antichi
+; NetFPGA source : 
+2.0
+
+== Features ==
+* Wire-speed 5-tuple Classifier
+* Up to <strong>~</strong>100000 rules
+* On-the-fly reconfigurable
+
+== How do I use it? ==
+First of all you may want to download Michela Becchi's regex-tool (<a target="_blank" href="http://regex.wustl.edu" title="http://regex.wustl.edu">http://regex.wustl.edu</a>) to generate a '''DFA''' from regular expressions and Domenico Ficara's deltaFA tool (<a target="_blank" href="http://wwwtlc.iet.unipi.it/NP/software/" title="http://wwwtlc.iet.unipi.it/NP/software">http://wwwtlc.iet.unipi.it/NP/software/</a>) to create the '''deltaFA''' data structure starting from the DFA.
+
+After that download the bitfile on NetFPGA. The classification rules, expressed as regex, are defined in "<strong>rule.re</strong>" file. In this file insert one regex per line and insert next to the regex the associated rule. The physical output port from a given rule is obtained in this way:
+
+'''physical_output_port = flow_rule % 4;'''
+
+The field order is : ''<b>Proto/SrcIP/DestIP/SrcPort/DestPort</b>''. After that, launch the "<strong>ClassifierConfig.sh</strong>" bash script and the Classifier is ready to work. During the normal operation of the Classifier you can change classification rules simply changing "<strong>rule.re</strong>" file and re-launching the bash script.<br /><br /><strong><span style="text-decoration: underline;">REMEMBER:</span></strong> put the Classifier directory in "$NF2_ROOT/projects".<br /><br /><strong><span style="text-decoration: underline;">REMEMBER:</span></strong> put the regex-tool in ''/projects/Classifier_NetFPGA/sw/DFA_UTILS/regex'' and the deltafa tool in ''/projects/Classifier_NetFPGA/sw/DFA_UTILS/deltaFA''
+
+=== "rule.re" file example ===
+
+^.\xC0\xA8\x01\x00\xC0\xA8\x03\x00.... 3
+
+''in this case we forward the flow with PROTOCOL = * , IP.SRC = 192.168.1.0, IP.DST = 192.168.3.0, PORT.SRC = *, PORT.DST = * to physical port 3''
+
+^.\xC0\xA8\x01\x02\xC0\xA8\x02\x02\x00\x08.. 4
+
+''in this case we forward the flow with PROTOCOL = * , IP.SRC = 192.168.1.2, IP.DST = 192.168.2.2, PORT.SRC = 8, PORT.DST = * to physical port 0''
+
+== What's the Software Plane? ==
+The software plane allows to create the data structure starting from the "rule.re" file and store it in the '''NetFPGA SRAM''' in order to guarantee the correct funcionality of the Classifier.<br />The bash script calls six simple programs in order to do that.<br />These programs order the rules in order to guarantee the Longest Prefix Match (LPM), create the DFA associated to the regexes declared in "rule.re", create the deltaFA and store the data structure in the SRAM of the NetFPGA.
+
+== What's a deltaFA? ==
+
+A complete description is available in the paper cited below in the references.<br />However, in a nutshell, a '''deltaFA''' is a representation of a DFA that tries to store only the differences between a state and its next states. This remarkably reduces the amount of memory needed and requires a single memory access per state-traversal only (however some states may require another access).
+== Obtain Project Tarball ==
+
+Sources for the project can be downloaded from
+<pre> <a target="_blank" href="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz" title="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz">netfpga.HighPerformanceClassifier.2_1.tar.gz</a></pre>
+
+== Example Setup ==
+
+(Note - this section is written by a netFPGA and centOS newbie)
+
+1. Obtain the netfpga 2.0 package. The .rpm files are available at http://netfpga.org/yum/el5/RPMS/i386/ . I've installed the netfpga-kernel-2.0.0-beta, netfpga-utils-2.0.0-beta, and netfpga-base-2.0.0-beta package. Packages can be installed with "<em>rpm -i package_name</em>".
+
+2. Create NF2 directory:
+<pre>  /usr/local/NF2/lib/scripts/user_account_setup/user_account_setup.pl </pre>
+
+Note, that for newer packages the default installation paths is /root/netfpga, whereas for the 2.0 version the path is /root/NF2.
+
+3. Insert the netfpga card in your computer. Also insert two additional Ethernet interface cards. Connect the SATA cable as described in [[Guide#wiki-RunSelftest|Run_Selftest]].
+
+4. Turn on your machine and check the Ethernet interfaces. "<em>ifconfig -a</em>" should list eth0, eth1, eth2. If your interfaces are named differently you might want to rename them. To do so, adapt the ''/etc/modprobe.conf'' file and make sure you have the correct files in ''/etc/sysconfig/network-scripts/ifcfg-ethX''. If you had to make a change, reboot your machine and verify that you now have the correct interfaces.
+
+5. I had to update the files /usr/local/sbin/cpci_reprogram.pl and /usr/local/sbin/loadregs.sh . in the cpci_reprogram.pl file change the line
+<pre> if ($words[5] eq $NF2_device_id)</pre> into <pre> if ($line=~ /.*\s$NF2_device_id$/) </pre> And in the loadregs.sh file I had to add the following code at line 44. <pre>if[ "$REG" = "" ] ; then
+ continue 
+fi
+</pre> Note: those changes were obtained by comparing the files with the corresponding files from the 2.1 netfpga package.
+
+7. Perform the self-test as described in [[NetFPGA.OneGig.Guide#Run_Selftest|http://netfpga.org/foswiki/bin/view/Guide#Run_Selftest ]]
+
+If the self test is working you can skip the regression tests and try the reference_nic as described here: [[Guide#wiki-ReferenceNICWalkthrough|Refernence NIC Walkthrough]] . If everything works your installation should be fine.
+
+8. Connect the Ethernet cables as follows: eth1 -&gt; nf2c0, eth2 -&gt; nf2c1, as shown here: [[Guide#wiki-ConnectEthernettestcables|Connect Ethernet test cables]]
+
+9. Obtain the Classifier code, and the regex and deltaFA tool as described above. Copy them to the corresponding directories (starting with ''/root/NF2/projects''), and compile them by typing "<em>make</em>" in these directories
+
+10. reset the board:
+<pre> /usr/local/sbin/cpci_reprogram.pl --all</pre>
+
+11. download the bitfile:
+<pre> nf_download /root/NF2/projects/5tuple_classifier/synth/nf2_top_par.bit</pre>
+
+12. adapt the /root/NF2/projects/5tuple_classifier/sw/rule.re file with the following content (syntax as described above: "." correspond to "don't cares", "4" correspnds to nf2c0, "1" corresponds to nf2c1, the rest is hexadecimal encoding of source and destination IP address):
+<pre>^.\xC0\xA8\x01\x02\xC0\xA8\x01\x01.... 4
+^.\xC1\xA8\x01\x02\xC0\xA8\x01\x01.... 1
+</pre>
+
+13. Execute the Config script:
+<pre>./ClassifierConfig.sh </pre>
+
+the output should be similar to:
+<pre>[ cat some output since it is to long to paste ]
+
+7)Saving deltaFA to rule.delta...
+   done
+
+8)State and statistics table deallocation ...
+   done
+
+---DELTA-FA-file created---
+&lt;---Regex Mapper---&gt;
+
+---RULES MAPPED---
+SRAM-configuration file created
+Found net device: nf2c0
+Start to store the nodes in SRAM
+
+Found net device: nf2c0
+Write: Reg 0x02000000 (33554432):  0x00000000 (0)
+INITIALIZATION COMPLETE!!!
+Starting Classifier....
+STARTED!!!
+Now Classifier is Watching you!
+
+</pre>
+
+if you get a segmentation fault "./ClassifierConfig.sh: line 13:" you have to change the mapping.c file. Add the following two lines on line 69:
+<pre>fgets(riga_in, 2048, f_in1);
+fgets(riga_in, 2048, f_in1);
+</pre>
+
+compile the project again with "make" and execute the ClassifierConfig.sh script again. Now the netfpga board should be setup correctly.
+
+14. In order to test the setup a traffic generator is needed. You might want to use the "brute" traffic generator that can be downloaded from: http://netgroup.iet.unipi.it/software/brute You will have to adapt the example/brute-conf file with the following content:
+<pre>cbr msec=100000; saddr=193.168.1.2; daddr=192.168.1.1; rate=100; len=64; sport=8; dport=9;</pre>
+
+All the other lines should be commented out ("#" at the beginning of a line) . The traffic generator is started as follows:
+
+<pre>./brute -f ../example/brute-conf -i eth1 -s 01:02:03:04:05:06 -d 00:25:4b:bd:68:ba</pre>
+
+where
+
+<pre>-f the config file that specifies the packets
+-i the interface where to send packets out 
+-s the source MAC address (does not need to be the actual address of the interface)
+-d the destination MAC address (does not need to be the actual address of the target interface)</pre>
+
+15. Check the statistics. compile the stats tool in ''/root/NF2/projects/5tuple_classifier/sw/statistics'' with "<em>make</em>" and execute it:
+
+<pre>/root/NF2/projects/5tuple_classifier/sw/statistics/stat</pre>
+
+You should see which interface has received how many packets.
+
+<pre>Number of Received Packets on Port 0:   0
+Number of Received Packets on Port 1:   10000
+Number of Received Packets on Port 2:   0
+Number of Received Packets on Port 3:   0
+Total Number of Received Packets:   10000
+
+Number of Packets Forwarded on Port 0:   0
+Number of Packets Forwarded on Port 1:   10000
+Number of Packets Forwarded on Port 2:   0
+Number of Packets Forwarded on Port 3:   0
+
+</pre>
+
+== References ==
+The '''deltaFA''' tool implements the procedures described in:
+* Domenico Ficara, Stefano Giordano, Gregorio Procissi, Fabio Vitucci, Gianni Antichi and Andrea Di Pietro.
+"An Improved DFA for Fast Regular Expression Matching", ACM SIGCOMM Computer Communication Review, October 2008
+
+The '''classifier''' is described in:
+* Gianni Antichi, Andrea Di Pietro, Domenico Ficara, Stefano Giordano, Gregorio Procissi and Fabio Vitucci.
+"One the Use of Compressed DFAs for Packet Classification NetFPGA", IEEE CAMAD, 2010
+
+We used a little part of the code of the regex-tool by '''Michela Becchi''': <a target="_blank" href="http://regex.wustl.edu" title="http://regex.wustl.edu">http://regex.wustl.edu</a>
+For more details about our works: <a target="_blank" href="http://wwwtlc.iet.unipi.it/NP" title="http://wwwtlc.iet.unipi.it/NP">http://wwwtlc.iet.unipi.it/NP</a>
+If you'd like to comment, plan to modify or simply use our Classifier, please let me know by e-mail.
+<strong>Gianni Antichi</strong> antichi.gianni&lt;at&gt;gmail.com
