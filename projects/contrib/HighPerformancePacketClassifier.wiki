@@ -49,7 +49,7 @@ A complete description is available in the paper cited below in the references.<
 == Obtain Project Tarball ==
 
 Sources for the project can be downloaded from
-<pre> <a target="_blank" href="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz" title="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz">netfpga.HighPerformanceClassifier.2_1.tar.gz</a></pre>
+<a target="_blank" href="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz" title="http://netserv.iet.unipi.it/software/netfpga/netfpga.HighPerformanceClassifier.2_1.tar.gz">netfpga.HighPerformanceClassifier.2_1.tar.gz</a>
 
 == Example Setup ==
 
