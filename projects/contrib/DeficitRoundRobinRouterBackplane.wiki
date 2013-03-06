@@ -31,7 +31,7 @@ Deficit Round Robin is one of the most successful algorithms to approximate Fair
 === '''Evaluation''' ===
 
 We developed two testbenches comparing both RR & DRR Input Arbiter&rsquo;s. First we build a top module that Rx queues core & DRR module are instantiated, then we perform a testbench by injecting random packets size in each Rx queues & monitoring the output statistical values that used in plotting graphs.
-=== %BLACK% '''Total Throughput /Fairness Index vs. Quantum''' %ENDCOLOR% ===
+=== '''Total Throughput /Fairness Index vs. Quantum''' ===
 * we Inject 100 packets of random size in each Rx queues.
 * Change every time quantum value then run testbench.
 * we plot total throughput.
@@ -53,7 +53,7 @@ It&rsquo;s clear that DRR provides isolation property which satisfies fairness, 
 [[images/image004.jpg]]
 
 So, when Quantum increased &hellip;.. DRR converges to RR.
-=== %BLACK% '''Real Hardware Evaluation''' %ENDCOLOR% ===
+=== '''Real Hardware Evaluation''' ===
 
 We perform real hardware experiment by using [http://code.google.com/p/ostinato/ Ostinato Ethernet Packet Generator], we connect NetFPGA port 0 (nf2c0) with eth0 & NetFPGA port 1(nf2c1) with eth1, then we generate random packets & transmit them from eth0 to eth1, To Check design functionality.
 
