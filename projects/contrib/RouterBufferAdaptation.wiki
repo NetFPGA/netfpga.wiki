@@ -69,30 +69,30 @@ To use the software package for this project, please follow the following steps:
 2. Dowmload the software package and extract it. You will get a folder "netfpga" and please copy all folders under this folder into your netfpga directory. Replace any existing files if you are promted.
 
 3. If you only want to use the bit file, you can directly use the command:
-<code>cd ~/netfpga/bitfiles
+<pre>cd ~/netfpga/bitfiles
 nf_download router_buffer_adaptation_0.8.bit
-</nowiki>
+</pre>
 
 If you want to synthesis the bit file again, you can do the following if you have ISE development tool installed in your computer:
-<code>cd ~/netfpga/projects/router_buffer_adaptation/synth
+<pre>cd ~/netfpga/projects/router_buffer_adaptation/synth
 
 make
-</nowiki>
+</pre>
 
 4. After downloading the bit file into the FPGA chip, we need to start up scone:
-<code>cd ~/netfpga/projects/scone/sw
+<pre>cd ~/netfpga/projects/scone/sw
 ./scone
-</nowiki>
+</pre>
 
 5. The last step to use the design is to start up GUI. Because our implementation is based on the project "router buffer sizing", the sh file we use is eventcap.sh instead of router.sh:
-<code>cd ~/netfpga/lib/java/gui
+<pre>cd ~/netfpga/lib/java/gui
 ./eventcap.sh
-</nowiki>
+</pre>
 
 By default the FPGA chip will pack the information of time stamp, queue occupancy, operation type ( pkt store, remove and algorithm) and new buffer value in one event capture packet and send it to the host through PCI. When java GUI captures this packet, it will parse it, get all packed information and output these information into standard output -- the screen. To redirect the output to a txt file, we need to do the following:
-<code>cd ~/netfpga/lib/java/gui
+<pre>cd ~/netfpga/lib/java/gui
 ./eventcap.sh > a.txt
-</nowiki>
+</pre>
 
 Then after we complete our experiment, we can find a.txt file in /root/netfpga/lib/java/gui, which includes all information we need to test the algorithm.
 
@@ -107,15 +107,15 @@ Note: if no event packet can be captured, please try to put all traffic between 
 The following steps are followed to test the algorithm:
 
 1. Edit the file cpuhw to configure the network interfaces for the router:
-<code>cd ~/netfpga/projects/scone/sw
+<pre>cd ~/netfpga/projects/scone/sw
 gedit cpuhw
-</nowiki>
+</pre>
 
 Here is an example of cpuhw file:
-<code>eth0 192.168.1.254 255.255.255.0 00:00:00:00:00:05
+<pre>eth0 192.168.1.254 255.255.255.0 00:00:00:00:00:05
 eth1 192.168.0.1 255.255.255.0 00:00:00:00:00:06
 eth2 192.168.2.254 255.255.255.0 00:00:00:00:00:07
-eth3 192.168.5.1 255.255.255.0 00:00:00:00:00:08</nowiki>
+eth3 192.168.5.1 255.255.255.0 00:00:00:00:00:08</pre>
 
 2. Start up the whole design as what is described in "usage". Excute eventcap.sh in the way: ./eventcap.sh &gt; a.txt
 
@@ -130,7 +130,7 @@ eth3 192.168.5.1 255.255.255.0 00:00:00:00:00:08</nowiki>
 5. Use iperf in computers to send both TCP and UDP traffic. Please use the proper settings for iperf to make the traffic big enough to cause the queue occupancy fluctuating between 0 and 512KB. When the test is completed, we can analyze the result file a.txt. The sample of the result is attached in the attachments.
 
 Here is an example of the content of a.txt:
-<code>00003833.324280    2 S 235312   154
+<pre>00003833.324280    2 S 235312   154
 00003833.336560    2 S 236840   155
 00003833.348928    2 S 238368   156
 00003833.348968    2     400KB
@@ -139,12 +139,11 @@ Here is an example of the content of a.txt:
 00003833.453760    2 R 235312   154
 00003833.553584    2 R 233784   153
 00003833.653432    2 R 232256   152
-</nowiki>
+</pre>
 
 There are two kinds of information in the result file. One is the queue information stated in five columns: time stamps, queue number, save(S) or remove(R) packets from the queue, queue occupancy and number of packets in the queue. The other is the value of buffer size set for the queue, which is described in three columns: time stamps, queue number and the value of new buffer size.
 
 To get the new value of buffer size, just search "KB" in the result file and all buffer size values can be located.
-====  ====
 == References ==
 A. Vishwanath, V. Sivaraman, Z. Zhao, C. Russell and M. Thottan,"Adapting Router Buffers for Energy Efficiency", ACM SIGCOMM CoNEXT, Tokyo, Japan, Dec. 2011. Available: [[http://www2.ee.unsw.edu.au/~vijay/pubs/conf/11conext.pdf|http://www2.ee.unsw.edu.au/~vijay/pubs/conf/11conext.pdf]]
 
