@@ -1,5 +1,4 @@
 
-
 = Releases =
 Releases are listed in reverse chronological order. They are also available from the [[Guide#Install_NetFPGA_Base_Package|YUM repository]].
 == Live DVD(s) ==
@@ -55,6 +54,7 @@ Beta and Beta-Plus releases can be found the page linked below.
 * [https://docs.google.com/open?id=0B4EuVzA5UdPRTW5lUFg3aEJ6bzg Hardwire_Forwarding 1.0.0]
 
 === OpenFlow switch ===
+* [https://docs.google.com/file/d/0B4EuVzA5UdPRX1hrX0l4NDMtWUE OpenFlow Switch 1.0.0-4]
 * [https://docs.google.com/open?id=0B4EuVzA5UdPRN24xSGwybG9ReDg OpenFlow Switch 1.0.0-3]
 * [https://docs.google.com/open?id=0B4EuVzA5UdPReWJPU3FCYThjNXM OpenFlow Switch 0.9.0-1]
 * [https://docs.google.com/open?id=0B4EuVzA5UdPRTUdWMmNjLWRGa3M OpenFlow Switch 0.8.9-1]
