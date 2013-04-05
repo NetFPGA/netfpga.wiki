@@ -23,7 +23,7 @@ Although not well defined, Fairness is a desirable feature in networking systems
 
 === Obtain Project Tarball ===
 
-Download from [Releases|Releases]
+Download from [[Releases|Releases]]
 
 == Deficit Round Robin ==
 
