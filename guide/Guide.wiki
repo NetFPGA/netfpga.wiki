@@ -116,14 +116,14 @@ This section describes some walkthroughs to help in using the distributed source
 
 The schematic of the NetFPGA board is available as both a PDF and an Orcad Capture file:
 * Revision 2: 
-** [http://netfpga.org/NetFPGA_PCB_r2.pdf PDF]
-** [http://netfpga.org/NetFPGA_PCB-May-14-2008.zip Orcad Capture file]
+** [http://wiki.netfpga.org/NetFPGA_PCB_r2.pdf PDF]
+** [http://wiki.netfpga.org/NetFPGA_PCB-May-14-2008.zip Orcad Capture file]
 * Revision 3: 
-** [http://netfpga.org/NetFPGA_PCB_r3.pdf PDF]
-** [http://netfpga.org/NetFPGA_PCB-May-22-2008.zip Orcad Capture file]
+** [http://wiki.netfpga.org/NetFPGA_PCB_r3.pdf PDF]
+** [http://wiki.netfpga.org/NetFPGA_PCB-May-22-2008.zip Orcad Capture file]
 An Allegro layout of the board is also available: 
 * Revision 2: 
-** [http://netfpga.org/net_fpga-2p1_051807_v15.zip http://netfpga.org/net_fpga-2p1_051807_v15.zip]
+** [http://wiki.netfpga.org/net_fpga-2p1_051807_v15.zip http://wiki.netfpga.org/net_fpga-2p1_051807_v15.zip]
 * Revision 3: 
 ** Allegro layout will be released when we have a confirmed working revision 3 board
 
@@ -146,7 +146,6 @@ The NetFPGA code is distributed under a BSD-style license shown below. Please ma
 '''The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.''' THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 The name and trademarks of copyright holder(s) may NOT be used in advertising or publicity pertaining to the Software or any derivatives without specific, written prior permission.
-
 
 
 
