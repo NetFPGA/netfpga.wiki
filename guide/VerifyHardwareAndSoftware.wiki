@@ -1,5 +1,4 @@
 
-
 = Compile and Load Driver =
 
 == Compile driver and tools ==
@@ -516,9 +515,8 @@ Running tests on project 'reference_nic'...
 
 = What to do from here =
 
-* Goto [[Guide#Walkthrough_the_Reference_Design|Walkthrough the Reference Designs]] Section
+* Goto [[Guide#wiki-Walkthrough_the_Reference_Designs|Walkthrough the Reference Designs]] Section
 * Return to the [[Guide|Main Guide]]
-
 
 
 
