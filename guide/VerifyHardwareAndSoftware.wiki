@@ -1,4 +1,3 @@
-
 = Compile and Load Driver =
 
 == Compile driver and tools ==
@@ -139,13 +138,9 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </pre>
 
 == Verify NetFPGA interfaces ==
 
-* Verify that four nf2cX interfaces have successfully loaded:
+* Verify that four nf2cX interfaces have successfully loaded by executing:
 
-{| border="1"
-|-
 <pre> ifconfig -a || grep nf2 </pre>
-
-|}
 
 * Sample correct output:
 
