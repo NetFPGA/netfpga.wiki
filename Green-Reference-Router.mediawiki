@@ -22,7 +22,7 @@ From the energy point of view, we have assessed that the energy necessary to app
 == Green Reference Router: Verilog Architecture ==
 We have also introduced a three hardware modules inside the User Data Path Pipeline, which are used to measure at hardware level the input and output bit rate and a software module, called Governor,  implements a Control Policy to switch the clock according to the bit rate to be processed. The resulting architecture is depicted in figure. The green boxes indicate the new modules whereas the blue boxes refer to the original design.
 
-[INSERT THE FIGURE]
+[[http://imageshack.com/a/img713/7686/oozm.jpg]]
 
 == The Governor and the Control Policy ==
 In order to decrease energy consumption, but at the same time control the QoS maintaining it acceptable the Governor has the aim of changing the clock frequency of the CPU to avoid waste of energy when the input traffic is less than a given threshold, and at the same time, avoid as much as possible to degrade the QoS. To this purpose, it reads the run-time value of the input bit rate and decides the CPU clock frequency according to the power management policy described below:
