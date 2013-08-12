@@ -57,8 +57,7 @@ Now, if we decide that we are just providing sequential accesses and the address
 
 == References ==
 
-* [http://direct.xilinx.com/bvdocs/appnotes/xapp549.pdf XAPP549 - DDR2 SDRAM Memory Interface for Virtex-II Pro FPGAs] - Xilinx Application Note for implementing DDR2 memory interfaces
-* [http://www.xilinx.com/products/design_resources/mem_corner/ Xilinx Memory Solutions] - Information about interfacing with various memory types. Includes a link to the Memory Interface Generator (MIG User Guide inside .ZIP file)
-
+* [http://www.xilinx.com/support/documentation/application_notes/xapp549.pdf XAPP549 - DDR2 SDRAM Memory Interface for Virtex-II Pro FPGAs] - Xilinx Application Note for implementing DDR2 memory interfaces
+* [http://www.xilinx.com/products/technology/memory-interfacing/ Xilinx Memory Solutions] - Information about interfacing with various memory types. Includes a link to the Memory Interface Generator (MIG User Guide inside .ZIP file)
 
 
