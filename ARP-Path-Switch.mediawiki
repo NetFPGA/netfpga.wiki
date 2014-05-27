@@ -6,13 +6,14 @@
 Release Pending
 ; Version : 
 1.0
+; Last code update :
+2014/05/20
 ; Authors :
 Jad Naous
 [[mailto:elisa.rojas.sanchez@gmail.com|Elisa Rojas]] 
 Carlos Recio 
 ; NetFPGA base source : 
 2.2.0
-
 
 == Background ==
 
@@ -35,12 +36,16 @@ The path discovery process is described as follows. When a source host S sends a
 
 For more detail, watch: http://youtu.be/IhwCYAu_E7E
 
-Path Recovery[edit]
-Established paths may get broken at some point either by the expiration of an address timer or by failure or initialization of a link or bridge. All-Path bridges do not replicate unknown unicast frames over all bridge ports when there is no path learnt at bridge to destination address.When a link connecting two bridges fails, all MAC addresses learnt at both ports ending the link are flushed. The same happens at all ports of a node, when the node reinitializes. Then, whenever a bridge receives a frame with an unknown unicast destination address (i.e. the address is not associated to any port of bridge), the path may be rebuilt from the source bridge or from the current bridge. Many variants of these two approaches can be designed; we explain here two basic methods. In the first approach, the bridge that receives the unicast frame with unknown destination encapsulates it inside a Path_Fail message and returns it in the backward direction towards the source host. This message is processed at each bridge in the backward path, which forwards it via the port associated to the source host till it reaches the source edge bridge. The Path_Fail message is addressed to the All_ARP path_Bridges MAC multicast group and delivers the unicast frame looped back as payload. Every bridge in the path checks if it is the source edge bridge of the source host of the looped back unicast frame (i.e. if the host is directly connected to it). In this case the (edge) bridge broadcasts a new ARP Request on behalf of the unicast frame’s source host and the path is recreated in the normal way. In the first approach, the path is rebuilt from the affected bridge onwards by issuing either a standard ARP Request on behalf of the source host or a Path_Request message addressed to the All_Fastpath_Bridges multicast address. In the former case the ARP Request is replied by the destination host with an ARP Reply that selects the path towards the failed bridge, which intercepts the ARP Reply. In the latter case, a Path_Request message containing the source and destination MACs and IP addresses is broadcasted in the forward direction and processed and forwarded by all the bridges traversed till the bridge attached to the destination host. D.
+=== Path Recovery ===
+Established paths may get broken at some point either by the expiration of an address timer or by failure or initialization of a link or bridge. ARP-Path switches do not replicate unknown unicast frames over all bridge ports when there is no path learnt at bridge to destination address. When a link connecting two bridges fails, all MAC addresses learnt at both ports ending the link are flushed. The same happens at all ports of a node, when the node reinitializes. Then, whenever a bridge receives a frame with an unknown unicast destination address (i.e. the address is not associated to any port of bridge), the path may be rebuilt from the source bridge or from the current bridge. Many variants of these two approaches can be designed; we explain here the repair method implemented in our NetFPGA project. 
+
+In this case, when a unicast frame reaches a switch with no forwarding entry for its destination MAC address, a Path_Fail special message that encapsulates the frame's source and destination MAC addresses is created and broadcast in the network. Eventually the Path_Fail will reach the edge switch of the host that has that destination MAC address and the edge switch will reply with a Path_Request message on behalf of its host, which could also be replaces by an ARP Request message, since the actions carried out to learn the path again are the same for both messages.
 
 == Features ==
 
-
+* Zero configuration routing protocol.
+* Low latency paths (shortest paths)
+* Load balancing
 
 == Download ==
 
@@ -52,3 +57,9 @@ NOTE: You should also first install from NetFPGA Yum repository:
 # Install the [[Guide#wiki-InstallNetFPGABasePackage|NetFPGA Base Package]]
 
 Once in the NetFPGA base, you should unzip the ARP-Path Switch project in the projects directory of the NetFPGA base.
+
+== Usage ==
+
+== More... ==
+
+For more info about our switching projects, ARP-Path and the All-Path family, visit our video channel at: https://www.youtube.com/gistnetserv/videos
