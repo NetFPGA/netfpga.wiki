@@ -60,6 +60,18 @@ Once in the NetFPGA base, you should unzip the ARP-Path Switch project in the pr
 
 == Usage ==
 
+First of all, read the "README" file, which explains in detail the usage of this project.However it does not include the link failure detection, which is the third step of the three needed to start the project:
+* 1) Download the ARP-Path Switch project:
+<pre> $ nf_download <path_to_arppath.bit> </pre>
+In 'netfpga/projects/arppath/lib/C' directory:
+* 2) Start ARP-Path Switch:
+<pre> $ ./cli -s<switch_mac> -m1 -F -l<lt_timeout> -b<bt_timeout> \
+         -r<rt_timeout> -e<hello_timeout> -p<hello_period_shift> </pre>
+For help:
+<pre> $ ./cli -h </pre>
+* 3) Activate link failure detection routine (if not active, the project will work and forward frames, but repair will not work):
+<pre> $ ./cliloop </pre>
+
 == More... ==
 
 For more info about our switching projects, ARP-Path and the All-Path family, visit our video channel at: https://www.youtube.com/gistnetserv/videos
