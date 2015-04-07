@@ -133,7 +133,7 @@ You are free to name your modules as you please, provided that the following con
 
 === Synchronization/clock domain crossing ===
 
-* If you have signals that need to be synchronized (cross asynchronous clock boundaries) then name the synch flops as  <tt>synch_<something></tt> . e.g.
+* If you have signals that need to be synchronized (cross asynchronous clock boundaries) then name the synch flops as  <tt>synch_&lt;something&gt;</tt> . e.g.
 <pre> reg synch_stage_1, synch_stage_2;
 </pre>
 <blockquote>
