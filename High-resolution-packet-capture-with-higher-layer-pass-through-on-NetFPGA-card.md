@@ -42,7 +42,7 @@ Fig 3: Setup for capturing packets on NetFPGA and dag card simultaneously
  The program only does the subtraction if the packets match (IP identification number must be the same). If the result is positive that means that the Dag card took more time to record the packet, if negative, then the NetFPGA took more time to record the packet. If it is zero, it means that both took the same amount of time.
 How to use it?
 
-**NetFPGA source package ([Dowload Here](https://github.com/ederelk/netfpga/blob/master/monitor_nic.zip?raw=true)) **  
+****NetFPGA source package** ([**Download Here**](https://github.com/ederelk/netfpga/blob/master/monitor_nic.zip?raw=true)) **  
 
 1. 	Copy the folder (project package )nic_monitor into to the directory “~/NetFPGA/project/”
 1. 	 Copy the bitfile (nic_monitor.bit) into the directory “~/NetFPGA/bitfiles/” Download the bitfile to  the NetFPGA board
