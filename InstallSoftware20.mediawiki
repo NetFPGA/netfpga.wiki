@@ -19,7 +19,7 @@ For archival purposes the install instructions for older packages are linked bel
 * Install the RPMforge repository. <br />
 </blockquote>
 
-      <br />[http://wiki.centos.org/AdditionalResources/Repositories/RPMForge#head-20e1f65f19ccf2f5fbf5adb30dbaf5ea963a64ae CentOS 5 wiki documentation on installing RPMforge]
+[http://wiki.centos.org/AdditionalResources/Repositories/RPMForge#head-20e1f65f19ccf2f5fbf5adb30dbaf5ea963a64ae CentOS 5 wiki documentation on installing RPMforge]
 
 === Install NetFPGA Base Package ===
 
@@ -58,11 +58,11 @@ To copy the NetFPGA directory and set the environment variables run the followin
 
 It also adds the following environment variables to your .bashrc file.
 
-      <br />*NF2_ROOT
-      <br />*NF2_DESIGN_DIR
-      <br />*NF2_WORK_DIR
-      <br />*PYTHONPATH
-      <br />*PERL5LIB
+      *NF2_ROOT
+      *NF2_DESIGN_DIR
+      *NF2_WORK_DIR
+      *PYTHONPATH
+      *PERL5LIB
 
 === Reboot your machine ===
 
