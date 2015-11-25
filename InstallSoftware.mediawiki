@@ -3,7 +3,7 @@
 
 = Installing an Operating System on the Host PC =
 
-We support use of the popular Linux distribution Fedora as the operating system for the Host PC.  In the past, we have supported CentOS (a free variation of RedHat); however, we have discontinued support for CenOS.   
+We support use of the popular Linux distribution Fedora as the operating system for the Host PC.  In the past, we have supported CentOS (a free variation of RedHat); however, we have discontinued support for CentOS.   
 
 To install Fedora 14 please refer to the their [http://docs.fedoraproject.org/en-US/Fedora/14/html/Installation_Guide/ installation guide].
 
