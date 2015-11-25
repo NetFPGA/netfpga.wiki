@@ -38,11 +38,11 @@ To ease the installation burden we have created an RPM package and YUM repositor
 
 * Install NetFPGA yum repository and GPG Key
 
-<nowiki> rpm -Uhv http://netfpga.org/yum/el5/RPMS/noarch/netfpga-repo-1-1_CentOS5.noarch.rpm </nowiki>
+    rpm -Uhv http://netfpga.org/yum/el5/RPMS/noarch/netfpga-repo-1-1_CentOS5.noarch.rpm
 
 * Next run the following command to install the NetFPGA base package
 
-<nowiki> yum install netfpga-base </nowiki>
+    yum install netfpga-base
 
 * Note that there may be some dependencies. Select 'y' to install these dependent packages.
 
