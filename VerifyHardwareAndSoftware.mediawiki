@@ -130,7 +130,7 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </pre>
 
 * Verify that the driver loaded:
 
-<pre> lsmod  || grep nf2 </pre>
+<pre> lsmod  | grep nf2 </pre>
 
 * Sample correct output:
 
@@ -140,7 +140,7 @@ make[1]: Leaving directory `/home/gac1/temp/NF2/lib/scripts' </pre>
 
 * Verify that four nf2cX interfaces have successfully loaded by executing:
 
-<pre> ifconfig -a || grep nf2 </pre>
+<pre> ifconfig -a | grep nf2 </pre>
 
 * Sample correct output:
 
