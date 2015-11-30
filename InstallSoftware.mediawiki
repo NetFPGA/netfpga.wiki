@@ -54,7 +54,7 @@ Run the following script to copy the entire netfpga directory into your account 
 
 To copy the NetFPGA directory and set the environment variables run the following command
 
-    /usr/local/netfpga/lib/scripts/user_account_setup/user_account_setup.pl
+<nowiki>  /usr/local/netfpga/lib/scripts/user_account_setup/user_account_setup.pl </nowiki>
 
 It also adds the following environment variables to your .bashrc file.
 
