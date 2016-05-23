@@ -3,7 +3,7 @@
 Frequency Scaled Router is an energy efficient router that is able to dynamically adapt its routing capability in response to real-time traffic load, achieving energy proportional routing. A green prototype router that can operate in five different frequencies is built based on the NetFPGA reference router.
 
 == Project Summary ==
-Status :In Progress
+Status : In Progress
 
 Version : 1.0
 
