@@ -14,7 +14,9 @@ NetFPGA base source : 2.2.0
 == Download ==
 # Download and install the project at the following link.
 
-== Reference Router ==
+== The Architecture of Reference Router and Frequency Scaled Router ==
+
+=== Reference Router ===
 The NetFPGA reference pipeline is designed in a modular style. In the pipeline, each stage is a separate module, which enables developers to design and implement their own project without starting from scratch. New functions like energy efficient mechanisms can be integrated by adding custom modules or by modifications to the existing modules.
 
 As shown in Figure 1, the NetFPGA reference pipeline consists of multiple modules including eight receive queues, eight transmit queues and the user data path. Both receive queues and transmit queues are divided into two groups: four Media Access Control (MAC) interfaces and four Central Processing Unit (CPU) Direct Memory Access (DMA) interfaces. The receive queues receive packets from I/O ports such as the Ethernet ports and the Peripheral Component Interconnect (PCI) over DMA, while the transmit queues send packets out of the I/O ports instead of receiving.
@@ -23,7 +25,7 @@ As shown in Figure 1, the NetFPGA reference pipeline consists of multiple module
 
 The pipeline in the user data path is 64 bit wide and all the internal module interfaces use standard request grant First-In-First-Out (FIFO) protocol. In the user data path, the Input Arbiter module decides which receive queue to service next, and pulls the packet from that receive queue and hands it to the Output Port Lookup module. The Output Port Lookup module decides which port a packet goes out of. After that decision is made, the packet is then handed to the Output Queues module which stores the packet in the corresponding output queue and sends the packet out of the output queue when the corresponding transmit queue is ready to accept the packet for transmission.
 
-== Frequency Scaled Router ==
+=== Frequency Scaled Router ===
 
 In the RR, the two SRAMs use the same clock as used by the core logic FPGA processor for writing and reading data, to ensure transmit queues could transmit data with little or no delay between packets. An inbuilt register sets the operating frequency of the core logic FPGA to either 125 MHz or 62.5 MHz. However, due to the clock synchronization between the SRAMs and the core logic FPGA, the RR cannot switch the operating frequency of the core logic FPGA on the fly. When toggling the operating frequency of the RR between 125MHz and 62.5MHz, the frequency switching causes a board reset to restart the SRAMs and the core logic FPGA hardware with updated synchronous frequency. The board reset involves remirroring and reloading MAC addresses, IP addresses, routing table, and ARP table into the core logic FPGA hardware, which takes approximately 2 ms. All the buffered packets are lost during the board reset.
 
