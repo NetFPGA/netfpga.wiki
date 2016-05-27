@@ -7,8 +7,6 @@ Status : In Progress
 
 Version : 1.0
 
-Authors : ***
-
 NetFPGA base source : 2.2.0 
 
 == Download ==
