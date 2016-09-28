@@ -153,8 +153,8 @@ Reset signal is:
 
 == Assignment statments ==
 
-* Sequential elements  '''MUST''' only have non-blocking assignments (<=)
-* Combinatorial should only have blocking assignments (=)
+* Sequential elements  '''MUST''' only have non-blocking assignments (<code><=</code>)
+* Combinatorial should only have blocking assignments (<code>=</code>)
 * Don't mix blocking and non-blocking assignments within a code block.
 
 == Parameters, defines and constants ==
