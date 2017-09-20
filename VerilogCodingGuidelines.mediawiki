@@ -82,7 +82,7 @@ You are free to name your modules as you please, provided that the following con
  //
  ///////////////////////////////////////////////////////////////////////////////
 </pre>
- ''Note:'' We probably need to add copyright info to the header as well.
+''Note:'' We probably need to add copyright info to the header as well.
 
 == Module declaration/instantiation ==
 
