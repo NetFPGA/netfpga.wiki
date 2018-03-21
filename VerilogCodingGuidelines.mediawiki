@@ -19,7 +19,7 @@ You are free to name your modules as you please, provided that the following con
 === Signal naming ===
 
 * All signals are lowercase alpha, numeric and underscore only. (Exceptions permitted for external pins and auto-generated code.)
-* Avoid active low signals in the core.  If you must have them then append  <tt>_b</tt>  to the signal name. e.g.  <tt>active_low_b</tt> 
+* Avoid active low signals in the core.  If you must have them then append  <tt>_n</tt>  to the signal name. e.g.  <tt>active_low_b</tt> 
 <blockquote>
  (Active low signals at the pins are fine but invert them in the core before using them.) <br />
 </blockquote>
