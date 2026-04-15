@@ -69,18 +69,18 @@ Beta and Beta-Plus releases can be found the page linked below.
 * [https://drive.google.com/file/d/0B4EuVzA5UdPReklieGVsU2UyNjA/view?usp=drive_link&resourcekey=0-bPVGR1bnqfddoDozxKJuLw Packet Generator 1.0.0]
 
 === Port aggregator ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRdHlrQjdzR1psN2c Port Aggregator 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRdHlrQjdzR1psN2c/view?usp=drive_link&resourcekey=0-JU1p07E1uz1ASye_KlMI6g Port Aggregator 1.0.0]
 
 === PTP router ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRMmdvd1NtYWo5UXc PTP Router 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRMmdvd1NtYWo5UXc/view?usp=drive_link&resourcekey=0-h3FGUqYdMfhjf5wuxE0qdQ PTP Router 1.0.0]
 
 === RCP router ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRbDRNYWZjaXB3X28 RCP Router 1.0.2]
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRRXVFekNhaVJVSm8 RCP Router 1.0.1]
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRNUN6SHp0WExNUTg RCP Router 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRbDRNYWZjaXB3X28/view?usp=drive_link&resourcekey=0-bfhJ8V6r30uZEhqqUn7dfg RCP Router 1.0.2]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRRXVFekNhaVJVSm8/view?usp=drive_link&resourcekey=0-69rSJIgHIu-Onr55rMYPmA RCP Router 1.0.1]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRNUN6SHp0WExNUTg/view?usp=drive_link&resourcekey=0-OChXxkPYS9SvxygO_GSw2Q RCP Router 1.0.0]
 
 === VLAN tag handler ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRbmp0VTNLUzRJa0k Vlan Tag Handler 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRbmp0VTNLUzRJa0k/view?usp=drive_link&resourcekey=0-aKVPVC8MQRaHYrnNDvgFvA Vlan Tag Handler 1.0.0]
 
 === Counter braids ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRcWRfbXhvakhQdmc Counter Braids 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRcWRfbXhvakhQdmc/view?usp=drive_link&resourcekey=0-1LSI1Jl15IDTdO6BYV3dGA Counter Braids 1.0.0]
