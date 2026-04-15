@@ -1,7 +1,7 @@
 = Releases =
 Releases are listed in reverse chronological order. They are also available from the [[Guide#Install_NetFPGA_Base_Package|YUM repository]].
 == Live DVD(s) ==
-[https://docs.google.com/open?id=0B4EuVzA5UdPRSzZyd29IYjhkTnM Fedora Core 13 with NetFPGA] ([[LiveDVDInstall|Live DVD installation instructions]])
+[https://drive.google.com/file/d/0B4EuVzA5UdPRSzZyd29IYjhkTnM/view?usp=drive_link&resourcekey=0-c5CwtUUOR1ZF005q6_O68w Fedora Core 13 with NetFPGA] ([[LiveDVDInstall|Live DVD installation instructions]])
 
 == Full Source Package(s) ==
 
