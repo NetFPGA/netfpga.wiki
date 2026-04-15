@@ -50,7 +50,7 @@ Beta and Beta-Plus releases can be found the page linked below.
 * [https://drive.google.com/file/d/0B4EuVzA5UdPRUTlYWU9nTGRHbUU/view?usp=drive_link&resourcekey=0-xWaMJ5UksR7djPYHSaySSg DRR Router 1.0.0]
 
 === Hardwire forwarding ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRTW5lUFg3aEJ6bzg Hardwire_Forwarding 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRTW5lUFg3aEJ6bzg/view?usp=drive_link&resourcekey=0-Uj0BFES8EfFe8PKkUXwbDA Hardwire_Forwarding 1.0.0]
 
 === OpenFlow switch ===
 * [https://docs.google.com/file/d/0B4EuVzA5UdPRX1hrX0l4NDMtWUE/edit?usp=sharing OpenFlow Switch 1.0.0-4]
