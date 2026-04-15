@@ -29,7 +29,7 @@ Releases are listed in reverse chronological order. They are also available from
 
 == Tutorial Package(s) ==
 
-[https://docs.google.com/open?id=0B4EuVzA5UdPRMjliZmtJdlZxaG8 Tutorial 2.1.2]: Untar on top of an NF2 directory from the 2.1 base package.<br />[https://docs.google.com/open?id=0B4EuVzA5UdPRUW9pV0RJQk50NHM Tutorial 2.1.1]: Untar on top of an NF2 directory from the 2.1 base package.<br /> [https://docs.google.com/open?id=0B4EuVzA5UdPRMm9ZdllqY1RXUVE Tutorial 2.1.0]: Untar on top of an NF2 directory from the 2.1 base package.
+[https://drive.google.com/file/d/0B4EuVzA5UdPRMjliZmtJdlZxaG8/view?usp=drive_link&resourcekey=0-r8-FB5MOgXF0Z-IvGmbxLA Tutorial 2.1.2]: Untar on top of an NF2 directory from the 2.1 base package.<br />[https://docs.google.com/open?id=0B4EuVzA5UdPRUW9pV0RJQk50NHM Tutorial 2.1.1]: Untar on top of an NF2 directory from the 2.1 base package.<br /> [https://docs.google.com/open?id=0B4EuVzA5UdPRMm9ZdllqY1RXUVE Tutorial 2.1.0]: Untar on top of an NF2 directory from the 2.1 base package.
 
 == Source code repository ==
 The NetFPGA source is available as a Git repository via native git and as a tar.gz download. We highly recommend using Git to download the NetFPGA source if you plan on enhancing the base source code and contributing it back to the community. Git provides a full history of code changes, makes it much easier to stay current via &lsquo;git pull&rsquo;, and is more frequently updated than tarball releases. To get the latest code using the native Git protocol:
