@@ -47,7 +47,7 @@ Beta and Beta-Plus releases can be found the page linked below.
 == Additional Applications ==
 
 === DRR router ===
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRUTlYWU9nTGRHbUU DRR Router 1.0.0]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRUTlYWU9nTGRHbUU/view?usp=drive_link&resourcekey=0-xWaMJ5UksR7djPYHSaySSg DRR Router 1.0.0]
 
 === Hardwire forwarding ===
 * [https://docs.google.com/open?id=0B4EuVzA5UdPRTW5lUFg3aEJ6bzg Hardwire_Forwarding 1.0.0]
