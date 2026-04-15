@@ -17,7 +17,7 @@ Releases are listed in reverse chronological order. They are also available from
 |-
 | [https://drive.google.com/file/d/0B4EuVzA5UdPRSzlaMndLSDctS0E/view?usp=drive_link&resourcekey=0-SDjrz3R8hKoGqY1Zk-gDVg NetFPGA Full 2.2.0] || [[ReleaseNotes_2_2_0|2.2.0 release notes]] || Jan 21, 2011 
 |-
-| [https://docs.google.com/open?id=0B4EuVzA5UdPRZVhLRlNzQnFjV2M NetFPGA Full 2.1.3] || [[ReleaseNotes_2_1_3|2.1.3 release notes]] || Aug 25, 2010 
+| [https://drive.google.com/file/d/0B4EuVzA5UdPRZVhLRlNzQnFjV2M/view?usp=drive_link&resourcekey=0-aEL4gr7sC5Vw9dBE3ixYXQ NetFPGA Full 2.1.3] || [[ReleaseNotes_2_1_3|2.1.3 release notes]] || Aug 25, 2010 
 |-
 | [https://docs.google.com/open?id=0B4EuVzA5UdPRdktLUHJwN2ZnZEE NetFPGA Full 2.1.2] || [[ReleaseNotes_2_1_2|2.1.2 release notes]] || Aug 6, 2010 
 |-
