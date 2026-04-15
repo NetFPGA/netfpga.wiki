@@ -53,10 +53,10 @@ Beta and Beta-Plus releases can be found the page linked below.
 * [https://drive.google.com/file/d/0B4EuVzA5UdPRTW5lUFg3aEJ6bzg/view?usp=drive_link&resourcekey=0-Uj0BFES8EfFe8PKkUXwbDA Hardwire_Forwarding 1.0.0]
 
 === OpenFlow switch ===
-* [https://docs.google.com/file/d/0B4EuVzA5UdPRX1hrX0l4NDMtWUE/edit?usp=sharing OpenFlow Switch 1.0.0-4]
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRN24xSGwybG9ReDg OpenFlow Switch 1.0.0-3]
-* [https://docs.google.com/open?id=0B4EuVzA5UdPReWJPU3FCYThjNXM OpenFlow Switch 0.9.0-1]
-* [https://docs.google.com/open?id=0B4EuVzA5UdPRTUdWMmNjLWRGa3M OpenFlow Switch 0.8.9-1]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRX1hrX0l4NDMtWUE/view?usp=drive_link&resourcekey=0-AkkJhAWq5eCDNsP1F4wUbQ OpenFlow Switch 1.0.0-4]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRN24xSGwybG9ReDg/view?usp=drive_link&resourcekey=0-v9YRQrv4jj73nq3t7oYlwA OpenFlow Switch 1.0.0-3]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPReWJPU3FCYThjNXM/view?usp=drive_link&resourcekey=0-vKtWw89rnDzJ2TY8Yi6klA OpenFlow Switch 0.9.0-1]
+* [https://drive.google.com/file/d/0B4EuVzA5UdPRTUdWMmNjLWRGa3M/view?usp=drive_link&resourcekey=0-Rwv5N5E-7Cjvvd7RVrzRJw OpenFlow Switch 0.8.9-1]
 
 * [https://docs.google.com/open?id=0B4EuVzA5UdPROUZUTVROVUpHZUE Tunneling OpenFlow Switch (with ARP/ICMP handling) 1.0.0-1]
 
