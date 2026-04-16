@@ -4,7 +4,7 @@
 The LiveDVD provides an easier method for setting up a new system. It installs Fedora 13, the NetFPGA packages, and the necessary package dependencies. The LiveDVD does '''not''' install the CAD tools (eg. Xiliinx ISE, Modelsim) -- these must be done separately after installation of the LiveDVD.
 
 == Downloading the LiveDVD ==
-The LiveDVD can be downloaded here: [https://docs.google.com/open?id=0B4EuVzA5UdPRSzZyd29IYjhkTnM Fedora Core 13 with NetFPGA] 
+The LiveDVD can be downloaded here: [https://drive.google.com/file/d/0B4EuVzA5UdPRSzZyd29IYjhkTnM/view?usp=drive_link&resourcekey=0-c5CwtUUOR1ZF005q6_O68w Fedora Core 13 with NetFPGA] 
 
 == Installing from the LiveDVD ==
 # Boot from LiveDVD
